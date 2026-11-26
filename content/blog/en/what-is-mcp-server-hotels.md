@@ -162,3 +162,5 @@ See also: [the Little Hotelier guide](/blog/little-hotelier-tips).
 - Official hotel and rental PMS servers exist (Apaleo, Hospitable, Guesty); Little Hotelier has none, and SiteMinder's MCP is for distribution.
 - You can connect Little Hotelier through Hotelier Tools, with Claude, ChatGPT or a code editor.
 - Keep approvals on for changes, check your AI provider's data settings, and revoke access you no longer use.
+
+**See also:** [the MCP tools list, read vs write](/blog/hotelier-tools-mcp-tools-list), [example prompts](/blog/ai-prompts-little-hotelier-recipes) and [the six ways to work with Little Hotelier](/blog/ways-to-control-little-hotelier-with-ai-and-code).

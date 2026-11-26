@@ -180,3 +180,5 @@ See also: [download all your Little Hotelier invoices](/blog/download-all-little
 - E-invoices are read exactly; the AI reads PDFs and photos; a person confirms each one.
 - A changed IBAN, a failed sender check or a fraud score blocks payment until someone checks with the supplier.
 - Export each quarter as a ZIP of renamed originals and a register-style CSV for your accountant.
+
+**See also:** [how AI reads supplier invoices and what the API adds](/blog/ai-read-supplier-invoices-api).

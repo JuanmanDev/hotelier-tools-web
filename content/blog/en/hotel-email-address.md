@@ -163,3 +163,5 @@ See also: [supplier invoices by email](/blog/supplier-invoices-by-email), [addin
 - Nothing is shared between hotels, and the domain never becomes your login or recovery email.
 - Login addresses exist today, but invitations are held for a person until each portal's accept step is built.
 - 100 messages a month per property; find every address at the bottom of `/credentials`.
+
+**See also:** [AI review of the emails your hotel receives](/blog/ai-review-hotel-emails-api).

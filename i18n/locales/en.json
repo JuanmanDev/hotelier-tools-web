@@ -1874,5 +1874,272 @@
     },
     "updated": "Last updated: {date}",
     "related": "More about Hotelier Tools"
+  },
+  "webmcp": {
+    "meta": {
+      "title": "WebMCP and AI tools for Little Hotelier: every tool, method and example",
+      "description": "All current Hotelier Tools AI tools for Little Hotelier: WebMCP, MCP server, REST API and n8n. Browse the tools, see example calls and connect in five minutes.",
+      "ogTitle": "WebMCP and AI tools for Little Hotelier",
+      "ogDescription": "Every tool, every method and working examples to connect AI assistants and code to Little Hotelier."
+    },
+    "badges": {
+      "webmcp": "WebMCP",
+      "mcp": "MCP server",
+      "rest": "REST API",
+      "n8n": "n8n"
+    },
+    "hero": {
+      "title_1": "Little Hotelier tools for AI agents,",
+      "title_2": "explained and ready to connect",
+      "lead": "Hotelier Tools exposes your property to AI assistants and code through an MCP server, a REST API and WebMCP tools for your own website. This page shows every current tool, how each method works and what to build first.",
+      "cta_tools": "Browse the tools",
+      "cta_connect": "Connect in 5 minutes",
+      "stat_tools": "MCP tools",
+      "stat_api": "API operations",
+      "stat_rate": "Rate limit"
+    },
+    "flow": {
+      "title": "How one question travels",
+      "step1_title": "You ask in plain language",
+      "step1_text": "Claude, ChatGPT or Cursor receives the question.",
+      "step2_title": "The assistant picks a tool",
+      "step2_text": "It reads the tool list and chooses list_arrivals.",
+      "step3_title": "Hotelier Tools checks your key",
+      "step3_text": "Your permissions decide what is returned.",
+      "step4_title": "You get an answer with the facts",
+      "step4_text": "Names, dates and totals, ready to act on in the dashboard.",
+      "example": "\"Who arrives tomorrow and has not paid?\" → list_arrivals → 3 guests",
+      "aria": "How a request flows from an AI assistant to Little Hotelier"
+    },
+    "methods": {
+      "title": "Four ways in, one key",
+      "lead": "Every method uses the same API key and the same permissions. Pick the one that matches the job.",
+      "mcp": {
+        "name": "MCP server",
+        "for": "AI assistants",
+        "text": "Claude, ChatGPT, Cursor and VS Code call the tools below with your key.",
+        "note": "Writes run when called, so keep approvals on."
+      },
+      "rest": {
+        "name": "REST API",
+        "for": "Code and reports",
+        "text": "244 operations in 27 groups, Bearer auth, OpenAPI JSON for every client.",
+        "note": "Rate limit: 100 requests per minute per IP."
+      },
+      "webmcp": {
+        "name": "WebMCP",
+        "for": "Your website",
+        "text": "Publish read-only tools from your own page for an agent in the visitor's browser.",
+        "note": "Draft standard, early browser support."
+      },
+      "n8n": {
+        "name": "n8n",
+        "for": "Scheduled jobs",
+        "text": "HTTP Request nodes for the REST API, or an MCP client node, with retries and alerts.",
+        "note": "Templates and step-by-step guides on the blog."
+      }
+    },
+    "tools": {
+      "title": "The tools, filterable",
+      "lead": "Examples from the current MCP server, grouped by what they do. Select one to see its input and an example response. The example data is illustrative, not from a real property.",
+      "search_label": "Search tools",
+      "search_placeholder": "Search by name or purpose",
+      "filter_label": "Filter tools by kind",
+      "filter_all": "All",
+      "filter_read": "Read",
+      "filter_write": "Write",
+      "filter_dashboard": "Dashboard only",
+      "kind_read": "Read",
+      "kind_write": "Write",
+      "kind_dashboard": "Dashboard only",
+      "input_example": "Input (example)",
+      "output_example": "Example response",
+      "write_warning": "Writes run as soon as an AI client calls them. Keep the approval step in your client switched on.",
+      "dashboard_note": "This action is not exposed to AI clients. Use the dashboard, where a person approves it.",
+      "select_title": "Select a tool",
+      "select_hint": "The input and an example response appear here. The list filters as you type.",
+      "no_match": "No tool matches",
+      "reset": "Reset filters",
+      "or": "or",
+      "request_tool": "request a tool"
+    },
+    "purposes": {
+      "list_arrivals": "Guests due to check in within a date range, with room and payment state.",
+      "check_availability": "Whether each room type is free for the nights you choose.",
+      "list_room_types": "The room types of the property and their inventory names.",
+      "get_cancellation_policy": "The cancellation policy that applies to one reservation.",
+      "list_hotel_mail_messages": "Recent messages received at the invoice address, with their outcome.",
+      "list_hotel_mail_addresses": "The addresses that receive hotel mail for the property.",
+      "list_expedia_payment_requests": "Expedia Collect payment requests and their current state.",
+      "propose_reservation_changes": "Shows the before and after of a reservation change without applying it.",
+      "apply_reservation_changes": "Applies a proposed reservation change. Needs confirmed set to true.",
+      "apply_price_recommendations": "Writes recommended prices to Little Hotelier for the dates you select.",
+      "set_channel_stop_sell": "Stops or reopens sales on one channel for a set of dates.",
+      "create_payment_link": "Creates a payment link for a reservation balance.",
+      "request_expedia_payments": "Asks Expedia to collect payment for a stay.",
+      "rotate_hotel_mail_address": "Replaces the invoice address. Suppliers still using the old one will stop reaching it.",
+      "send_invoice": "Emailing invoices to guests. Dashboard only.",
+      "refunds": "Refunds. Dashboard only.",
+      "ine_survey": "Filing the INE occupancy survey. Dashboard only.",
+      "team_invites": "Inviting team members. Dashboard only.",
+      "guest_links": "Emailing guest links. Dashboard only.",
+      "booking_qa": "Answering Booking.com questions. Dashboard only.",
+      "waitlist": "The waitlist check that messages guests. Dashboard only."
+    },
+    "sim": {
+      "title": "See a tool call, step by step",
+      "lead": "Pick a question. The steps below replay what an assistant would do. The data is made up for illustration.",
+      "replay": "Replay",
+      "s1": {
+        "label": "Arrivals tomorrow",
+        "question": "Who arrives tomorrow and has not paid?",
+        "step1_who": "Assistant",
+        "step1": "list_arrivals ( startDate: \"2027-03-03\", endDate: \"2027-03-03\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "permission ok · 3 rows",
+        "step3_who": "Assistant",
+        "step3": "Filters paid = false → 2 guests, list returned"
+      },
+      "s2": {
+        "label": "Free rooms",
+        "question": "Do we have a double from 3 to 7 March?",
+        "step1_who": "Assistant",
+        "step1": "check_availability ( checkIn: \"2027-03-03\", checkOut: \"2027-03-07\", guests: 2 )",
+        "step2_who": "Hotelier Tools",
+        "step2": "Double: free on all 4 nights",
+        "step3_who": "Assistant",
+        "step3": "Answers yes and quotes the nightly rate"
+      },
+      "s3": {
+        "label": "Propose a change",
+        "question": "Move the check-out of booking 123 to the 9th.",
+        "step1_who": "Assistant",
+        "step1": "propose_reservation_changes ( reservation: \"123\", checkOut: \"2027-03-09\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "before 07 March → after 09 March · applied: false",
+        "step3_who": "Assistant",
+        "step3": "Shows the change; waits for your yes before apply_reservation_changes"
+      }
+    },
+    "connect": {
+      "title": "Connect in five minutes",
+      "lead": "Create a key named after the tool that uses it, store it in an environment variable and paste one of these snippets.",
+      "method": "Connection method",
+      "copy": "Copy",
+      "copied": "Copied",
+      "claude": "Claude Code",
+      "rest": "REST (curl)",
+      "n8n": "n8n",
+      "note_claude": "Then type /mcp in Claude Code. The server should show as connected.",
+      "note_rest": "Replies are in data. Errors carry data.code; read that rather than the message.",
+      "note_n8n": "Test with /account/context first. Then add the reservations call from the arrivals workflow.",
+      "note_webmcp": "Run it only on a page you control. Feature-detect the API and keep the normal booking form working.",
+      "steps": "Step by step:",
+      "link_mcp": "MCP setup for Claude Code, Cursor and VS Code",
+      "link_keys": "API keys",
+      "link_n8n": "n8n",
+      "webmcp": "WebMCP"
+    },
+    "webmcp_section": {
+      "title": "WebMCP on your hotel website",
+      "p1": "WebMCP is a draft browser API. A page registers tools, and an agent in the visitor's browser can call them while the visitor is on the page. It is early: Chrome has a preview and origin trial, and the API still changes between drafts. Build it as an extra layer, feature-detect it, and keep the normal booking form working.",
+      "b1": "Read-only tools first: availability, room types, rates.",
+      "b2": "Mark tools with readOnlyHint, and mark anything that spends money with consequentialHint.",
+      "b3": "Validate inputs on the server; never trust the schema alone.",
+      "b4": "No payments, cancellations or guest data in a browser tool without a confirmation the guest makes.",
+      "guide": "Full guide:",
+      "guide_link1": "WebMCP explained",
+      "guide_link2": "WebMCP vs MCP vs REST"
+    },
+    "capabilities": {
+      "title": "What you can do today, and what you can ask us for",
+      "g1": {
+        "title": "Ask questions",
+        "items": [
+          "Arrivals, departures and room status",
+          "Availability for any date range",
+          "Invoices and their state",
+          "Payment requests and balances"
+        ]
+      },
+      "g2": {
+        "title": "Act with approval",
+        "items": [
+          "Propose a reservation change, read it, then apply",
+          "Create payment links for a person to send",
+          "Stop or reopen a channel for chosen dates",
+          "Apply reviewed price recommendations"
+        ]
+      },
+      "g3": {
+        "title": "Automate with code",
+        "items": [
+          "REST API with 244 operations and an OpenAPI spec",
+          "n8n workflows with retries and error alerts",
+          "Exports to spreadsheets and accountants",
+          "One key per tool, revocable on its own"
+        ]
+      },
+      "g4": {
+        "title": "Build on your site",
+        "items": [
+          "WebMCP read-only tools on your own pages",
+          "Feature detection and a normal fallback path",
+          "Server-side validation of every input",
+          "Checklist for privacy and consequential actions"
+        ]
+      }
+    },
+    "requests": {
+      "title": "Request more from support",
+      "lead": "Tell us what you need and we will say whether it fits the current tools, what it would take and when. Include the property name, the question and the tool you expected.",
+      "r1": {
+        "title": "Request a new tool",
+        "text": "Tell us the question you keep asking and the data it needs."
+      },
+      "r2": {
+        "title": "Review a write tool",
+        "text": "Ask us to review how a write tool fits your approval steps."
+      },
+      "r3": {
+        "title": "Get a workflow built",
+        "text": "A daily report, alert or sync that we can help you design."
+      },
+      "r4": {
+        "title": "Report a wrong result",
+        "text": "Send the question, the date range and the answer you expected."
+      }
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "items": [
+        {
+          "q": "Do I need to be a developer to use this?",
+          "a": "No for the MCP server and the n8n templates. The REST API and WebMCP need some code, and the blog has copy-and-adapt examples."
+        },
+        {
+          "q": "Is WebMCP a standard?",
+          "a": "Not yet. It is a draft community report, not a W3C standard. Chrome has a preview and origin trial. Treat it as an experiment."
+        },
+        {
+          "q": "Can an AI assistant change my bookings?",
+          "a": "Some write tools exist. Outside the dashboard they run as soon as they are called, so use read-only keys unless you have an approval step."
+        },
+        {
+          "q": "Which actions are dashboard only?",
+          "a": "Emailing invoices to guests, refunds, filing the INE survey, team invitations, emailing guest links, answering Booking.com questions and the waitlist check that messages guests."
+        },
+        {
+          "q": "Where does my key live?",
+          "a": "Create it on the API Keys page, store it in an environment variable or a secret store, and revoke it there if it leaks."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Start with one read-only tool",
+      "text": "Create a key, connect your assistant, ask for tomorrow's arrivals. Add writes only when you have a process for approving them.",
+      "talk": "Talk to support",
+      "guides": "Read the guides"
+    }
   }
 }

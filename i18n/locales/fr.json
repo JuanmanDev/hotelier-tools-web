@@ -1909,5 +1909,272 @@
     },
     "updated": "Dernière mise à jour : {date}",
     "related": "En savoir plus sur Hotelier Tools"
+  },
+  "webmcp": {
+    "meta": {
+      "title": "WebMCP et outils IA pour Little Hotelier : chaque outil, méthode et exemple",
+      "description": "Tous les outils IA Hotelier Tools pour Little Hotelier : WebMCP, serveur MCP, REST API et n8n. Parcourez les outils, voyez des exemples d'appels et connectez-vous en cinq minutes.",
+      "ogTitle": "WebMCP et outils IA pour Little Hotelier",
+      "ogDescription": "Chaque outil, chaque méthode et des exemples concrets pour connecter des assistants IA et du code à Little Hotelier."
+    },
+    "badges": {
+      "webmcp": "WebMCP",
+      "mcp": "Serveur MCP",
+      "rest": "REST API",
+      "n8n": "n8n"
+    },
+    "hero": {
+      "title_1": "Les outils Little Hotelier pour agents IA,",
+      "title_2": "expliqués et prêts à connecter",
+      "lead": "Hotelier Tools expose votre établissement aux assistants IA et au code via un serveur MCP, une REST API et des outils WebMCP pour votre propre site web. Cette page présente chaque outil actuel, le fonctionnement de chaque méthode et ce qu'il faut construire en premier.",
+      "cta_tools": "Parcourir les outils",
+      "cta_connect": "Se connecter en 5 minutes",
+      "stat_tools": "outils MCP",
+      "stat_api": "opérations API",
+      "stat_rate": "Limite de débit"
+    },
+    "flow": {
+      "title": "Le trajet d'une question",
+      "step1_title": "Vous posez votre question en langage naturel",
+      "step1_text": "Claude, ChatGPT ou Cursor reçoit la question.",
+      "step2_title": "L'assistant choisit un outil",
+      "step2_text": "Il lit la liste des outils et choisit list_arrivals.",
+      "step3_title": "Hotelier Tools vérifie votre clé",
+      "step3_text": "Vos permissions déterminent ce qui est renvoyé.",
+      "step4_title": "Vous obtenez une réponse factuelle",
+      "step4_text": "Noms, dates et totaux, prêts à être exploités dans le tableau de bord.",
+      "example": "« Qui arrive demain et n'a pas payé ? » → list_arrivals → 3 clients",
+      "aria": "Comment une requête circule d'un assistant IA vers Little Hotelier"
+    },
+    "methods": {
+      "title": "Quatre accès, une seule clé",
+      "lead": "Chaque méthode utilise la même clé API et les mêmes permissions. Choisissez celle qui correspond à la tâche.",
+      "mcp": {
+        "name": "Serveur MCP",
+        "for": "Assistants IA",
+        "text": "Claude, ChatGPT, Cursor et VS Code appellent les outils ci-dessous avec votre clé.",
+        "note": "Les écritures s'exécutent dès l'appel : gardez les validations activées."
+      },
+      "rest": {
+        "name": "REST API",
+        "for": "Code et rapports",
+        "text": "244 opérations réparties en 27 groupes, authentification Bearer, OpenAPI JSON pour chaque client.",
+        "note": "Limite de débit : 100 requêtes par minute et par IP."
+      },
+      "webmcp": {
+        "name": "WebMCP",
+        "for": "Votre site web",
+        "text": "Publiez des outils en lecture seule depuis votre propre page pour un agent dans le navigateur du visiteur.",
+        "note": "Standard en brouillon, prise en charge navigateur encore précoce."
+      },
+      "n8n": {
+        "name": "n8n",
+        "for": "Tâches planifiées",
+        "text": "Des nœuds HTTP Request pour la REST API, ou un nœud client MCP, avec relances et alertes.",
+        "note": "Modèles et guides pas à pas sur le blog."
+      }
+    },
+    "tools": {
+      "title": "Les outils, avec filtres",
+      "lead": "Exemples tirés du serveur MCP actuel, regroupés par fonction. Sélectionnez un outil pour voir son entrée et un exemple de réponse. Les données d'exemple sont fictives et ne proviennent d'aucun établissement réel.",
+      "search_label": "Rechercher des outils",
+      "search_placeholder": "Rechercher par nom ou par usage",
+      "filter_label": "Filtrer les outils par type",
+      "filter_all": "Tous",
+      "filter_read": "Lecture",
+      "filter_write": "Écriture",
+      "filter_dashboard": "Tableau de bord uniquement",
+      "kind_read": "Lecture",
+      "kind_write": "Écriture",
+      "kind_dashboard": "Tableau de bord uniquement",
+      "input_example": "Entrée (exemple)",
+      "output_example": "Exemple de réponse",
+      "write_warning": "Les écritures s'exécutent dès qu'un client IA les appelle. Gardez l'étape de validation activée dans votre client.",
+      "dashboard_note": "Cette action n'est pas exposée aux clients IA. Utilisez le tableau de bord, où une personne la valide.",
+      "select_title": "Sélectionnez un outil",
+      "select_hint": "L'entrée et un exemple de réponse apparaissent ici. La liste se filtre pendant que vous tapez.",
+      "no_match": "Aucun outil ne correspond",
+      "reset": "Réinitialiser les filtres",
+      "or": "ou",
+      "request_tool": "demandez un outil"
+    },
+    "purposes": {
+      "list_arrivals": "Les clients attendus à l'arrivée sur une période, avec la chambre et l'état du paiement.",
+      "check_availability": "Si chaque type de chambre est libre pour les nuits choisies.",
+      "list_room_types": "Les types de chambre de l'établissement et leurs noms d'inventaire.",
+      "get_cancellation_policy": "La politique d'annulation applicable à une réservation.",
+      "list_hotel_mail_messages": "Les messages récents reçus à l'adresse de factures, avec leur résultat.",
+      "list_hotel_mail_addresses": "Les adresses qui reçoivent le courrier de l'hôtel pour l'établissement.",
+      "list_expedia_payment_requests": "Les demandes de paiement Expedia Collect et leur état actuel.",
+      "propose_reservation_changes": "Montre l'avant et l'après d'une modification de réservation sans l'appliquer.",
+      "apply_reservation_changes": "Applique une modification de réservation proposée. Nécessite confirmed à true.",
+      "apply_price_recommendations": "Écrit les prix recommandés dans Little Hotelier pour les dates sélectionnées.",
+      "set_channel_stop_sell": "Arrête ou rouvre les ventes sur un canal pour un ensemble de dates.",
+      "create_payment_link": "Crée un lien de paiement pour le solde d'une réservation.",
+      "request_expedia_payments": "Demande à Expedia d'encaisser le paiement d'un séjour.",
+      "rotate_hotel_mail_address": "Remplace l'adresse de factures. Les fournisseurs qui utilisent encore l'ancienne ne l'atteindront plus.",
+      "send_invoice": "Envoi de factures par e-mail aux clients. Tableau de bord uniquement.",
+      "refunds": "Remboursements. Tableau de bord uniquement.",
+      "ine_survey": "Dépôt de l'enquête d'occupation INE. Tableau de bord uniquement.",
+      "team_invites": "Invitation de membres de l'équipe. Tableau de bord uniquement.",
+      "guest_links": "Envoi de liens aux clients par e-mail. Tableau de bord uniquement.",
+      "booking_qa": "Réponses aux questions Booking.com. Tableau de bord uniquement.",
+      "waitlist": "La vérification de la liste d'attente qui envoie des messages aux clients. Tableau de bord uniquement."
+    },
+    "sim": {
+      "title": "Voir un appel d'outil, étape par étape",
+      "lead": "Choisissez une question. Les étapes ci-dessous rejouent ce que ferait un assistant. Les données sont inventées à titre d'illustration.",
+      "replay": "Rejouer",
+      "s1": {
+        "label": "Arrivées de demain",
+        "question": "Qui arrive demain et n'a pas payé ?",
+        "step1_who": "Assistant",
+        "step1": "list_arrivals ( startDate: \"2027-03-03\", endDate: \"2027-03-03\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "permission ok · 3 lignes",
+        "step3_who": "Assistant",
+        "step3": "Filtre paid = false → 2 clients, liste renvoyée"
+      },
+      "s2": {
+        "label": "Chambres libres",
+        "question": "Avons-nous une chambre double du 3 au 7 mars ?",
+        "step1_who": "Assistant",
+        "step1": "check_availability ( checkIn: \"2027-03-03\", checkOut: \"2027-03-07\", guests: 2 )",
+        "step2_who": "Hotelier Tools",
+        "step2": "Double : libre les 4 nuits",
+        "step3_who": "Assistant",
+        "step3": "Répond oui et indique le tarif par nuit"
+      },
+      "s3": {
+        "label": "Proposer une modification",
+        "question": "Décaler le départ de la réservation 123 au 9.",
+        "step1_who": "Assistant",
+        "step1": "propose_reservation_changes ( reservation: \"123\", checkOut: \"2027-03-09\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "avant 07 mars → après 09 mars · applied: false",
+        "step3_who": "Assistant",
+        "step3": "Affiche la modification ; attend votre accord avant apply_reservation_changes"
+      }
+    },
+    "connect": {
+      "title": "Connexion en cinq minutes",
+      "lead": "Créez une clé portant le nom de l'outil qui l'utilise, stockez-la dans une variable d'environnement et collez l'un de ces extraits.",
+      "method": "Méthode de connexion",
+      "copy": "Copier",
+      "copied": "Copié",
+      "claude": "Claude Code",
+      "rest": "REST (curl)",
+      "n8n": "n8n",
+      "note_claude": "Tapez ensuite /mcp dans Claude Code. Le serveur doit apparaître comme connecté.",
+      "note_rest": "Les réponses se trouvent dans data. Les erreurs portent data.code ; lisez-le plutôt que le message.",
+      "note_n8n": "Testez d'abord avec /account/context. Ajoutez ensuite l'appel des réservations du workflow des arrivées.",
+      "note_webmcp": "Exécutez-le uniquement sur une page que vous contrôlez. Détectez l'API avant de l'utiliser et gardez le formulaire de réservation habituel fonctionnel.",
+      "steps": "Pas à pas :",
+      "link_mcp": "Configuration MCP pour Claude Code, Cursor et VS Code",
+      "link_keys": "Clés API",
+      "link_n8n": "n8n",
+      "webmcp": "WebMCP"
+    },
+    "webmcp_section": {
+      "title": "WebMCP sur le site web de votre hôtel",
+      "p1": "WebMCP est une API de navigateur en brouillon. Une page enregistre des outils, et un agent dans le navigateur du visiteur peut les appeler tant que le visiteur est sur la page. C'est encore tout récent : Chrome propose un aperçu et un essai d'origine, et l'API change encore d'un brouillon à l'autre. Construisez-le comme une couche supplémentaire, détectez sa présence et gardez le formulaire de réservation habituel fonctionnel.",
+      "b1": "D'abord des outils en lecture seule : disponibilités, types de chambre, tarifs.",
+      "b2": "Marquez les outils avec readOnlyHint, et tout ce qui engage de l'argent avec consequentialHint.",
+      "b3": "Validez les entrées côté serveur ; ne vous fiez jamais au seul schéma.",
+      "b4": "Aucun paiement, annulation ni donnée client dans un outil de navigateur sans une confirmation donnée par le client.",
+      "guide": "Guide complet :",
+      "guide_link1": "WebMCP expliqué",
+      "guide_link2": "WebMCP, MCP et REST : comparatif"
+    },
+    "capabilities": {
+      "title": "Ce que vous pouvez faire aujourd'hui, et ce que vous pouvez nous demander",
+      "g1": {
+        "title": "Poser des questions",
+        "items": [
+          "Arrivées, départs et état des chambres",
+          "Disponibilités sur n'importe quelle période",
+          "Factures et leur état",
+          "Demandes de paiement et soldes"
+        ]
+      },
+      "g2": {
+        "title": "Agir avec validation",
+        "items": [
+          "Proposer une modification de réservation, la relire, puis l'appliquer",
+          "Créer des liens de paiement qu'une personne enverra",
+          "Arrêter ou rouvrir un canal pour des dates choisies",
+          "Appliquer des recommandations de prix relues"
+        ]
+      },
+      "g3": {
+        "title": "Automatiser avec du code",
+        "items": [
+          "REST API de 244 opérations et spécification OpenAPI",
+          "Workflows n8n avec relances et alertes d'erreur",
+          "Exports vers des tableurs et vers les comptables",
+          "Une clé par outil, révocable indépendamment"
+        ]
+      },
+      "g4": {
+        "title": "Construire sur votre site",
+        "items": [
+          "Outils WebMCP en lecture seule sur vos propres pages",
+          "Détection de la fonctionnalité et parcours de repli normal",
+          "Validation côté serveur de chaque entrée",
+          "Liste de contrôle pour la confidentialité et les actions à conséquences"
+        ]
+      }
+    },
+    "requests": {
+      "title": "Demander plus au support",
+      "lead": "Dites-nous ce dont vous avez besoin et nous vous indiquerons si cela entre dans les outils actuels, ce que cela demanderait et dans quel délai. Précisez le nom de l'établissement, la question et l'outil que vous attendiez.",
+      "r1": {
+        "title": "Demander un nouvel outil",
+        "text": "Indiquez-nous la question que vous posez sans cesse et les données qu'elle nécessite."
+      },
+      "r2": {
+        "title": "Faire relire un outil d'écriture",
+        "text": "Demandez-nous d'examiner comment un outil d'écriture s'intègre à vos étapes de validation."
+      },
+      "r3": {
+        "title": "Faire construire un workflow",
+        "text": "Un rapport quotidien, une alerte ou une synchronisation que nous pouvons vous aider à concevoir."
+      },
+      "r4": {
+        "title": "Signaler un résultat erroné",
+        "text": "Envoyez la question, la période et la réponse que vous attendiez."
+      }
+    },
+    "faq": {
+      "title": "Les questions fréquentes",
+      "items": [
+        {
+          "q": "Faut-il être développeur pour utiliser tout cela ?",
+          "a": "Non pour le serveur MCP et les modèles n8n. La REST API et WebMCP demandent un peu de code, et le blog propose des exemples à copier et adapter."
+        },
+        {
+          "q": "WebMCP est-il un standard ?",
+          "a": "Pas encore. C'est un rapport communautaire en brouillon, pas un standard W3C. Chrome propose un aperçu et un essai d'origine. Considérez-le comme une expérimentation."
+        },
+        {
+          "q": "Un assistant IA peut-il modifier mes réservations ?",
+          "a": "Certains outils d'écriture existent. En dehors du tableau de bord, ils s'exécutent dès qu'ils sont appelés : utilisez donc des clés en lecture seule, sauf si vous avez une étape de validation."
+        },
+        {
+          "q": "Quelles actions sont réservées au tableau de bord ?",
+          "a": "L'envoi de factures aux clients par e-mail, les remboursements, le dépôt de l'enquête INE, les invitations d'équipe, l'envoi de liens aux clients par e-mail, les réponses aux questions Booking.com et la vérification de la liste d'attente qui envoie des messages aux clients."
+        },
+        {
+          "q": "Où se trouve ma clé ?",
+          "a": "Créez-la sur la page Clés API, stockez-la dans une variable d'environnement ou un coffre de secrets, et révoquez-la au même endroit en cas de fuite."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Commencez par un seul outil en lecture seule",
+      "text": "Créez une clé, connectez votre assistant, demandez les arrivées de demain. N'ajoutez les écritures que lorsque vous avez un processus pour les valider.",
+      "talk": "Parler au support",
+      "guides": "Lire les guides"
+    }
   }
 }

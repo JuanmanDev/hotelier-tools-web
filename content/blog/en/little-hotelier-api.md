@@ -208,3 +208,5 @@ See also: [Little Hotelier alternatives](/blog/little-hotelier-alternatives).
 - If you only need your own property's data, create a Hotelier Tools key at `/developer/api-keys` and call `/reservations`.
 - Export guest data you need to keep before Little Hotelier masks it at 180 days.
 - Everything the API and MCP server offer is on the [API & MCP feature page](/tools/bot/api-mcp).
+
+**See also:** [API authentication](/blog/hotel-api-authentication-api-keys) and [listing reservations with code](/blog/hotel-api-list-reservations-code).

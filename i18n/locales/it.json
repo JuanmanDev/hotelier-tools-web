@@ -2005,5 +2005,272 @@
     },
     "updated": "Ultimo aggiornamento: {date}",
     "related": "Altro su Hotelier Tools"
+  },
+  "webmcp": {
+    "meta": {
+      "title": "WebMCP e strumenti AI per Little Hotelier: ogni tool, metodo ed esempio",
+      "description": "Tutti gli strumenti AI di Hotelier Tools per Little Hotelier: WebMCP, server MCP, REST API e n8n. Sfoglia i tool, vedi esempi di chiamata e connettiti in cinque minuti.",
+      "ogTitle": "WebMCP e strumenti AI per Little Hotelier",
+      "ogDescription": "Ogni tool, ogni metodo ed esempi concreti per collegare assistenti AI e codice a Little Hotelier."
+    },
+    "badges": {
+      "webmcp": "WebMCP",
+      "mcp": "Server MCP",
+      "rest": "REST API",
+      "n8n": "n8n"
+    },
+    "hero": {
+      "title_1": "Strumenti Little Hotelier per agenti AI,",
+      "title_2": "spiegati e pronti da collegare",
+      "lead": "Hotelier Tools rende la tua struttura accessibile ad assistenti AI e codice tramite un server MCP, una REST API e tool WebMCP per il tuo sito. Questa pagina mostra ogni tool attuale, come funziona ciascun metodo e da dove iniziare.",
+      "cta_tools": "Sfoglia i tool",
+      "cta_connect": "Connettiti in 5 minuti",
+      "stat_tools": "Tool MCP",
+      "stat_api": "Operazioni API",
+      "stat_rate": "Limite di richieste"
+    },
+    "flow": {
+      "title": "Come viaggia una domanda",
+      "step1_title": "Chiedi in linguaggio naturale",
+      "step1_text": "Claude, ChatGPT o Cursor riceve la domanda.",
+      "step2_title": "L'assistente sceglie un tool",
+      "step2_text": "Legge l'elenco dei tool e sceglie list_arrivals.",
+      "step3_title": "Hotelier Tools controlla la tua chiave",
+      "step3_text": "I tuoi permessi decidono cosa viene restituito.",
+      "step4_title": "Ricevi una risposta con i dati",
+      "step4_text": "Nomi, date e totali, pronti da usare nella dashboard.",
+      "example": "\"Chi arriva domani e non ha pagato?\" → list_arrivals → 3 ospiti",
+      "aria": "Come una richiesta passa da un assistente AI a Little Hotelier"
+    },
+    "methods": {
+      "title": "Quattro modi per entrare, una sola chiave",
+      "lead": "Ogni metodo usa la stessa chiave API e gli stessi permessi. Scegli quello adatto al lavoro da fare.",
+      "mcp": {
+        "name": "Server MCP",
+        "for": "Assistenti AI",
+        "text": "Claude, ChatGPT, Cursor e VS Code chiamano i tool qui sotto con la tua chiave.",
+        "note": "Le scritture vengono eseguite alla chiamata, quindi tieni attive le approvazioni."
+      },
+      "rest": {
+        "name": "REST API",
+        "for": "Codice e report",
+        "text": "244 operazioni in 27 gruppi, autenticazione Bearer, JSON OpenAPI per ogni client.",
+        "note": "Limite: 100 richieste al minuto per IP."
+      },
+      "webmcp": {
+        "name": "WebMCP",
+        "for": "Il tuo sito web",
+        "text": "Pubblica tool di sola lettura dalla tua pagina per un agente nel browser del visitatore.",
+        "note": "Standard in bozza, supporto browser ancora iniziale."
+      },
+      "n8n": {
+        "name": "n8n",
+        "for": "Attività programmate",
+        "text": "Nodi HTTP Request per la REST API, o un nodo client MCP, con tentativi ripetuti e avvisi.",
+        "note": "Modelli e guide passo passo sul blog."
+      }
+    },
+    "tools": {
+      "title": "I tool, filtrabili",
+      "lead": "Esempi del server MCP attuale, raggruppati per funzione. Selezionane uno per vedere l'input e una risposta di esempio. I dati di esempio sono indicativi, non provengono da una struttura reale.",
+      "search_label": "Cerca tool",
+      "search_placeholder": "Cerca per nome o scopo",
+      "filter_label": "Filtra i tool per tipo",
+      "filter_all": "Tutti",
+      "filter_read": "Lettura",
+      "filter_write": "Scrittura",
+      "filter_dashboard": "Solo dashboard",
+      "kind_read": "Lettura",
+      "kind_write": "Scrittura",
+      "kind_dashboard": "Solo dashboard",
+      "input_example": "Input (esempio)",
+      "output_example": "Risposta di esempio",
+      "write_warning": "Le scritture vengono eseguite non appena un client AI le chiama. Tieni attivo il passaggio di approvazione nel tuo client.",
+      "dashboard_note": "Questa azione non è esposta ai client AI. Usa la dashboard, dove la approva una persona.",
+      "select_title": "Seleziona un tool",
+      "select_hint": "L'input e una risposta di esempio compaiono qui. L'elenco si filtra mentre scrivi.",
+      "no_match": "Nessun tool corrisponde",
+      "reset": "Azzera i filtri",
+      "or": "oppure",
+      "request_tool": "richiedi un tool"
+    },
+    "purposes": {
+      "list_arrivals": "Ospiti in arrivo in un intervallo di date, con camera e stato del pagamento.",
+      "check_availability": "Se ogni tipologia di camera è libera per le notti scelte.",
+      "list_room_types": "Le tipologie di camera della struttura e i nomi del loro inventario.",
+      "get_cancellation_policy": "La politica di cancellazione che si applica a una prenotazione.",
+      "list_hotel_mail_messages": "I messaggi recenti ricevuti all'indirizzo delle fatture, con il loro esito.",
+      "list_hotel_mail_addresses": "Gli indirizzi che ricevono la posta dell'hotel per la struttura.",
+      "list_expedia_payment_requests": "Le richieste di pagamento Expedia Collect e il loro stato attuale.",
+      "propose_reservation_changes": "Mostra il prima e il dopo di una modifica alla prenotazione senza applicarla.",
+      "apply_reservation_changes": "Applica una modifica proposta alla prenotazione. Richiede confirmed impostato su true.",
+      "apply_price_recommendations": "Scrive i prezzi consigliati in Little Hotelier per le date selezionate.",
+      "set_channel_stop_sell": "Blocca o riapre le vendite su un canale per un insieme di date.",
+      "create_payment_link": "Crea un link di pagamento per il saldo di una prenotazione.",
+      "request_expedia_payments": "Chiede a Expedia di incassare il pagamento di un soggiorno.",
+      "rotate_hotel_mail_address": "Sostituisce l'indirizzo delle fatture. I fornitori che usano ancora quello vecchio non lo raggiungeranno più.",
+      "send_invoice": "Invio delle fatture agli ospiti via email. Solo dashboard.",
+      "refunds": "Rimborsi. Solo dashboard.",
+      "ine_survey": "Invio dell'indagine INE sull'occupazione. Solo dashboard.",
+      "team_invites": "Invito dei membri del team. Solo dashboard.",
+      "guest_links": "Invio dei link per gli ospiti via email. Solo dashboard.",
+      "booking_qa": "Risposte alle domande di Booking.com. Solo dashboard.",
+      "waitlist": "Il controllo della lista d'attesa che invia messaggi agli ospiti. Solo dashboard."
+    },
+    "sim": {
+      "title": "Guarda una chiamata a un tool, passo dopo passo",
+      "lead": "Scegli una domanda. I passaggi qui sotto ripetono ciò che farebbe un assistente. I dati sono inventati a scopo illustrativo.",
+      "replay": "Riproduci di nuovo",
+      "s1": {
+        "label": "Arrivi di domani",
+        "question": "Chi arriva domani e non ha pagato?",
+        "step1_who": "Assistente",
+        "step1": "list_arrivals ( startDate: \"2027-03-03\", endDate: \"2027-03-03\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "permessi ok · 3 righe",
+        "step3_who": "Assistente",
+        "step3": "Filtra paid = false → 2 ospiti, elenco restituito"
+      },
+      "s2": {
+        "label": "Camere libere",
+        "question": "Abbiamo una doppia dal 3 al 7 marzo?",
+        "step1_who": "Assistente",
+        "step1": "check_availability ( checkIn: \"2027-03-03\", checkOut: \"2027-03-07\", guests: 2 )",
+        "step2_who": "Hotelier Tools",
+        "step2": "Doppia: libera tutte e 4 le notti",
+        "step3_who": "Assistente",
+        "step3": "Risponde di sì e indica la tariffa a notte"
+      },
+      "s3": {
+        "label": "Proponi una modifica",
+        "question": "Sposta il check-out della prenotazione 123 al 9.",
+        "step1_who": "Assistente",
+        "step1": "propose_reservation_changes ( reservation: \"123\", checkOut: \"2027-03-09\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "prima 07 marzo → dopo 09 marzo · applied: false",
+        "step3_who": "Assistente",
+        "step3": "Mostra la modifica; attende il tuo sì prima di apply_reservation_changes"
+      }
+    },
+    "connect": {
+      "title": "Connettiti in cinque minuti",
+      "lead": "Crea una chiave con il nome dello strumento che la usa, salvala in una variabile d'ambiente e incolla uno di questi snippet.",
+      "method": "Metodo di connessione",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "claude": "Claude Code",
+      "rest": "REST (curl)",
+      "n8n": "n8n",
+      "note_claude": "Poi digita /mcp in Claude Code. Il server dovrebbe risultare connesso.",
+      "note_rest": "Le risposte sono in data. Gli errori contengono data.code; leggi quello invece del messaggio.",
+      "note_n8n": "Prova prima con /account/context. Poi aggiungi la chiamata alle prenotazioni dal workflow degli arrivi.",
+      "note_webmcp": "Eseguilo solo su una pagina che controlli tu. Rileva la disponibilità dell'API e mantieni funzionante il normale modulo di prenotazione.",
+      "steps": "Passo dopo passo:",
+      "link_mcp": "Configurazione MCP per Claude Code, Cursor e VS Code",
+      "link_keys": "Chiavi API",
+      "link_n8n": "n8n",
+      "webmcp": "WebMCP"
+    },
+    "webmcp_section": {
+      "title": "WebMCP sul sito web del tuo hotel",
+      "p1": "WebMCP è un'API del browser in bozza. Una pagina registra dei tool e un agente nel browser del visitatore può chiamarli mentre il visitatore è sulla pagina. È una tecnologia giovane: Chrome offre un'anteprima e un origin trial, e l'API cambia ancora da una bozza all'altra. Costruiscila come livello aggiuntivo, rileva se è disponibile e mantieni funzionante il normale modulo di prenotazione.",
+      "b1": "Prima i tool di sola lettura: disponibilità, tipologie di camera, tariffe.",
+      "b2": "Contrassegna i tool con readOnlyHint e qualsiasi cosa che comporti una spesa con consequentialHint.",
+      "b3": "Convalida gli input sul server; non fidarti mai solo dello schema.",
+      "b4": "Niente pagamenti, cancellazioni o dati degli ospiti in un tool del browser senza una conferma data dall'ospite.",
+      "guide": "Guida completa:",
+      "guide_link1": "WebMCP spiegato",
+      "guide_link2": "WebMCP vs MCP vs REST"
+    },
+    "capabilities": {
+      "title": "Cosa puoi fare oggi e cosa puoi chiederci",
+      "g1": {
+        "title": "Fai domande",
+        "items": [
+          "Arrivi, partenze e stato delle camere",
+          "Disponibilità per qualsiasi intervallo di date",
+          "Fatture e loro stato",
+          "Richieste di pagamento e saldi"
+        ]
+      },
+      "g2": {
+        "title": "Agisci con approvazione",
+        "items": [
+          "Proponi una modifica alla prenotazione, leggila, poi applicala",
+          "Crea link di pagamento che una persona invierà",
+          "Blocca o riapri un canale per le date scelte",
+          "Applica i prezzi consigliati dopo la revisione"
+        ]
+      },
+      "g3": {
+        "title": "Automatizza con il codice",
+        "items": [
+          "REST API con 244 operazioni e una specifica OpenAPI",
+          "Workflow n8n con tentativi ripetuti e avvisi di errore",
+          "Esportazioni verso fogli di calcolo e commercialisti",
+          "Una chiave per ogni strumento, revocabile separatamente"
+        ]
+      },
+      "g4": {
+        "title": "Costruisci sul tuo sito",
+        "items": [
+          "Tool WebMCP di sola lettura sulle tue pagine",
+          "Rilevamento della disponibilità e un percorso alternativo normale",
+          "Convalida lato server di ogni input",
+          "Checklist per privacy e azioni con conseguenze"
+        ]
+      }
+    },
+    "requests": {
+      "title": "Chiedi di più al supporto",
+      "lead": "Dicci di cosa hai bisogno e ti diremo se rientra nei tool attuali, cosa servirebbe e quando. Indica il nome della struttura, la domanda e il tool che ti aspettavi.",
+      "r1": {
+        "title": "Richiedi un nuovo tool",
+        "text": "Raccontaci la domanda che ripeti di continuo e i dati che richiede."
+      },
+      "r2": {
+        "title": "Fai verificare un tool di scrittura",
+        "text": "Chiedici di verificare come un tool di scrittura si inserisce nei tuoi passaggi di approvazione."
+      },
+      "r3": {
+        "title": "Fatti costruire un workflow",
+        "text": "Un report giornaliero, un avviso o una sincronizzazione che possiamo aiutarti a progettare."
+      },
+      "r4": {
+        "title": "Segnala un risultato errato",
+        "text": "Inviaci la domanda, l'intervallo di date e la risposta che ti aspettavi."
+      }
+    },
+    "faq": {
+      "title": "Le domande più frequenti",
+      "items": [
+        {
+          "q": "Devo essere uno sviluppatore per usarlo?",
+          "a": "No per il server MCP e i modelli n8n. La REST API e WebMCP richiedono un po' di codice, e il blog ha esempi da copiare e adattare."
+        },
+        {
+          "q": "WebMCP è uno standard?",
+          "a": "Non ancora. È un report di community in bozza, non uno standard W3C. Chrome offre un'anteprima e un origin trial. Consideralo un esperimento."
+        },
+        {
+          "q": "Un assistente AI può modificare le mie prenotazioni?",
+          "a": "Esistono alcuni tool di scrittura. Fuori dalla dashboard vengono eseguiti non appena vengono chiamati, quindi usa chiavi di sola lettura a meno che tu non abbia un passaggio di approvazione."
+        },
+        {
+          "q": "Quali azioni sono solo da dashboard?",
+          "a": "Invio delle fatture agli ospiti via email, rimborsi, invio dell'indagine INE, inviti al team, invio dei link per gli ospiti via email, risposte alle domande di Booking.com e il controllo della lista d'attesa che invia messaggi agli ospiti."
+        },
+        {
+          "q": "Dove si trova la mia chiave?",
+          "a": "Creala nella pagina Chiavi API, salvala in una variabile d'ambiente o in un archivio di segreti e revocala lì se viene compromessa."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Inizia con un solo tool di sola lettura",
+      "text": "Crea una chiave, collega il tuo assistente e chiedi gli arrivi di domani. Aggiungi le scritture solo quando hai un processo per approvarle.",
+      "talk": "Parla con il supporto",
+      "guides": "Leggi le guide"
+    }
   }
 }

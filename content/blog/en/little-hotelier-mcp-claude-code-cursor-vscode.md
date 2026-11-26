@@ -305,3 +305,5 @@ See also: [the AI assistant for the front desk](/blog/ai-assistant-hotel-front-d
 - Not a developer? [Connect Claude](/blog/connect-claude-to-little-hotelier) or [ChatGPT](/blog/connect-chatgpt-to-little-hotelier) in the browser instead.
 - New to the idea? Read [what an MCP server is](/blog/what-is-mcp-server-hotels).
 - Want spreadsheets without code? See [exporting reservations to Excel](/blog/export-little-hotelier-reservations-excel).
+
+**See also:** [the tools list with read and write examples](/blog/hotelier-tools-mcp-tools-list), [25 prompts for the front desk and accounting](/blog/ai-prompts-little-hotelier-recipes) and [connecting n8n](/blog/n8n-little-hotelier-api-mcp-connect).

@@ -16,6 +16,9 @@ const featureRoutes = LOCALE_CODES.flatMap(code => {
   return [`${prefix}/tools/bot`, ...platformSlides.map(f => `${prefix}/tools/bot/${f.slug}`)]
 })
 
+// The WebMCP landing page in every language
+const webmcpRoutes = LOCALE_CODES.map(code => (code === 'en' ? '/webmcp' : `/${code}/webmcp`))
+
 // Every blog article that exists in each language (content/blog/<locale>/<slug>.md)
 const blogRoutes = LOCALE_CODES.flatMap((code) => {
   const dir = `./content/blog/${code}`
@@ -239,7 +242,7 @@ export default defineNuxtConfig({
         /^\/(en-gb|es|fr|de|id|it|pt|th)\/(en-gb|es|fr|de|id|it|pt|th)(\/|$)/,
         /^\/(en-gb|es|fr|de|id|it|pt|th)\/sitemap(_index)?\.xml$/
       ],
-      routes: [...featureRoutes, ...blogRoutes, '/llms.txt', '/.well-known/api-catalog']
+      routes: [...featureRoutes, ...blogRoutes, ...webmcpRoutes, '/llms.txt', '/.well-known/api-catalog']
     }
   },
 
@@ -280,6 +283,7 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/documentation': { prerender: true },
     '/faq': { prerender: true },
+    '/webmcp': { prerender: true },
     '/about': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true },

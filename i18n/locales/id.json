@@ -1909,5 +1909,272 @@
     },
     "updated": "Terakhir diperbarui: {date}",
     "related": "Selengkapnya tentang Hotelier Tools"
+  },
+  "webmcp": {
+    "meta": {
+      "title": "WebMCP dan alat AI untuk Little Hotelier: semua alat, metode, dan contoh",
+      "description": "Semua alat AI Hotelier Tools untuk Little Hotelier: WebMCP, server MCP, REST API, dan n8n. Telusuri alatnya, lihat contoh pemanggilan, lalu hubungkan dalam lima menit.",
+      "ogTitle": "WebMCP dan alat AI untuk Little Hotelier",
+      "ogDescription": "Setiap alat, setiap metode, dan contoh nyata untuk menghubungkan asisten AI dan kode ke Little Hotelier."
+    },
+    "badges": {
+      "webmcp": "WebMCP",
+      "mcp": "Server MCP",
+      "rest": "REST API",
+      "n8n": "n8n"
+    },
+    "hero": {
+      "title_1": "Alat Little Hotelier untuk agen AI,",
+      "title_2": "dijelaskan dan siap dihubungkan",
+      "lead": "Hotelier Tools membuka akses properti Anda ke asisten AI dan kode lewat server MCP, REST API, dan alat WebMCP untuk situs web Anda sendiri. Halaman ini menampilkan setiap alat saat ini, cara kerja tiap metode, dan apa yang sebaiknya dibangun lebih dulu.",
+      "cta_tools": "Telusuri alat",
+      "cta_connect": "Hubungkan dalam 5 menit",
+      "stat_tools": "Alat MCP",
+      "stat_api": "Operasi API",
+      "stat_rate": "Batas permintaan"
+    },
+    "flow": {
+      "title": "Perjalanan satu pertanyaan",
+      "step1_title": "Anda bertanya dengan bahasa sehari-hari",
+      "step1_text": "Claude, ChatGPT, atau Cursor menerima pertanyaannya.",
+      "step2_title": "Asisten memilih alat",
+      "step2_text": "Asisten membaca daftar alat dan memilih list_arrivals.",
+      "step3_title": "Hotelier Tools memeriksa kunci Anda",
+      "step3_text": "Izin Anda menentukan data apa yang dikembalikan.",
+      "step4_title": "Anda mendapat jawaban lengkap dengan faktanya",
+      "step4_text": "Nama, tanggal, dan total, siap ditindaklanjuti di dasbor.",
+      "example": "\"Siapa yang tiba besok dan belum membayar?\" → list_arrivals → 3 tamu",
+      "aria": "Alur permintaan dari asisten AI ke Little Hotelier"
+    },
+    "methods": {
+      "title": "Empat jalur masuk, satu kunci",
+      "lead": "Setiap metode memakai kunci API dan izin yang sama. Pilih yang paling cocok untuk pekerjaan Anda.",
+      "mcp": {
+        "name": "Server MCP",
+        "for": "Asisten AI",
+        "text": "Claude, ChatGPT, Cursor, dan VS Code memanggil alat di bawah ini dengan kunci Anda.",
+        "note": "Aksi tulis langsung berjalan saat dipanggil, jadi biarkan persetujuan tetap aktif."
+      },
+      "rest": {
+        "name": "REST API",
+        "for": "Kode dan laporan",
+        "text": "244 operasi dalam 27 grup, autentikasi Bearer, OpenAPI JSON untuk setiap klien.",
+        "note": "Batas permintaan: 100 permintaan per menit per IP."
+      },
+      "webmcp": {
+        "name": "WebMCP",
+        "for": "Situs web Anda",
+        "text": "Publikasikan alat baca-saja dari halaman Anda sendiri untuk agen di browser pengunjung.",
+        "note": "Standar rancangan, dukungan browser masih awal."
+      },
+      "n8n": {
+        "name": "n8n",
+        "for": "Tugas terjadwal",
+        "text": "Node HTTP Request untuk REST API, atau node klien MCP, lengkap dengan percobaan ulang dan peringatan.",
+        "note": "Templat dan panduan langkah demi langkah ada di blog."
+      }
+    },
+    "tools": {
+      "title": "Daftar alat yang bisa difilter",
+      "lead": "Contoh dari server MCP saat ini, dikelompokkan menurut fungsinya. Pilih salah satu untuk melihat input dan contoh responsnya. Data contoh hanya ilustrasi, bukan dari properti sungguhan.",
+      "search_label": "Cari alat",
+      "search_placeholder": "Cari berdasarkan nama atau fungsi",
+      "filter_label": "Filter alat menurut jenis",
+      "filter_all": "Semua",
+      "filter_read": "Baca",
+      "filter_write": "Tulis",
+      "filter_dashboard": "Hanya dasbor",
+      "kind_read": "Baca",
+      "kind_write": "Tulis",
+      "kind_dashboard": "Hanya dasbor",
+      "input_example": "Input (contoh)",
+      "output_example": "Contoh respons",
+      "write_warning": "Aksi tulis langsung berjalan begitu klien AI memanggilnya. Biarkan langkah persetujuan di klien Anda tetap aktif.",
+      "dashboard_note": "Aksi ini tidak tersedia untuk klien AI. Gunakan dasbor, tempat seseorang menyetujuinya.",
+      "select_title": "Pilih alat",
+      "select_hint": "Input dan contoh respons muncul di sini. Daftar disaring saat Anda mengetik.",
+      "no_match": "Tidak ada alat yang cocok",
+      "reset": "Atur ulang filter",
+      "or": "atau",
+      "request_tool": "minta alat baru"
+    },
+    "purposes": {
+      "list_arrivals": "Tamu yang akan check-in dalam rentang tanggal tertentu, beserta kamar dan status pembayaran.",
+      "check_availability": "Apakah setiap tipe kamar tersedia untuk malam yang Anda pilih.",
+      "list_room_types": "Tipe kamar properti beserta nama inventarisnya.",
+      "get_cancellation_policy": "Kebijakan pembatalan yang berlaku untuk satu reservasi.",
+      "list_hotel_mail_messages": "Pesan terbaru yang diterima di alamat faktur, beserta hasil pemrosesannya.",
+      "list_hotel_mail_addresses": "Alamat yang menerima email hotel untuk properti.",
+      "list_expedia_payment_requests": "Permintaan pembayaran Expedia Collect beserta statusnya saat ini.",
+      "propose_reservation_changes": "Menampilkan kondisi sebelum dan sesudah perubahan reservasi tanpa menerapkannya.",
+      "apply_reservation_changes": "Menerapkan perubahan reservasi yang diusulkan. Memerlukan confirmed bernilai true.",
+      "apply_price_recommendations": "Menulis harga rekomendasi ke Little Hotelier untuk tanggal yang Anda pilih.",
+      "set_channel_stop_sell": "Menghentikan atau membuka kembali penjualan di satu kanal untuk sejumlah tanggal.",
+      "create_payment_link": "Membuat tautan pembayaran untuk sisa tagihan reservasi.",
+      "request_expedia_payments": "Meminta Expedia menagih pembayaran untuk sebuah menginap.",
+      "rotate_hotel_mail_address": "Mengganti alamat faktur. Pemasok yang masih memakai alamat lama tidak akan lagi sampai ke sana.",
+      "send_invoice": "Mengirim faktur lewat email ke tamu. Hanya dasbor.",
+      "refunds": "Pengembalian dana. Hanya dasbor.",
+      "ine_survey": "Mengisi survei okupansi INE. Hanya dasbor.",
+      "team_invites": "Mengundang anggota tim. Hanya dasbor.",
+      "guest_links": "Mengirim tautan tamu lewat email. Hanya dasbor.",
+      "booking_qa": "Menjawab pertanyaan Booking.com. Hanya dasbor.",
+      "waitlist": "Pemeriksaan daftar tunggu yang mengirim pesan ke tamu. Hanya dasbor."
+    },
+    "sim": {
+      "title": "Lihat pemanggilan alat, langkah demi langkah",
+      "lead": "Pilih satu pertanyaan. Langkah-langkah di bawah memutar ulang apa yang akan dilakukan asisten. Datanya karangan, hanya untuk ilustrasi.",
+      "replay": "Putar ulang",
+      "s1": {
+        "label": "Tamu tiba besok",
+        "question": "Siapa yang tiba besok dan belum membayar?",
+        "step1_who": "Asisten",
+        "step1": "list_arrivals ( startDate: \"2027-03-03\", endDate: \"2027-03-03\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "izin ok · 3 baris",
+        "step3_who": "Asisten",
+        "step3": "Menyaring paid = false → 2 tamu, daftar dikembalikan"
+      },
+      "s2": {
+        "label": "Kamar kosong",
+        "question": "Apakah ada kamar double dari 3 sampai 7 Maret?",
+        "step1_who": "Asisten",
+        "step1": "check_availability ( checkIn: \"2027-03-03\", checkOut: \"2027-03-07\", guests: 2 )",
+        "step2_who": "Hotelier Tools",
+        "step2": "Double: kosong selama 4 malam",
+        "step3_who": "Asisten",
+        "step3": "Menjawab ya dan menyebutkan tarif per malam"
+      },
+      "s3": {
+        "label": "Usulkan perubahan",
+        "question": "Pindahkan check-out reservasi 123 ke tanggal 9.",
+        "step1_who": "Asisten",
+        "step1": "propose_reservation_changes ( reservation: \"123\", checkOut: \"2027-03-09\" )",
+        "step2_who": "Hotelier Tools",
+        "step2": "sebelum 07 Maret → sesudah 09 Maret · applied: false",
+        "step3_who": "Asisten",
+        "step3": "Menampilkan perubahan; menunggu persetujuan Anda sebelum apply_reservation_changes"
+      }
+    },
+    "connect": {
+      "title": "Hubungkan dalam lima menit",
+      "lead": "Buat kunci dengan nama alat yang memakainya, simpan di variabel lingkungan, lalu tempel salah satu cuplikan ini.",
+      "method": "Metode koneksi",
+      "copy": "Salin",
+      "copied": "Tersalin",
+      "claude": "Claude Code",
+      "rest": "REST (curl)",
+      "n8n": "n8n",
+      "note_claude": "Lalu ketik /mcp di Claude Code. Server seharusnya tampil sebagai terhubung.",
+      "note_rest": "Balasan ada di data. Kesalahan membawa data.code; baca itu, bukan pesannya.",
+      "note_n8n": "Uji dulu dengan /account/context. Lalu tambahkan pemanggilan reservasi dari alur kerja kedatangan.",
+      "note_webmcp": "Jalankan hanya di halaman yang Anda kendalikan. Deteksi fitur API-nya dan biarkan formulir pemesanan biasa tetap berfungsi.",
+      "steps": "Langkah demi langkah:",
+      "link_mcp": "Pengaturan MCP untuk Claude Code, Cursor, dan VS Code",
+      "link_keys": "Kunci API",
+      "link_n8n": "n8n",
+      "webmcp": "WebMCP"
+    },
+    "webmcp_section": {
+      "title": "WebMCP di situs web hotel Anda",
+      "p1": "WebMCP adalah API browser yang masih berupa rancangan. Sebuah halaman mendaftarkan alat, dan agen di browser pengunjung dapat memanggilnya selama pengunjung berada di halaman tersebut. Teknologi ini masih baru: Chrome punya pratinjau dan origin trial, dan API-nya masih berubah di antara rancangan. Bangun sebagai lapisan tambahan, deteksi fiturnya, dan biarkan formulir pemesanan biasa tetap berfungsi.",
+      "b1": "Mulai dari alat baca-saja: ketersediaan, tipe kamar, tarif.",
+      "b2": "Tandai alat dengan readOnlyHint, dan tandai apa pun yang menghabiskan uang dengan consequentialHint.",
+      "b3": "Validasi input di server; jangan pernah hanya mengandalkan skema.",
+      "b4": "Tidak ada pembayaran, pembatalan, atau data tamu di alat browser tanpa konfirmasi dari tamu itu sendiri.",
+      "guide": "Panduan lengkap:",
+      "guide_link1": "Penjelasan WebMCP",
+      "guide_link2": "WebMCP vs MCP vs REST"
+    },
+    "capabilities": {
+      "title": "Yang bisa Anda lakukan hari ini, dan yang bisa Anda minta dari kami",
+      "g1": {
+        "title": "Ajukan pertanyaan",
+        "items": [
+          "Kedatangan, keberangkatan, dan status kamar",
+          "Ketersediaan untuk rentang tanggal apa pun",
+          "Faktur dan statusnya",
+          "Permintaan pembayaran dan saldo"
+        ]
+      },
+      "g2": {
+        "title": "Bertindak dengan persetujuan",
+        "items": [
+          "Usulkan perubahan reservasi, baca, lalu terapkan",
+          "Buat tautan pembayaran untuk dikirim oleh staf",
+          "Hentikan atau buka kembali kanal pada tanggal tertentu",
+          "Terapkan rekomendasi harga yang sudah ditinjau"
+        ]
+      },
+      "g3": {
+        "title": "Otomatisasi dengan kode",
+        "items": [
+          "REST API dengan 244 operasi dan spesifikasi OpenAPI",
+          "Alur kerja n8n dengan percobaan ulang dan peringatan kesalahan",
+          "Ekspor ke spreadsheet dan akuntan",
+          "Satu kunci per alat, dapat dicabut sendiri-sendiri"
+        ]
+      },
+      "g4": {
+        "title": "Bangun di situs Anda",
+        "items": [
+          "Alat baca-saja WebMCP di halaman Anda sendiri",
+          "Deteksi fitur dan jalur cadangan yang normal",
+          "Validasi setiap input di sisi server",
+          "Daftar periksa untuk privasi dan tindakan berdampak"
+        ]
+      }
+    },
+    "requests": {
+      "title": "Minta lebih banyak ke tim dukungan",
+      "lead": "Ceritakan kebutuhan Anda dan kami akan menjawab apakah itu sesuai dengan alat saat ini, apa yang diperlukan, dan kapan bisa selesai. Sertakan nama properti, pertanyaannya, dan alat yang Anda harapkan.",
+      "r1": {
+        "title": "Minta alat baru",
+        "text": "Ceritakan pertanyaan yang terus Anda ajukan dan data yang dibutuhkan."
+      },
+      "r2": {
+        "title": "Tinjau alat tulis",
+        "text": "Minta kami meninjau bagaimana alat tulis cocok dengan langkah persetujuan Anda."
+      },
+      "r3": {
+        "title": "Minta dibuatkan alur kerja",
+        "text": "Laporan harian, peringatan, atau sinkronisasi yang bisa kami bantu rancang."
+      },
+      "r4": {
+        "title": "Laporkan hasil yang salah",
+        "text": "Kirim pertanyaannya, rentang tanggalnya, dan jawaban yang Anda harapkan."
+      }
+    },
+    "faq": {
+      "title": "Pertanyaan yang sering diajukan",
+      "items": [
+        {
+          "q": "Apakah saya harus seorang developer untuk memakai ini?",
+          "a": "Tidak untuk server MCP dan templat n8n. REST API dan WebMCP memerlukan sedikit kode, dan blog menyediakan contoh yang bisa disalin dan disesuaikan."
+        },
+        {
+          "q": "Apakah WebMCP sudah menjadi standar?",
+          "a": "Belum. Ini adalah laporan komunitas berstatus rancangan, bukan standar W3C. Chrome punya pratinjau dan origin trial. Anggap saja sebagai eksperimen."
+        },
+        {
+          "q": "Bisakah asisten AI mengubah pemesanan saya?",
+          "a": "Ada beberapa alat tulis. Di luar dasbor, alat itu langsung berjalan begitu dipanggil, jadi gunakan kunci baca-saja kecuali Anda punya langkah persetujuan."
+        },
+        {
+          "q": "Aksi mana yang hanya bisa lewat dasbor?",
+          "a": "Mengirim faktur lewat email ke tamu, pengembalian dana, pengisian survei INE, undangan tim, mengirim tautan tamu lewat email, menjawab pertanyaan Booking.com, dan pemeriksaan daftar tunggu yang mengirim pesan ke tamu."
+        },
+        {
+          "q": "Di mana kunci saya disimpan?",
+          "a": "Buat di halaman Kunci API, simpan di variabel lingkungan atau penyimpanan rahasia, dan cabut di sana jika bocor."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Mulai dengan satu alat baca-saja",
+      "text": "Buat kunci, hubungkan asisten Anda, tanyakan kedatangan besok. Tambahkan aksi tulis hanya setelah Anda punya proses untuk menyetujuinya.",
+      "talk": "Hubungi dukungan",
+      "guides": "Baca panduan"
+    }
   }
 }
