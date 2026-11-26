@@ -1723,6 +1723,12 @@
       ]
     },
     "per_month": "/ bulan",
+    "offer": {
+      "regular": "Harga normal",
+      "launch": "Harga peluncuran",
+      "badge": "Diskon 50% · waktu terbatas"
+    },
+    "tax": "belum termasuk pajak",
     "cta": "Mulai gratis",
     "note": "Skrip browser tetap gratis."
   },

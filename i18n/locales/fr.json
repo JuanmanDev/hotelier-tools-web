@@ -1723,6 +1723,12 @@
       ]
     },
     "per_month": "/ mois",
+    "offer": {
+      "regular": "Prix normal",
+      "launch": "Prix de lancement",
+      "badge": "−50 % · offre limitée"
+    },
+    "tax": "HT",
     "cta": "Commencer gratuitement",
     "note": "Les scripts du navigateur restent gratuits."
   },

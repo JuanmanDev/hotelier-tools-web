@@ -1715,6 +1715,12 @@
       ]
     },
     "per_month": "/ Monat",
+    "offer": {
+      "regular": "Regulärer Preis",
+      "launch": "Einführungspreis",
+      "badge": "50 % Rabatt · nur für kurze Zeit"
+    },
+    "tax": "zzgl. MwSt.",
     "cta": "Kostenlos starten",
     "note": "Die Browser-Skripte bleiben kostenlos."
   },

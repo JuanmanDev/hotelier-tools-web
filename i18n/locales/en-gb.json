@@ -1829,6 +1829,12 @@
       ]
     },
     "per_month": "/ month",
+    "offer": {
+      "regular": "Regular price",
+      "launch": "Launch price",
+      "badge": "50% off · limited time"
+    },
+    "tax": "excl. VAT",
     "cta": "Start free",
     "note": "The browser scripts stay free."
   },

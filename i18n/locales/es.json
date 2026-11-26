@@ -1730,6 +1730,12 @@
       ]
     },
     "per_month": "/ mes",
+    "offer": {
+      "regular": "Precio normal",
+      "launch": "Precio de lanzamiento",
+      "badge": "50 % de descuento · tiempo limitado"
+    },
+    "tax": "IVA no incluido",
     "cta": "Empezar gratis",
     "note": "Los scripts de navegador siguen siendo gratis."
   },

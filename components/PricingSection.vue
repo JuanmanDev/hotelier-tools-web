@@ -48,10 +48,10 @@
 
         <li class="relative rounded-3xl p-6 lg:p-8 ring-1 ring-gray-200 dark:ring-gray-700">
           <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">{{ t('pricing.later.period') }}</p>
-          <p class="flex items-baseline gap-2 mb-4">
-            <span class="font-display text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">50 €</span>
+          <PriceDrop :from="100" :to="50" class="mb-4">
             <span class="text-gray-500 dark:text-gray-400">{{ t('pricing.per_month') }}</span>
-          </p>
+            <span class="text-xs text-gray-500 dark:text-gray-400">{{ t('pricing.tax') }}</span>
+          </PriceDrop>
           <p class="text-gray-700 dark:text-gray-200 mb-5">{{ t('pricing.later.description') }}</p>
           <ul class="space-y-2.5">
             <li v-for="i in 3" :key="i" class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-200">

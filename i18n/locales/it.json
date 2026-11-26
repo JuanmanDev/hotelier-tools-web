@@ -1819,6 +1819,12 @@
       ]
     },
     "per_month": "/ mese",
+    "offer": {
+      "regular": "Prezzo normale",
+      "launch": "Prezzo di lancio",
+      "badge": "Sconto del 50% · per tempo limitato"
+    },
+    "tax": "IVA esclusa",
     "cta": "Inizia gratis",
     "note": "Gli script del browser restano gratuiti."
   },
