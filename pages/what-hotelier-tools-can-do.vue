@@ -29,13 +29,13 @@
       </nav>
 
       <main class="min-w-0">
-        <section v-for="s in sections" :id="s.id" :key="s.id" :aria-labelledby="`${s.id}-title`" class="scroll-mt-24 mb-14" tabindex="-1">
+        <section v-for="s in sections" :id="s.id" :key="s.id" :aria-labelledby="`${s.id}-title`" class="scroll-mt-24 mb-14 reveal" tabindex="-1">
           <h2 :id="`${s.id}-title`" class="text-2xl sm:text-3xl font-bold tracking-tight">{{ $t(`hub.sections.${s.id}.title`) }}</h2>
           <p class="mt-2 text-gray-600 dark:text-gray-300">{{ $t(`hub.sections.${s.id}.lead`) }}</p>
           <ul class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <li v-for="item in s.items" :key="item">
               <NuxtLink :to="localePath(`/blog/${slugs[item]}`)"
-                class="group block h-full rounded-2xl bg-white dark:bg-gray-800 p-5 ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-emerald-500 transition">
+                class="card group block h-full rounded-2xl bg-white dark:bg-gray-800 p-5 ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-emerald-500 transition">
                 <p class="font-semibold group-hover:text-emerald-700 dark:group-hover:text-emerald-300">{{ $t(`hub.items.${item}`) }} <span aria-hidden="true">&rarr;</span></p>
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400 font-mono break-all">{{ slugs[item] }}</p>
               </NuxtLink>
@@ -47,7 +47,7 @@
         <section id="faq" class="scroll-mt-24" aria-labelledby="faq-title" tabindex="-1">
           <h2 id="faq-title" class="text-2xl sm:text-3xl font-bold tracking-tight">{{ $t('hub.faq.title') }}</h2>
           <div class="mt-6 divide-y divide-gray-200 dark:divide-gray-800 rounded-2xl bg-white dark:bg-gray-800 ring-1 ring-gray-200 dark:ring-gray-700">
-            <details v-for="i in 4" :key="i" name="hub-faq" class="group p-5" :open="i === 1">
+            <details v-for="i in 4" :key="i" name="hub-faq" class="group p-5 reveal" :open="i === 1">
               <summary class="cursor-pointer font-semibold list-none flex justify-between gap-4">
                 {{ $t(`hub.faq.items.${i - 1}.q`) }} <span aria-hidden="true" class="text-emerald-600 group-open:rotate-45 transition-transform">+</span>
               </summary>
@@ -73,13 +73,20 @@
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-useSeoMeta({
-  title: () => t('hub.meta.title'),
-  description: () => t('hub.meta.description'),
-  ogTitle: () => t('hub.meta.ogTitle'),
-  ogDescription: () => t('hub.meta.ogDescription'),
+const { setSEO, setBreadcrumbs } = useSEO()
+
+// Canonical, hreflang for every language and the share card come from the shared SEO helper.
+setSEO('hub', {
+  title: t('hub.meta.title'),
+  description: t('hub.meta.description'),
+  ogTitle: t('hub.meta.ogTitle'),
+  ogDescription: t('hub.meta.ogDescription'),
   ogType: 'website',
 })
+setBreadcrumbs([
+  { name: t('nav.home'), url: '/' },
+  { name: t('hub.hero.title'), url: '/what-hotelier-tools-can-do' },
+])
 
 // Each card links to one guide. Slugs are the blog file names; labels come from hub.items.
 const slugs: Record<string, string> = {
@@ -151,6 +158,27 @@ useHead(() => {
 </script>
 
 <style scoped>
+/* Motion is opt-in: nothing moves unless the visitor allows it. Reveal-on-scroll uses scroll-driven
+   animations where supported; elsewhere the content simply stays visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 0.2s ease, box-shadow 0.2s ease, ring-color 0.2s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -12px rgb(0 0 0 / 0.25); }
+  .section-nav a { transition: background-color 0.2s ease, color 0.2s ease; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Scroll-spy with native CSS: the nav links highlight the section in view. Needs scroll-target-group on the nav. */
 .section-nav { scroll-target-group: auto; }
 .section-nav a:target-current { background-color: rgb(209 250 229); color: rgb(4 120 87); }

@@ -56,7 +56,7 @@
       <h2 class="text-3xl font-bold tracking-tight">{{ $t('webmcp.methods.title') }}</h2>
       <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">{{ $t('webmcp.methods.lead') }}</p>
       <div class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <article v-for="m in ['mcp', 'rest', 'webmcp', 'n8n']" :key="m" class="rounded-2xl bg-white dark:bg-gray-800 p-6 ring-1 ring-gray-200 dark:ring-gray-700 hover:-translate-y-0.5 hover:shadow-lg transition">
+        <article v-for="m in ['mcp', 'rest', 'webmcp', 'n8n']" :key="m" class="reveal rounded-2xl bg-white dark:bg-gray-800 p-6 ring-1 ring-gray-200 dark:ring-gray-700 hover:-translate-y-0.5 hover:shadow-lg transition">
           <h3 class="text-lg font-semibold">{{ $t(`webmcp.methods.${m}.name`) }}</h3>
           <p class="mt-1 text-sm text-emerald-700 dark:text-emerald-300">{{ $t(`webmcp.methods.${m}.for`) }}</p>
           <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">{{ $t(`webmcp.methods.${m}.text`) }}</p>
@@ -218,7 +218,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <h2 class="text-3xl font-bold tracking-tight">{{ $t('webmcp.capabilities.title') }}</h2>
         <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          <div v-for="g in ['g1', 'g2', 'g3', 'g4']" :key="g" class="rounded-2xl bg-gray-50 dark:bg-gray-900 p-6 ring-1 ring-gray-200 dark:ring-gray-700">
+          <div v-for="g in ['g1', 'g2', 'g3', 'g4']" :key="g" class="reveal rounded-2xl bg-gray-50 dark:bg-gray-900 p-6 ring-1 ring-gray-200 dark:ring-gray-700">
             <h3 class="font-semibold text-lg">{{ $t(`webmcp.capabilities.${g}.title`) }}</h3>
             <ul class="mt-3 space-y-2 text-sm text-gray-600 dark:text-gray-300 list-disc pl-5">
               <li v-for="i in 4" :key="i">{{ $t(`webmcp.capabilities.${g}.items.${i - 1}`) }}</li>
@@ -272,13 +272,19 @@ import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-useSeoMeta({
-  title: () => t('webmcp.meta.title'),
-  description: () => t('webmcp.meta.description'),
-  ogTitle: () => t('webmcp.meta.ogTitle'),
-  ogDescription: () => t('webmcp.meta.ogDescription'),
+const { setSEO, setBreadcrumbs } = useSEO()
+
+setSEO('webmcp', {
+  title: t('webmcp.meta.title'),
+  description: t('webmcp.meta.description'),
+  ogTitle: t('webmcp.meta.ogTitle'),
+  ogDescription: t('webmcp.meta.ogDescription'),
   ogType: 'website',
 })
+setBreadcrumbs([
+  { name: t('nav.home'), url: '/' },
+  { name: t('webmcp.hero.title_1'), url: '/webmcp' },
+])
 
 type Kind = 'read' | 'write' | 'dashboard'
 interface ToolItem { name: string; key: string; kind: Kind; input: Record<string, unknown>; output: Record<string, unknown> }
@@ -413,6 +419,19 @@ useHead(() => ({
 .flow-step { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .flow-step { animation: flow-in 0.6s ease both; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes flow-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 </style>
