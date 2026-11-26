@@ -2457,5 +2457,92 @@
       "talk": "คุยกับฝ่ายสนับสนุน",
       "webmcp": "ดูหน้าเครื่องมือ AI"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "เอกสารอ้างอิง API ของ Hotelier Tools: สเปก OpenAPI และ Swagger",
+      "description": "REST API ฉบับเต็มของ Hotelier Tools สำหรับ Little Hotelier: ดาวน์โหลดสเปก OpenAPI 3.0 วิธีเปิดใน Swagger คีย์ Bearer และทุก endpoint แยกกลุ่มพร้อมสิทธิ์",
+      "ogTitle": "เอกสารอ้างอิง API และสเปก OpenAPI ของ Hotelier Tools",
+      "ogDescription": "ดาวน์โหลดสเปก OpenAPI เปิดใน Swagger และดูทุก endpoint พร้อมสิทธิ์ที่ต้องใช้"
+    },
+    "hero": {
+      "eyebrow": "สำหรับนักพัฒนา",
+      "title": "เอกสารอ้างอิง API ของ Hotelier Tools",
+      "lead": "REST API เบื้องหลัง Hotelier Tools อธิบายด้วย OpenAPI 3.0 ดาวน์โหลดสเปก เปิดใน Swagger หรือดูทุก endpoint ด้านล่างพร้อมสิทธิ์ที่ต้องใช้",
+      "download": "ดาวน์โหลด OpenAPI JSON",
+      "swagger": "เปิดใน Swagger Editor",
+      "guide": "อ่านคู่มือ API"
+    },
+    "facts": {
+      "title": "สรุปสเปกโดยย่อ",
+      "version": "เวอร์ชัน API",
+      "openapi": "เวอร์ชัน OpenAPI",
+      "paths": "Paths",
+      "operations": "Operations",
+      "groups": "กลุ่ม",
+      "auth": "การยืนยันตัวตน",
+      "auth_value": "คีย์ Bearer (htk_…) หรือเซสชันของเบราว์เซอร์",
+      "servers": "Base URL",
+      "rate": "ขีดจำกัดการเรียก",
+      "rate_value": "100 คำขอต่อนาทีต่อที่อยู่ IP"
+    },
+    "how": {
+      "title": "วิธีใช้สเปก",
+      "steps": [
+        "ดาวน์โหลดไฟล์ JSON ด้านบน หรือคัดลอกที่อยู่ของไฟล์",
+        "เปิด Swagger Editor เลือก File จากนั้น Import URL หรือวาง JSON แล้วอ่าน endpoint",
+        "สร้างคีย์ API ที่ Developer, API and MCP, API Keys แล้ววางลงใน Authorize เป็นโทเค็น Bearer",
+        "เริ่มด้วย GET /account/context เพื่อยืนยันว่าคีย์ใช้งานได้ แล้วลองเรียกแบบอ่านอย่างเดียว เช่น GET /reservations"
+      ]
+    },
+    "auth": {
+      "title": "การยืนยันตัวตน",
+      "text": "ทุก endpoint ยกเว้นที่เปิดสาธารณะต้องใช้โทเค็น Bearer คีย์ขึ้นต้นด้วย htk_ ผูกกับหนึ่งพร็อพเพอร์ตี้ และทำงานในฐานะผู้ที่สร้างคีย์ด้วยบทบาทปัจจุบันของผู้นั้น มีเพียง GET /health, GET /openapi.json และ GET /methods ที่เปิดสาธารณะ",
+      "guide": "คู่มือการยืนยันตัวตนของ API"
+    },
+    "endpoints": {
+      "title": "ทุก endpoint แยกตามกลุ่ม",
+      "lead": "จัดกลุ่มตามที่สเปกกำหนด แต่ละแถวแสดงเมธอด พาธ สิ่งที่ทำ และสิทธิ์ที่ต้องใช้ เปิดกลุ่มเพื่อดู endpoint ในกลุ่มนั้น",
+      "method": "เมธอด",
+      "path": "พาธ",
+      "summary": "ทำอะไร",
+      "permission": "สิทธิ์",
+      "none": "ไม่มี",
+      "public": "สาธารณะ",
+      "bearer": "ต้องใช้คีย์",
+      "count": "operations"
+    },
+    "examples": {
+      "title": "เริ่มต้นอย่างรวดเร็ว",
+      "curl": "ตรวจสอบคีย์ แล้วแสดงรายการการจองของหนึ่งสัปดาห์",
+      "node": "การเรียกเดียวกันใน Node.js 22+"
+    },
+    "faq": {
+      "title": "คำถามเกี่ยวกับ API",
+      "items": [
+        {
+          "q": "สเปก OpenAPI อยู่ที่ไหน",
+          "a": "อยู่ที่ https://hotelier.tools/openapi/hotelier-tools-openapi.json และฉบับสดอยู่ที่ https://dashboard.hotelier.tools/api/v1/openapi.json เป็น OpenAPI 3.0.3 ชื่อ Hotelier Tools API"
+        },
+        {
+          "q": "นำเข้าสเปกใน Swagger UI หรือ Postman ได้ไหม",
+          "a": "ได้ ทั้งสองรองรับไฟล์หรือ URL ของ OpenAPI 3.0 JSON นำเข้าไฟล์ แล้วเพิ่มคีย์ Bearer ของคุณเพื่อลองเรียก"
+        },
+        {
+          "q": "API เสถียรหรือยัง",
+          "a": "ยังอยู่ในช่วงเบต้า ให้ล็อกการเชื่อมต่อของคุณตามวันที่ ตรวจสเปกก่อนปล่อยแต่ละครั้ง และดาวน์โหลดไฟล์ใหม่เมื่อมีการอัปเดต"
+        },
+        {
+          "q": "ต้องมีคีย์เพื่ออ่านสเปกไหม",
+          "a": "ไม่ต้อง สเปกและรายการเมธอดเปิดสาธารณะ ส่วนการเรียกข้อมูลพร็อพเพอร์ตี้ต้องใช้คีย์ที่มีสิทธิ์ตามที่ endpoint ระบุ"
+        }
+      ]
+    },
+    "cta": {
+      "title": "ต้องการความช่วยเหลือเรื่อง endpoint ไหม",
+      "text": "บอกเราว่าคุณกำลังสร้างการเรียกใดและควรคืนค่าอะไร พร้อมแนบพาธและรหัสข้อผิดพลาดที่ได้รับ",
+      "talk": "ติดต่อฝ่ายสนับสนุน",
+      "guides": "อ่านคู่มือ API"
+    }
   }
 }

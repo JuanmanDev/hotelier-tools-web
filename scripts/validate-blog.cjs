@@ -10,7 +10,7 @@ const enSlugs = new Set(fs.readdirSync(path.join(blogDir, 'en')).map(f => f.repl
 const scripts = new Set(fs.readdirSync(path.join(root, 'content/scripts/en')).map(f => f.replace(/\.md$/, '')))
 const features = new Set(['dashboard', 'invoicing', 'automated-checks', 'dynamic-pricing', 'guest-inbox', 'ai-assistant', 'ine-reports', 'waitlist', 'automations', 'api-mcp'])
 const categories = new Set(['ai', 'api', 'invoicing', 'operations', 'pricing', 'guests', 'compliance', 'tips'])
-const staticPages = new Set(['/', '/tools', '/tools/bot', '/tools/ui', '/tools/ui/instructions', '/chrome-extensions', '/faq', '/contact', '/documentation', '/blog', '/marketing', '/webmcp', '/what-hotelier-tools-can-do'])
+const staticPages = new Set(['/', '/tools', '/tools/bot', '/tools/ui', '/tools/ui/instructions', '/chrome-extensions', '/faq', '/contact', '/documentation', '/blog', '/marketing', '/webmcp', '/what-hotelier-tools-can-do', '/api-reference'])
 
 let problems = 0
 const report = (file, msg) => { problems++; console.log(`${file}: ${msg}`) }

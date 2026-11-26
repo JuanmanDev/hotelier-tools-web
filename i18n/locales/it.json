@@ -2391,5 +2391,92 @@
       "talk": "Parla con il supporto",
       "webmcp": "Vai alla pagina degli strumenti IA"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "API Hotelier Tools: specifica OpenAPI, Swagger e ogni endpoint",
+      "description": "API REST di Hotelier Tools per Little Hotelier: specifica OpenAPI 3.0 da scaricare, uso in Swagger, chiave Bearer e tutti gli endpoint.",
+      "ogTitle": "API Hotelier Tools e specifica OpenAPI",
+      "ogDescription": "Scarica la specifica OpenAPI, aprila in Swagger e consulta ogni endpoint con il suo permesso."
+    },
+    "hero": {
+      "eyebrow": "Sviluppatori",
+      "title": "Riferimento API di Hotelier Tools",
+      "lead": "L'API REST alla base di Hotelier Tools, descritta in OpenAPI 3.0. Scarica la specifica, aprila in Swagger o consulta qui sotto ogni endpoint con il permesso richiesto.",
+      "download": "Scarica OpenAPI JSON",
+      "swagger": "Apri in Swagger Editor",
+      "guide": "Leggi le guide API"
+    },
+    "facts": {
+      "title": "La specifica in sintesi",
+      "version": "Versione API",
+      "openapi": "Versione OpenAPI",
+      "paths": "Percorsi",
+      "operations": "Operazioni",
+      "groups": "Gruppi",
+      "auth": "Autenticazione",
+      "auth_value": "Chiave Bearer (htk_…) o sessione del browser",
+      "servers": "URL di base",
+      "rate": "Limite di richieste",
+      "rate_value": "100 richieste al minuto per indirizzo IP"
+    },
+    "how": {
+      "title": "Come usare la specifica",
+      "steps": [
+        "Scarica il file JSON qui sopra oppure copia il suo indirizzo.",
+        "Apri Swagger Editor, scegli File, poi Import URL o incolla il JSON, e leggi gli endpoint.",
+        "Crea una chiave API in Developer, API e MCP, API Keys e incollala in Authorize come token Bearer.",
+        "Inizia con GET /account/context per verificare che la chiave funzioni, poi prova chiamate di sola lettura come GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Autenticazione",
+      "text": "Ogni endpoint, tranne quelli pubblici, richiede un token Bearer. Le chiavi iniziano con htk_, sono legate a una sola struttura e agiscono come la persona che le ha create, con il suo ruolo attuale. Solo GET /health, GET /openapi.json e GET /methods sono pubblici.",
+      "guide": "Guida all'autenticazione API"
+    },
+    "endpoints": {
+      "title": "Ogni endpoint, per gruppo",
+      "lead": "Raggruppati come nella specifica. Ogni riga mostra il metodo, il percorso, cosa fa e il permesso richiesto. Apri un gruppo per vedere i suoi endpoint.",
+      "method": "Metodo",
+      "path": "Percorso",
+      "summary": "Cosa fa",
+      "permission": "Permesso",
+      "none": "nessuno",
+      "public": "pubblico",
+      "bearer": "chiave richiesta",
+      "count": "operazioni"
+    },
+    "examples": {
+      "title": "Avvio rapido",
+      "curl": "Verifica la chiave, poi elenca le prenotazioni di una settimana",
+      "node": "La stessa chiamata in Node.js 22+"
+    },
+    "faq": {
+      "title": "Domande sull'API",
+      "items": [
+        {
+          "q": "Dov'è la specifica OpenAPI?",
+          "a": "All'indirizzo https://hotelier.tools/openapi/hotelier-tools-openapi.json, mentre la versione live è su https://dashboard.hotelier.tools/api/v1/openapi.json. È OpenAPI 3.0.3, con titolo Hotelier Tools API."
+        },
+        {
+          "q": "Posso importare la specifica in Swagger UI o Postman?",
+          "a": "Sì. Entrambi accettano un file JSON o un URL OpenAPI 3.0. Importa il file, poi aggiungi la tua chiave Bearer per provare le chiamate."
+        },
+        {
+          "q": "L'API è stabile?",
+          "a": "È in beta. Collega la tua integrazione a una data, controlla la specifica prima di ogni rilascio e scarica di nuovo il file quando aggiorni."
+        },
+        {
+          "q": "Serve una chiave per leggere la specifica?",
+          "a": "No. La specifica e l'elenco dei metodi sono pubblici. Le chiamate ai dati della struttura richiedono una chiave con il permesso indicato dall'endpoint."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Serve aiuto con un endpoint?",
+      "text": "Dicci quale chiamata stai costruendo e cosa dovrebbe restituire. Includi il percorso e il codice di errore ricevuto.",
+      "talk": "Contatta il supporto",
+      "guides": "Leggi le guide API"
+    }
   }
 }

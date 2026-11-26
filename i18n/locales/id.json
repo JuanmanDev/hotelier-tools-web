@@ -2295,5 +2295,92 @@
       "talk": "Hubungi dukungan",
       "webmcp": "Lihat halaman alat AI"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "Referensi API Hotelier Tools: spesifikasi OpenAPI dan endpoint",
+      "description": "REST API Hotelier Tools untuk Little Hotelier: unduh spesifikasi OpenAPI 3.0, buka di Swagger, kunci Bearer, dan semua endpoint beserta izinnya.",
+      "ogTitle": "Referensi API Hotelier Tools dan spesifikasi OpenAPI",
+      "ogDescription": "Unduh spesifikasi OpenAPI, buka di Swagger, dan telusuri setiap endpoint beserta izinnya."
+    },
+    "hero": {
+      "eyebrow": "Pengembang",
+      "title": "Referensi API Hotelier Tools",
+      "lead": "REST API di balik Hotelier Tools, dijelaskan dalam OpenAPI 3.0. Unduh spesifikasinya, buka di Swagger, atau telusuri setiap endpoint di bawah beserta izin yang dibutuhkan.",
+      "download": "Unduh JSON OpenAPI",
+      "swagger": "Buka di Swagger Editor",
+      "guide": "Baca panduan API"
+    },
+    "facts": {
+      "title": "Spesifikasi sekilas",
+      "version": "Versi API",
+      "openapi": "Versi OpenAPI",
+      "paths": "Path",
+      "operations": "Operasi",
+      "groups": "Grup",
+      "auth": "Autentikasi",
+      "auth_value": "Kunci Bearer (htk_…) atau sesi browser",
+      "servers": "URL dasar",
+      "rate": "Batas permintaan",
+      "rate_value": "100 permintaan per menit per alamat IP"
+    },
+    "how": {
+      "title": "Cara menggunakan spesifikasi",
+      "steps": [
+        "Unduh file JSON di atas, atau salin alamatnya.",
+        "Buka Swagger Editor, pilih File, lalu Import URL atau tempel JSON-nya, dan baca endpoint-nya.",
+        "Buat kunci API di Developer, API dan MCP, API Keys, lalu tempel ke Authorize sebagai token Bearer.",
+        "Mulai dengan GET /account/context untuk memastikan kunci berfungsi, lalu coba panggilan baca saja seperti GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Autentikasi",
+      "text": "Setiap endpoint selain yang publik memerlukan token Bearer. Kunci diawali htk_, terikat pada satu properti, dan bertindak sebagai orang yang membuatnya, dengan peran orang tersebut saat ini. Hanya GET /health, GET /openapi.json, dan GET /methods yang publik.",
+      "guide": "Panduan autentikasi API"
+    },
+    "endpoints": {
+      "title": "Setiap endpoint, per grup",
+      "lead": "Dikelompokkan seperti dalam spesifikasi. Setiap baris menampilkan metode, path, fungsinya, dan izin yang dibutuhkan. Buka grup untuk melihat endpoint-nya.",
+      "method": "Metode",
+      "path": "Path",
+      "summary": "Fungsinya",
+      "permission": "Izin",
+      "none": "tidak ada",
+      "public": "publik",
+      "bearer": "perlu kunci",
+      "count": "operasi"
+    },
+    "examples": {
+      "title": "Mulai cepat",
+      "curl": "Periksa kunci, lalu tampilkan daftar reservasi selama seminggu",
+      "node": "Panggilan yang sama di Node.js 22+"
+    },
+    "faq": {
+      "title": "Pertanyaan tentang API",
+      "items": [
+        {
+          "q": "Di mana spesifikasi OpenAPI?",
+          "a": "Di https://hotelier.tools/openapi/hotelier-tools-openapi.json, dan versi langsungnya di https://dashboard.hotelier.tools/api/v1/openapi.json. Formatnya OpenAPI 3.0.3, berjudul Hotelier Tools API."
+        },
+        {
+          "q": "Bisakah saya mengimpor spesifikasi ke Swagger UI atau Postman?",
+          "a": "Bisa. Keduanya menerima file atau URL JSON OpenAPI 3.0. Impor filenya, lalu tambahkan kunci Bearer Anda untuk mencoba panggilan."
+        },
+        {
+          "q": "Apakah API ini stabil?",
+          "a": "API ini masih beta. Kunci integrasi Anda pada satu tanggal, periksa spesifikasi sebelum setiap rilis, dan unduh ulang file saat Anda memperbarui."
+        },
+        {
+          "q": "Apakah saya perlu kunci untuk membaca spesifikasi?",
+          "a": "Tidak. Spesifikasi dan daftar metode bersifat publik. Panggilan ke data properti memerlukan kunci dengan izin yang disebutkan endpoint."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Butuh bantuan dengan sebuah endpoint?",
+      "text": "Beri tahu kami panggilan apa yang sedang Anda buat dan apa yang seharusnya dikembalikan. Sertakan path dan kode kesalahan yang Anda terima.",
+      "talk": "Hubungi dukungan",
+      "guides": "Baca panduan API"
+    }
   }
 }

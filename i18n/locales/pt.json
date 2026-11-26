@@ -2391,5 +2391,92 @@
       "talk": "Falar com o suporte",
       "webmcp": "Ver a página das ferramentas de IA"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "API Hotelier Tools: especificação OpenAPI, Swagger e endpoints",
+      "description": "API REST da Hotelier Tools para o Little Hotelier: especificação OpenAPI 3.0 para descarregar, uso no Swagger, chave Bearer e todos os endpoints.",
+      "ogTitle": "Referência da API Hotelier Tools e especificação OpenAPI",
+      "ogDescription": "Descarregue a especificação OpenAPI, abra-a no Swagger e consulte cada endpoint com a sua permissão."
+    },
+    "hero": {
+      "eyebrow": "Programadores",
+      "title": "Referência da API Hotelier Tools",
+      "lead": "A API REST por trás da Hotelier Tools, descrita em OpenAPI 3.0. Descarregue a especificação, abra-a no Swagger ou consulte abaixo cada endpoint com a permissão de que precisa.",
+      "download": "Descarregar JSON OpenAPI",
+      "swagger": "Abrir no Swagger Editor",
+      "guide": "Ler os guias da API"
+    },
+    "facts": {
+      "title": "A especificação num relance",
+      "version": "Versão da API",
+      "openapi": "Versão do OpenAPI",
+      "paths": "Caminhos",
+      "operations": "Operações",
+      "groups": "Grupos",
+      "auth": "Autenticação",
+      "auth_value": "Chave Bearer (htk_…) ou sessão do navegador",
+      "servers": "URL base",
+      "rate": "Limite de pedidos",
+      "rate_value": "100 pedidos por minuto por endereço IP"
+    },
+    "how": {
+      "title": "Como usar a especificação",
+      "steps": [
+        "Descarregue o ficheiro JSON acima ou copie o respetivo endereço.",
+        "Abra o Swagger Editor, escolha File, depois Import URL ou cole o JSON, e leia os endpoints.",
+        "Crie uma chave de API em Developer, API and MCP, API Keys e cole-a em Authorize como token Bearer.",
+        "Comece com GET /account/context para confirmar que a chave funciona e depois experimente chamadas só de leitura, como GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Autenticação",
+      "text": "Todos os endpoints, exceto os públicos, exigem um token Bearer. As chaves começam por htk_, estão associadas a uma propriedade e atuam como a pessoa que as criou, com a função atual dessa pessoa. Apenas GET /health, GET /openapi.json e GET /methods são públicos.",
+      "guide": "Guia de autenticação da API"
+    },
+    "endpoints": {
+      "title": "Todos os endpoints, por grupo",
+      "lead": "Agrupados como na especificação. Cada linha mostra o método, o caminho, o que faz e a permissão de que precisa. Abra um grupo para ver os respetivos endpoints.",
+      "method": "Método",
+      "path": "Caminho",
+      "summary": "O que faz",
+      "permission": "Permissão",
+      "none": "nenhuma",
+      "public": "público",
+      "bearer": "chave necessária",
+      "count": "operações"
+    },
+    "examples": {
+      "title": "Início rápido",
+      "curl": "Verifique a chave e depois liste as reservas de uma semana",
+      "node": "A mesma chamada em Node.js 22+"
+    },
+    "faq": {
+      "title": "Perguntas sobre a API",
+      "items": [
+        {
+          "q": "Onde está a especificação OpenAPI?",
+          "a": "Em https://hotelier.tools/openapi/hotelier-tools-openapi.json, e a versão em direto está em https://dashboard.hotelier.tools/api/v1/openapi.json. É OpenAPI 3.0.3, com o título Hotelier Tools API."
+        },
+        {
+          "q": "Posso importar a especificação para o Swagger UI ou o Postman?",
+          "a": "Sim. Ambos aceitam um ficheiro ou URL JSON OpenAPI 3.0. Importe o ficheiro e depois adicione a sua chave Bearer para experimentar chamadas."
+        },
+        {
+          "q": "A API é estável?",
+          "a": "Está em beta. Fixe a sua integração a uma data, consulte a especificação antes de cada versão e descarregue o ficheiro de novo quando atualizar."
+        },
+        {
+          "q": "Preciso de uma chave para ler a especificação?",
+          "a": "Não. A especificação e a lista de métodos são públicas. As chamadas aos dados da propriedade exigem uma chave com a permissão indicada pelo endpoint."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Precisa de ajuda com um endpoint?",
+      "text": "Diga-nos que chamada está a construir e o que deve devolver. Inclua o caminho e o código de erro que obteve.",
+      "talk": "Contactar o suporte",
+      "guides": "Ler os guias da API"
+    }
   }
 }

@@ -2295,5 +2295,92 @@
       "talk": "Contacter le support",
       "webmcp": "Voir la page des outils IA"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "Référence API Hotelier Tools : spec OpenAPI, Swagger, endpoints",
+      "description": "L'API REST de Hotelier Tools pour Little Hotelier : spec OpenAPI 3.0 à télécharger, Swagger, clé Bearer et tous les endpoints avec leurs permissions.",
+      "ogTitle": "Référence API Hotelier Tools et spec OpenAPI",
+      "ogDescription": "Téléchargez la spec OpenAPI, ouvrez-la dans Swagger et parcourez chaque endpoint avec sa permission."
+    },
+    "hero": {
+      "eyebrow": "Développeurs",
+      "title": "Référence API Hotelier Tools",
+      "lead": "L'API REST derrière Hotelier Tools, décrite en OpenAPI 3.0. Téléchargez la spec, ouvrez-la dans Swagger ou parcourez ci-dessous chaque endpoint avec la permission requise.",
+      "download": "Télécharger le JSON OpenAPI",
+      "swagger": "Ouvrir dans Swagger Editor",
+      "guide": "Lire les guides de l'API"
+    },
+    "facts": {
+      "title": "La spec en un coup d'œil",
+      "version": "Version de l'API",
+      "openapi": "Version OpenAPI",
+      "paths": "Chemins",
+      "operations": "Opérations",
+      "groups": "Groupes",
+      "auth": "Authentification",
+      "auth_value": "Clé Bearer (htk_…) ou session de navigateur",
+      "servers": "URL de base",
+      "rate": "Limite de débit",
+      "rate_value": "100 requêtes par minute par adresse IP"
+    },
+    "how": {
+      "title": "Comment utiliser la spec",
+      "steps": [
+        "Téléchargez le fichier JSON ci-dessus, ou copiez son adresse.",
+        "Ouvrez Swagger Editor, choisissez File, puis Import URL ou collez le JSON, et lisez les endpoints.",
+        "Créez une clé API dans Developer, API and MCP, API Keys, puis collez-la dans Authorize comme jeton Bearer.",
+        "Commencez par GET /account/context pour vérifier que la clé fonctionne, puis essayez des appels en lecture seule comme GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Authentification",
+      "text": "Tous les endpoints, sauf les publics, exigent un jeton Bearer. Les clés commencent par htk_, sont liées à une seule propriété et agissent au nom de la personne qui les a créées, avec son rôle actuel. Seuls GET /health, GET /openapi.json et GET /methods sont publics.",
+      "guide": "Guide d'authentification de l'API"
+    },
+    "endpoints": {
+      "title": "Tous les endpoints, par groupe",
+      "lead": "Regroupés comme dans la spec. Chaque ligne indique la méthode, le chemin, ce que fait l'appel et la permission requise. Ouvrez un groupe pour voir ses endpoints.",
+      "method": "Méthode",
+      "path": "Chemin",
+      "summary": "Ce que ça fait",
+      "permission": "Permission",
+      "none": "aucune",
+      "public": "public",
+      "bearer": "clé requise",
+      "count": "opérations"
+    },
+    "examples": {
+      "title": "Démarrage rapide",
+      "curl": "Vérifier la clé, puis lister les réservations d'une semaine",
+      "node": "Le même appel en Node.js 22+"
+    },
+    "faq": {
+      "title": "Questions sur l'API",
+      "items": [
+        {
+          "q": "Où se trouve la spec OpenAPI ?",
+          "a": "À l'adresse https://hotelier.tools/openapi/hotelier-tools-openapi.json, et la version en direct est sur https://dashboard.hotelier.tools/api/v1/openapi.json. C'est de l'OpenAPI 3.0.3, intitulée Hotelier Tools API."
+        },
+        {
+          "q": "Puis-je importer la spec dans Swagger UI ou Postman ?",
+          "a": "Oui. Les deux acceptent un fichier ou une URL JSON OpenAPI 3.0. Importez le fichier, puis ajoutez votre clé Bearer pour tester les appels."
+        },
+        {
+          "q": "L'API est-elle stable ?",
+          "a": "Elle est en bêta. Fixez votre intégration à une date, vérifiez la spec avant chaque mise en production et re-téléchargez le fichier lors d'une mise à jour."
+        },
+        {
+          "q": "Faut-il une clé pour lire la spec ?",
+          "a": "Non. La spec et la liste des méthodes sont publiques. Les appels aux données de la propriété exigent une clé disposant de la permission indiquée par l'endpoint."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Besoin d'aide avec un endpoint ?",
+      "text": "Dites-nous quel appel vous construisez et ce qu'il doit renvoyer. Indiquez le chemin et le code d'erreur obtenu.",
+      "talk": "Contacter le support",
+      "guides": "Lire les guides de l'API"
+    }
   }
 }

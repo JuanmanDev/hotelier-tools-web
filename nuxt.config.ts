@@ -19,7 +19,7 @@ const featureRoutes = LOCALE_CODES.flatMap(code => {
 // The WebMCP landing page in every language
 const webmcpRoutes = LOCALE_CODES.flatMap(code => {
   const prefix = code === 'en' ? '' : `/${code}`
-  return [`${prefix}/webmcp`, `${prefix}/what-hotelier-tools-can-do`]
+  return [`${prefix}/webmcp`, `${prefix}/what-hotelier-tools-can-do`, `${prefix}/api-reference`]
 })
 
 // Every blog article that exists in each language (content/blog/<locale>/<slug>.md)
@@ -290,6 +290,7 @@ export default defineNuxtConfig({
     '/faq': { prerender: true },
     '/webmcp': { prerender: true },
     '/what-hotelier-tools-can-do': { prerender: true },
+    '/api-reference': { prerender: true },
     '/about': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true },

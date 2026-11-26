@@ -2401,5 +2401,92 @@
       "talk": "Talk to support",
       "webmcp": "See the AI tools page"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "Hotelier Tools API reference: OpenAPI spec and endpoints",
+      "description": "The Hotelier Tools REST API for Little Hotelier: download the OpenAPI 3.0 spec, open it in Swagger, use your Bearer key and browse every endpoint.",
+      "ogTitle": "Hotelier Tools API reference and OpenAPI spec",
+      "ogDescription": "Download the OpenAPI spec, open it in Swagger, and browse every endpoint with its permission."
+    },
+    "hero": {
+      "eyebrow": "Developers",
+      "title": "Hotelier Tools API reference",
+      "lead": "The REST API behind Hotelier Tools, described in OpenAPI 3.0. Download the spec, open it in Swagger, or browse every endpoint below with the permission it needs.",
+      "download": "Download OpenAPI JSON",
+      "swagger": "Open in Swagger Editor",
+      "guide": "Read the API guides"
+    },
+    "facts": {
+      "title": "The spec at a glance",
+      "version": "API version",
+      "openapi": "OpenAPI version",
+      "paths": "Paths",
+      "operations": "Operations",
+      "groups": "Groups",
+      "auth": "Authentication",
+      "auth_value": "Bearer key (htk_…) or browser session",
+      "servers": "Base URL",
+      "rate": "Rate limit",
+      "rate_value": "100 requests per minute per IP address"
+    },
+    "how": {
+      "title": "How to use the spec",
+      "steps": [
+        "Download the JSON file above, or copy its address.",
+        "Open Swagger Editor, choose File, then Import URL or paste the JSON, and read the endpoints.",
+        "Create an API key under Developer, API and MCP, API Keys and paste it into Authorise as a Bearer token.",
+        "Start with GET /account/context to confirm the key works, then try read-only calls such as GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Authentication",
+      "text": "Every endpoint except the public ones needs a Bearer token. Keys start with htk_, are bound to one property and act as the person who created them, with that person's current role. Only GET /health, GET /openapi.json and GET /methods are public.",
+      "guide": "API authentication guide"
+    },
+    "endpoints": {
+      "title": "Every endpoint, by group",
+      "lead": "Grouped as the spec groups them. Each row shows the method, the path, what it does and the permission it needs. Open a group to see its endpoints.",
+      "method": "Method",
+      "path": "Path",
+      "summary": "What it does",
+      "permission": "Permission",
+      "none": "none",
+      "public": "public",
+      "bearer": "key required",
+      "count": "operations"
+    },
+    "examples": {
+      "title": "Quick start",
+      "curl": "Check the key, then list reservations for a week",
+      "node": "The same call in Node.js 22+"
+    },
+    "faq": {
+      "title": "Questions about the API",
+      "items": [
+        {
+          "q": "Where is the OpenAPI spec?",
+          "a": "At https://hotelier.tools/openapi/hotelier-tools-openapi.json, and the live version is at https://dashboard.hotelier.tools/api/v1/openapi.json. It is OpenAPI 3.0.3, titled Hotelier Tools API."
+        },
+        {
+          "q": "Can I import the spec into Swagger UI or Postman?",
+          "a": "Yes. Both accept an OpenAPI 3.0 JSON file or URL. Import the file, then add your Bearer key to try calls."
+        },
+        {
+          "q": "Is the API stable?",
+          "a": "It is in beta. Pin your integration to a date, check the spec before each release, and re-download the file when you update."
+        },
+        {
+          "q": "Do I need a key to read the spec?",
+          "a": "No. The spec and the list of methods are public. Calls to property data need a key with the permission the endpoint names."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Need help with an endpoint?",
+      "text": "Tell us which call you are building and what it should return. Include the path and the error code you got.",
+      "talk": "Ask support",
+      "guides": "Read the API guides"
+    }
   }
 }

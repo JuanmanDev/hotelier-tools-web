@@ -2287,5 +2287,92 @@
       "talk": "Support kontaktieren",
       "webmcp": "Zur Seite über KI-Tools"
     }
+  },
+  "apiref": {
+    "meta": {
+      "title": "Hotelier Tools API-Referenz: OpenAPI-Spezifikation und Endpunkte",
+      "description": "Die REST API von Hotelier Tools für Little Hotelier: OpenAPI-3.0-Spezifikation, Swagger, Bearer-Schlüssel und alle Endpunkte mit Berechtigungen.",
+      "ogTitle": "Hotelier Tools API-Referenz und OpenAPI-Spezifikation",
+      "ogDescription": "Laden Sie die OpenAPI-Spezifikation herunter, öffnen Sie sie in Swagger und durchsuchen Sie jeden Endpunkt samt Berechtigung."
+    },
+    "hero": {
+      "eyebrow": "Entwickler",
+      "title": "Hotelier Tools API-Referenz",
+      "lead": "Die REST API hinter Hotelier Tools, beschrieben in OpenAPI 3.0. Laden Sie die Spezifikation herunter, öffnen Sie sie in Swagger oder durchsuchen Sie unten jeden Endpunkt mit der benötigten Berechtigung.",
+      "download": "OpenAPI JSON herunterladen",
+      "swagger": "Im Swagger Editor öffnen",
+      "guide": "API-Anleitungen lesen"
+    },
+    "facts": {
+      "title": "Die Spezifikation auf einen Blick",
+      "version": "API-Version",
+      "openapi": "OpenAPI-Version",
+      "paths": "Pfade",
+      "operations": "Operationen",
+      "groups": "Gruppen",
+      "auth": "Authentifizierung",
+      "auth_value": "Bearer-Schlüssel (htk_…) oder Browser-Sitzung",
+      "servers": "Basis-URL",
+      "rate": "Ratenlimit",
+      "rate_value": "100 Anfragen pro Minute pro IP-Adresse"
+    },
+    "how": {
+      "title": "So verwenden Sie die Spezifikation",
+      "steps": [
+        "Laden Sie oben die JSON-Datei herunter oder kopieren Sie ihre Adresse.",
+        "Öffnen Sie den Swagger Editor, wählen Sie File, dann Import URL oder fügen Sie das JSON ein, und lesen Sie die Endpunkte.",
+        "Erstellen Sie unter Developer, API and MCP, API Keys einen API-Schlüssel und fügen Sie ihn bei Authorize als Bearer-Token ein.",
+        "Beginnen Sie mit GET /account/context, um zu prüfen, ob der Schlüssel funktioniert, und testen Sie dann lesende Aufrufe wie GET /reservations."
+      ]
+    },
+    "auth": {
+      "title": "Authentifizierung",
+      "text": "Jeder Endpunkt außer den öffentlichen benötigt ein Bearer-Token. Schlüssel beginnen mit htk_, sind an eine Unterkunft gebunden und handeln als die Person, die sie erstellt hat, mit deren aktueller Rolle. Nur GET /health, GET /openapi.json und GET /methods sind öffentlich.",
+      "guide": "Anleitung zur API-Authentifizierung"
+    },
+    "endpoints": {
+      "title": "Jeder Endpunkt, nach Gruppen",
+      "lead": "Gruppiert, wie es die Spezifikation tut. Jede Zeile zeigt die Methode, den Pfad, was der Aufruf tut und die benötigte Berechtigung. Öffnen Sie eine Gruppe, um ihre Endpunkte zu sehen.",
+      "method": "Methode",
+      "path": "Pfad",
+      "summary": "Was er tut",
+      "permission": "Berechtigung",
+      "none": "keine",
+      "public": "öffentlich",
+      "bearer": "Schlüssel erforderlich",
+      "count": "Operationen"
+    },
+    "examples": {
+      "title": "Schnellstart",
+      "curl": "Schlüssel prüfen, dann Reservierungen einer Woche auflisten",
+      "node": "Derselbe Aufruf in Node.js 22+"
+    },
+    "faq": {
+      "title": "Fragen zur API",
+      "items": [
+        {
+          "q": "Wo finde ich die OpenAPI-Spezifikation?",
+          "a": "Unter https://hotelier.tools/openapi/hotelier-tools-openapi.json, die Live-Version unter https://dashboard.hotelier.tools/api/v1/openapi.json. Es ist OpenAPI 3.0.3 mit dem Titel Hotelier Tools API."
+        },
+        {
+          "q": "Kann ich die Spezifikation in Swagger UI oder Postman importieren?",
+          "a": "Ja. Beide akzeptieren eine OpenAPI-3.0-JSON-Datei oder -URL. Importieren Sie die Datei und ergänzen Sie dann Ihren Bearer-Schlüssel, um Aufrufe zu testen."
+        },
+        {
+          "q": "Ist die API stabil?",
+          "a": "Sie befindet sich in der Beta. Legen Sie Ihre Integration auf ein Datum fest, prüfen Sie die Spezifikation vor jeder Veröffentlichung und laden Sie die Datei bei Updates erneut herunter."
+        },
+        {
+          "q": "Brauche ich einen Schlüssel, um die Spezifikation zu lesen?",
+          "a": "Nein. Die Spezifikation und die Liste der Methoden sind öffentlich. Aufrufe für Unterkunftsdaten benötigen einen Schlüssel mit der Berechtigung, die der Endpunkt nennt."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Brauchen Sie Hilfe bei einem Endpunkt?",
+      "text": "Sagen Sie uns, welchen Aufruf Sie entwickeln und was er zurückgeben soll. Nennen Sie den Pfad und den erhaltenen Fehlercode.",
+      "talk": "Support fragen",
+      "guides": "API-Anleitungen lesen"
+    }
   }
 }
