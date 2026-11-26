@@ -2176,5 +2176,118 @@
       "talk": "Hubungi dukungan",
       "guides": "Baca panduan"
     }
+  },
+  "hub": {
+    "meta": {
+      "title": "Apa yang bisa dilakukan Hotelier Tools untuk Anda: AI, pesan, faktur, harga, dan otomatisasi untuk Little Hotelier",
+      "description": "Semua tugas utama Hotelier Tools untuk hotel Little Hotelier: balasan tamu AI, deskripsi terjemahan, pemeriksaan, pengingat, faktur, harga, daftar harian, dan alat pengembang, lengkap dengan panduan dan tangkapan layar.",
+      "ogTitle": "Apa yang bisa dilakukan Hotelier Tools untuk Anda",
+      "ogDescription": "Balasan tamu AI, terjemahan, pemeriksaan, pengingat, faktur, harga, dan alat pengembang untuk Little Hotelier, dengan panduan untuk masing-masing."
+    },
+    "hero": {
+      "eyebrow": "Hotelier Tools untuk Little Hotelier",
+      "title": "Apa yang bisa dilakukan Hotelier Tools untuk Anda",
+      "lead": "Setiap kartu adalah tugas yang dikerjakan perangkat lunak untuk hotel, lengkap dengan panduan langkah demi langkah dan tangkapan layar. Mulai dari panduan pengaturan, atau langsung ke tugas yang Anda butuhkan hari ini.",
+      "cta_setup": "Mulai dengan panduan pengaturan",
+      "cta_translate": "Lihat contoh terjemahan"
+    },
+    "nav": {
+      "label": "Bagian di halaman ini",
+      "start": "Mulai di sini",
+      "messaging": "Pesan dan AI",
+      "front": "Resepsionis",
+      "money": "Uang dan faktur",
+      "pricing": "Harga",
+      "dev": "Pengembang dan alat AI",
+      "faq": "Pertanyaan"
+    },
+    "sections": {
+      "start": {
+        "title": "Mulai di sini",
+        "lead": "Atur dalam satu sore, lalu ajari AI fakta Anda."
+      },
+      "messaging": {
+        "title": "Pesan dan AI",
+        "lead": "Jawab tamu dengan cepat, dalam bahasa mereka, dari fakta Anda sendiri."
+      },
+      "front": {
+        "title": "Resepsionis dan operasional",
+        "lead": "Tangkap masalah sebelum tamu tiba, dan jaga tim tetap sejalan."
+      },
+      "money": {
+        "title": "Uang dan faktur",
+        "lead": "Terima pembayaran, tagih saldo, dan arsipkan faktur tanpa tumpukan dokumen."
+      },
+      "pricing": {
+        "title": "Harga dan persaingan",
+        "lead": "Lihat tarif hotel di sekitar dan tetapkan aturan Anda sendiri."
+      },
+      "dev": {
+        "title": "Pengembang dan alat AI",
+        "lead": "Hubungkan asisten AI, n8n, dan kode Anda sendiri ke properti Anda."
+      }
+    },
+    "items": {
+      "setup": "Pengaturan hari pertama",
+      "teach_ai": "Ajari AI FAQ Anda",
+      "translate_setup": "Terjemahkan pengaturan dengan AI",
+      "ai_replies": "Balasan tamu AI",
+      "frontdesk_ai": "Asisten AI resepsionis",
+      "booking_msgs": "Pesan Booking.com",
+      "expedia_msgs": "Pesan Expedia",
+      "whatsapp": "Pesan WhatsApp",
+      "checks": "Pemeriksaan otomatis",
+      "checklist": "Daftar periksa resepsionis",
+      "daily_lists": "Daftar harian yang bisa dicetak",
+      "extra_beds": "Tempat tidur tambahan dan boks bayi",
+      "checkin_links": "Tautan check-in online",
+      "team": "Peran dan login tim",
+      "scheduled": "Tugas terjadwal",
+      "waitlist_queue": "Antrean permintaan ketersediaan",
+      "company_invoice": "Tagih faktur ke perusahaan",
+      "download_invoices": "Unduh semua faktur",
+      "supplier_invoices": "Faktur pemasok lewat email",
+      "ai_invoices": "AI membaca faktur pemasok",
+      "reminders": "Pengingat pembayaran",
+      "payment_links": "Tautan pembayaran",
+      "expedia_collect": "Pembayaran Expedia Collect",
+      "competitors": "Harga pesaing",
+      "dynamic": "Harga dinamis",
+      "commission": "Komisi Booking.com",
+      "waitlist": "Daftar tunggu untuk tanggal penuh",
+      "six_ways": "Enam cara mengendalikannya",
+      "tools_list": "Alat MCP, baca dan tulis",
+      "prompts": "Prompt untuk asisten Anda",
+      "api": "Kunci REST API",
+      "n8n": "Alur kerja n8n",
+      "webmcp": "WebMCP di situs web Anda"
+    },
+    "faq": {
+      "title": "Pertanyaan yang sering diajukan",
+      "items": [
+        {
+          "q": "Apakah saya harus paham teknis untuk memakai panduan ini?",
+          "a": "Tidak untuk sebagian besar tugas. Panduan menampilkan layar dan tombolnya. Panduan pengembang, seperti REST API dan n8n, menyertakan kode bagi yang ingin melakukan otomatisasi."
+        },
+        {
+          "q": "Apakah AI akan mengirim pesan ke tamu sendiri?",
+          "a": "Balasan disusun dari sumber Anda dan ditinjau di kotak masuk sebelum dikirim. Baca setiap draf, atau gunakan langkah persetujuan yang ditampilkan layar."
+        },
+        {
+          "q": "Apakah ada yang aktif secara default?",
+          "a": "Pengingat pembayaran mulai dalam keadaan nonaktif. Aktifkan hanya setelah Anda menggunakan Preview. Lihat panduan pengaturan untuk urutan pengaktifannya."
+        },
+        {
+          "q": "Dari mana saya mulai jika hanya punya satu jam?",
+          "a": "Hubungkan Little Hotelier, isi data properti Anda, dan aktifkan dua pemeriksaan otomatis. Lalu tambahkan FAQ Anda."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Belum yakin mulai dari tugas yang mana?",
+      "text": "Ceritakan apa yang paling menyita waktu di meja Anda dan kami akan mengarahkan ke panduan yang tepat.",
+      "talk": "Hubungi dukungan",
+      "webmcp": "Lihat halaman alat AI"
+    }
   }
 }

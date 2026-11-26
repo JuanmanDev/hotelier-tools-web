@@ -2176,5 +2176,118 @@
       "talk": "Parler au support",
       "guides": "Lire les guides"
     }
+  },
+  "hub": {
+    "meta": {
+      "title": "Ce que Hotelier Tools peut faire pour vous : IA, messagerie, factures, tarifs et automatisation pour Little Hotelier",
+      "description": "Toutes les tâches principales de Hotelier Tools pour un hôtel Little Hotelier : réponses IA aux clients, descriptions traduites, contrôles, relances, factures, tarifs, listes du jour et outils développeurs, avec guides et captures.",
+      "ogTitle": "Ce que Hotelier Tools peut faire pour vous",
+      "ogDescription": "Réponses IA aux clients, traduction, contrôles, relances, factures, tarifs et outils développeurs pour Little Hotelier, avec un guide pour chaque tâche."
+    },
+    "hero": {
+      "eyebrow": "Hotelier Tools pour Little Hotelier",
+      "title": "Ce que Hotelier Tools peut faire pour vous",
+      "lead": "Chaque carte est une tâche que le logiciel accomplit pour un hôtel, avec un guide pas à pas et des captures d'écran. Commencez par le guide de prise en main, ou passez directement à la tâche dont vous avez besoin aujourd'hui.",
+      "cta_setup": "Commencer par le guide de prise en main",
+      "cta_translate": "Voir l'exemple de traduction"
+    },
+    "nav": {
+      "label": "Sections de cette page",
+      "start": "Par où commencer",
+      "messaging": "Messagerie et IA",
+      "front": "Réception",
+      "money": "Argent et factures",
+      "pricing": "Tarifs",
+      "dev": "Développeurs et outils IA",
+      "faq": "Questions"
+    },
+    "sections": {
+      "start": {
+        "title": "Par où commencer",
+        "lead": "Installez tout en un après-midi, puis apprenez vos informations à l'IA."
+      },
+      "messaging": {
+        "title": "Messagerie et IA",
+        "lead": "Répondez vite aux clients, dans leur langue, à partir de vos propres informations."
+      },
+      "front": {
+        "title": "Réception et exploitation",
+        "lead": "Repérez les problèmes avant l'arrivée des clients et gardez l'équipe synchronisée."
+      },
+      "money": {
+        "title": "Argent et factures",
+        "lead": "Encaissez, relancez les soldes et classez les factures sans pile de papiers."
+      },
+      "pricing": {
+        "title": "Tarifs et concurrence",
+        "lead": "Voyez ce que facturent les hôtels voisins et définissez vos propres règles."
+      },
+      "dev": {
+        "title": "Développeurs et outils IA",
+        "lead": "Connectez des assistants IA, n8n et votre propre code à votre établissement."
+      }
+    },
+    "items": {
+      "setup": "Prise en main, premier jour",
+      "teach_ai": "Apprendre votre FAQ à l'IA",
+      "translate_setup": "Traduire votre configuration avec l'IA",
+      "ai_replies": "Réponses IA aux clients",
+      "frontdesk_ai": "Assistant IA de réception",
+      "booking_msgs": "Messages Booking.com",
+      "expedia_msgs": "Messages Expedia",
+      "whatsapp": "Messagerie WhatsApp",
+      "checks": "Contrôles automatiques",
+      "checklist": "Liste de contrôle de la réception",
+      "daily_lists": "Listes du jour imprimables",
+      "extra_beds": "Lits supplémentaires et lits bébé",
+      "checkin_links": "Liens d'enregistrement en ligne",
+      "team": "Rôles et connexions de l'équipe",
+      "scheduled": "Tâches planifiées",
+      "waitlist_queue": "File des demandes de disponibilité",
+      "company_invoice": "Facturer une entreprise",
+      "download_invoices": "Télécharger toutes les factures",
+      "supplier_invoices": "Factures fournisseurs par e-mail",
+      "ai_invoices": "L'IA lit les factures fournisseurs",
+      "reminders": "Relances de paiement",
+      "payment_links": "Liens de paiement",
+      "expedia_collect": "Paiements Expedia Collect",
+      "competitors": "Tarifs des concurrents",
+      "dynamic": "Tarification dynamique",
+      "commission": "Commission Booking.com",
+      "waitlist": "Liste d'attente pour les dates complètes",
+      "six_ways": "Six façons de le contrôler",
+      "tools_list": "Outils MCP, lecture et écriture",
+      "prompts": "Prompts pour votre assistant",
+      "api": "Clés API REST",
+      "n8n": "Workflows n8n",
+      "webmcp": "WebMCP sur votre site web"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "Faut-il être technicien pour utiliser ces guides ?",
+          "a": "Non, pour la plupart des tâches. Les guides montrent les écrans et les boutons. Les guides pour développeurs, comme l'API REST et n8n, contiennent du code pour ceux qui veulent automatiser."
+        },
+        {
+          "q": "L'IA enverra-t-elle des messages aux clients toute seule ?",
+          "a": "Les réponses sont rédigées à partir de vos sources et relues dans la boîte de réception avant leur envoi. Lisez chaque brouillon, ou utilisez l'étape d'approbation que l'écran affiche."
+        },
+        {
+          "q": "Quelque chose est-il activé par défaut ?",
+          "a": "Les relances de paiement sont désactivées au départ. Activez-les seulement après avoir utilisé Preview. Consultez le guide de prise en main pour connaître l'ordre d'activation."
+        },
+        {
+          "q": "Par où commencer si je n'ai qu'une heure ?",
+          "a": "Connectez Little Hotelier, renseignez les informations de votre établissement et activez deux contrôles automatiques. Ajoutez ensuite votre FAQ."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Vous ne savez pas par quelle tâche commencer ?",
+      "text": "Dites-nous ce qui prend le plus de temps à votre réception et nous vous orienterons vers le bon guide.",
+      "talk": "Contacter le support",
+      "webmcp": "Voir la page des outils IA"
+    }
   }
 }

@@ -410,7 +410,9 @@ useHead(() => ({
 </script>
 
 <style scoped>
-.flow-step { animation: flow-in 0.6s ease both; }
+.flow-step { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-step { animation: flow-in 0.6s ease both; }
+}
 @keyframes flow-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .flow-step { animation: none; } }
 </style>

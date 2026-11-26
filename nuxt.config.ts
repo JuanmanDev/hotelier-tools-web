@@ -17,7 +17,10 @@ const featureRoutes = LOCALE_CODES.flatMap(code => {
 })
 
 // The WebMCP landing page in every language
-const webmcpRoutes = LOCALE_CODES.map(code => (code === 'en' ? '/webmcp' : `/${code}/webmcp`))
+const webmcpRoutes = LOCALE_CODES.flatMap(code => {
+  const prefix = code === 'en' ? '' : `/${code}`
+  return [`${prefix}/webmcp`, `${prefix}/what-hotelier-tools-can-do`]
+})
 
 // Every blog article that exists in each language (content/blog/<locale>/<slug>.md)
 const blogRoutes = LOCALE_CODES.flatMap((code) => {
@@ -236,6 +239,8 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       failOnError: false,
+      // Fewer parallel jobs: each OG image render holds a lot of memory (the Vercel build ran out of heap)
+      concurrency: 2,
       // The crawler follows language links out of redirect pages and invents paths like
       // /de/de/tools/bot/checkout or /de/sitemap.xml; none of them is a real page
       ignore: [
@@ -284,6 +289,7 @@ export default defineNuxtConfig({
     '/documentation': { prerender: true },
     '/faq': { prerender: true },
     '/webmcp': { prerender: true },
+    '/what-hotelier-tools-can-do': { prerender: true },
     '/about': { prerender: true },
     '/privacy': { prerender: true },
     '/terms': { prerender: true },

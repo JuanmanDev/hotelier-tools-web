@@ -2168,5 +2168,118 @@
       "talk": "Support kontaktieren",
       "guides": "Anleitungen lesen"
     }
+  },
+  "hub": {
+    "meta": {
+      "title": "Was Hotelier Tools für Sie tun kann: KI, Nachrichten, Rechnungen, Preise und Automatisierung für Little Hotelier",
+      "description": "Alle wichtigen Aufgaben, die Hotelier Tools für ein Little-Hotelier-Hotel übernimmt: KI-Gästeantworten, übersetzte Beschreibungen, Prüfungen, Erinnerungen, Rechnungen, Preise, Tageslisten und Entwickler-Tools, mit Anleitungen und Screenshots.",
+      "ogTitle": "Was Hotelier Tools für Sie tun kann",
+      "ogDescription": "KI-Gästeantworten, Übersetzung, Prüfungen, Erinnerungen, Rechnungen, Preise und Entwickler-Tools für Little Hotelier, mit je einer Anleitung."
+    },
+    "hero": {
+      "eyebrow": "Hotelier Tools für Little Hotelier",
+      "title": "Was Hotelier Tools für Sie tun kann",
+      "lead": "Jede Karte steht für eine Aufgabe, die die Software für ein Hotel übernimmt, mit Schritt-für-Schritt-Anleitung und Screenshots. Beginnen Sie mit der Einrichtungsanleitung oder springen Sie direkt zur Aufgabe, die Sie heute brauchen.",
+      "cta_setup": "Mit der Einrichtungsanleitung starten",
+      "cta_translate": "Das Übersetzungsbeispiel ansehen"
+    },
+    "nav": {
+      "label": "Abschnitte auf dieser Seite",
+      "start": "Hier starten",
+      "messaging": "Nachrichten und KI",
+      "front": "Rezeption",
+      "money": "Geld und Rechnungen",
+      "pricing": "Preise",
+      "dev": "Entwickler und KI-Tools",
+      "faq": "Fragen"
+    },
+    "sections": {
+      "start": {
+        "title": "Hier starten",
+        "lead": "An einem Nachmittag eingerichtet, dann bringen Sie der KI Ihre Fakten bei."
+      },
+      "messaging": {
+        "title": "Nachrichten und KI",
+        "lead": "Gäste schnell, in ihrer Sprache und anhand Ihrer eigenen Fakten beantworten."
+      },
+      "front": {
+        "title": "Rezeption und Betrieb",
+        "lead": "Probleme erkennen, bevor die Gäste anreisen, und das Team auf demselben Stand halten."
+      },
+      "money": {
+        "title": "Geld und Rechnungen",
+        "lead": "Zahlungen erhalten, offene Beträge nachfassen und Rechnungen ablegen, ohne Papierberg."
+      },
+      "pricing": {
+        "title": "Preise und Wettbewerb",
+        "lead": "Sehen, was Hotels in der Nähe verlangen, und eigene Regeln festlegen."
+      },
+      "dev": {
+        "title": "Entwickler und KI-Tools",
+        "lead": "KI-Assistenten, n8n und Ihren eigenen Code mit Ihrer Unterkunft verbinden."
+      }
+    },
+    "items": {
+      "setup": "Einrichtung am ersten Tag",
+      "teach_ai": "Der KI Ihre FAQ beibringen",
+      "translate_setup": "Ihre Einrichtung mit KI übersetzen",
+      "ai_replies": "KI-Gästeantworten",
+      "frontdesk_ai": "KI-Assistent für die Rezeption",
+      "booking_msgs": "Booking.com-Nachrichten",
+      "expedia_msgs": "Expedia-Nachrichten",
+      "whatsapp": "WhatsApp-Nachrichten",
+      "checks": "Automatische Prüfungen",
+      "checklist": "Checkliste für die Rezeption",
+      "daily_lists": "Druckbare Tageslisten",
+      "extra_beds": "Zustellbetten und Babybetten",
+      "checkin_links": "Online-Check-in-Links",
+      "team": "Teamrollen und Logins",
+      "scheduled": "Geplante Aufgaben",
+      "waitlist_queue": "Warteschlange für Verfügbarkeitsanfragen",
+      "company_invoice": "Rechnung an ein Unternehmen",
+      "download_invoices": "Alle Rechnungen herunterladen",
+      "supplier_invoices": "Lieferantenrechnungen per E-Mail",
+      "ai_invoices": "KI liest Lieferantenrechnungen",
+      "reminders": "Zahlungserinnerungen",
+      "payment_links": "Zahlungslinks",
+      "expedia_collect": "Expedia-Collect-Zahlungen",
+      "competitors": "Preise der Mitbewerber",
+      "dynamic": "Dynamische Preise",
+      "commission": "Booking.com-Provision",
+      "waitlist": "Warteliste für ausgebuchte Termine",
+      "six_ways": "Sechs Wege zur Steuerung",
+      "tools_list": "MCP-Tools, lesen und schreiben",
+      "prompts": "Prompts für Ihren Assistenten",
+      "api": "REST-API-Schlüssel",
+      "n8n": "n8n-Workflows",
+      "webmcp": "WebMCP auf Ihrer Website"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Muss ich technisch versiert sein, um diese Anleitungen zu nutzen?",
+          "a": "Für die meisten Aufgaben nicht. Die Anleitungen zeigen die Bildschirme und Schaltflächen. Entwickleranleitungen, etwa zur REST API und zu n8n, enthalten Code für alle, die automatisieren möchten."
+        },
+        {
+          "q": "Sendet die KI von sich aus Nachrichten an Gäste?",
+          "a": "Antworten werden aus Ihren Quellen entworfen und im Posteingang geprüft, bevor sie rausgehen. Lesen Sie jeden Entwurf oder nutzen Sie den Freigabeschritt, den der Bildschirm anzeigt."
+        },
+        {
+          "q": "Ist etwas standardmäßig eingeschaltet?",
+          "a": "Zahlungserinnerungen sind zunächst aus. Schalten Sie sie erst ein, nachdem Sie Preview genutzt haben. Die Reihenfolge zum Einschalten finden Sie in der Einrichtungsanleitung."
+        },
+        {
+          "q": "Wo fange ich an, wenn ich nur eine Stunde habe?",
+          "a": "Verbinden Sie Little Hotelier, tragen Sie Ihre Unterkunftsdaten ein und schalten Sie zwei automatische Prüfungen ein. Fügen Sie danach Ihre FAQ hinzu."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Unsicher, mit welcher Aufgabe Sie beginnen sollen?",
+      "text": "Sagen Sie uns, was an Ihrer Rezeption die meiste Zeit kostet, und wir verweisen Sie auf die passende Anleitung.",
+      "talk": "Support kontaktieren",
+      "webmcp": "Zur Seite über KI-Tools"
+    }
   }
 }

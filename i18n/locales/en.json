@@ -2141,5 +2141,118 @@
       "talk": "Talk to support",
       "guides": "Read the guides"
     }
+  },
+  "hub": {
+    "meta": {
+      "title": "What Hotelier Tools can do for you: AI, messaging, invoices, pricing and automation for Little Hotelier",
+      "description": "Every main job Hotelier Tools does for a Little Hotelier hotel: AI guest replies, translated descriptions, checks, reminders, invoices, pricing, daily lists and developer tools, with guides and screenshots.",
+      "ogTitle": "What Hotelier Tools can do for you",
+      "ogDescription": "AI guest replies, translation, checks, reminders, invoices, pricing and developer tools for Little Hotelier, with a guide for each."
+    },
+    "hero": {
+      "eyebrow": "Hotelier Tools for Little Hotelier",
+      "title": "What Hotelier Tools can do for you",
+      "lead": "Each card is a job the software does for a hotel, with a step-by-step guide and screenshots. Start with the setup guide, or jump to the job you need today.",
+      "cta_setup": "Start with the setup guide",
+      "cta_translate": "See the translation example"
+    },
+    "nav": {
+      "label": "Sections on this page",
+      "start": "Start here",
+      "messaging": "Messaging and AI",
+      "front": "Front desk",
+      "money": "Money and invoices",
+      "pricing": "Pricing",
+      "dev": "Developers and AI tools",
+      "faq": "Questions"
+    },
+    "sections": {
+      "start": {
+        "title": "Start here",
+        "lead": "Set up in an afternoon, then teach the AI your facts."
+      },
+      "messaging": {
+        "title": "Messaging and AI",
+        "lead": "Answer guests fast, in their language, from your own facts."
+      },
+      "front": {
+        "title": "Front desk and operations",
+        "lead": "Catch problems before guests arrive, and keep the team in step."
+      },
+      "money": {
+        "title": "Money and invoices",
+        "lead": "Get paid, chase balances and file invoices without the paperwork pile."
+      },
+      "pricing": {
+        "title": "Pricing and competition",
+        "lead": "See what nearby hotels charge and set your own rules."
+      },
+      "dev": {
+        "title": "Developers and AI tools",
+        "lead": "Connect AI assistants, n8n and your own code to your property."
+      }
+    },
+    "items": {
+      "setup": "First-day setup",
+      "teach_ai": "Teach the AI your FAQ",
+      "translate_setup": "Translate your setup with AI",
+      "ai_replies": "AI guest replies",
+      "frontdesk_ai": "AI front desk assistant",
+      "booking_msgs": "Booking.com messages",
+      "expedia_msgs": "Expedia messages",
+      "whatsapp": "WhatsApp messaging",
+      "checks": "Automated checks",
+      "checklist": "Front desk checklist",
+      "daily_lists": "Printable daily lists",
+      "extra_beds": "Extra beds and cots",
+      "checkin_links": "Online check-in links",
+      "team": "Team roles and logins",
+      "scheduled": "Scheduled tasks",
+      "waitlist_queue": "Availability request queue",
+      "company_invoice": "Invoice a company",
+      "download_invoices": "Download all invoices",
+      "supplier_invoices": "Supplier invoices by email",
+      "ai_invoices": "AI reads supplier invoices",
+      "reminders": "Payment reminders",
+      "payment_links": "Payment links",
+      "expedia_collect": "Expedia Collect payments",
+      "competitors": "Competitor prices",
+      "dynamic": "Dynamic pricing",
+      "commission": "Booking.com commission",
+      "waitlist": "Waitlist for sold-out dates",
+      "six_ways": "Six ways to control it",
+      "tools_list": "MCP tools, read and write",
+      "prompts": "Prompts for your assistant",
+      "api": "REST API keys",
+      "n8n": "n8n workflows",
+      "webmcp": "WebMCP on your website"
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "items": [
+        {
+          "q": "Do I need to be technical to use these guides?",
+          "a": "No for most jobs. The guides show the screens and the buttons. Developer guides, such as the REST API and n8n, include code for people who want to automate."
+        },
+        {
+          "q": "Will the AI send messages to guests on its own?",
+          "a": "Replies are drafted from your sources and reviewed in the inbox before they go out. Read each draft, or use the approval step the screen shows."
+        },
+        {
+          "q": "Is anything switched on by default?",
+          "a": "Payment reminders start off. Turn them on only after you have used Preview. Check the setup guide for the order to switch things on."
+        },
+        {
+          "q": "Where do I start if I have only one hour?",
+          "a": "Connect Little Hotelier, fill in your property details, and turn on two automated checks. Then add your FAQ."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Not sure which job to start with?",
+      "text": "Tell us what takes the most time at your desk and we will point you to the right guide.",
+      "talk": "Talk to support",
+      "webmcp": "See the AI tools page"
+    }
   }
 }
