@@ -11,7 +11,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "start": "node .output/server/index.mjs",
-    "validate:blog": "node scripts/validate-blog.cjs"
+    "validate:blog": "node scripts/validate-blog.cjs",
+    "openapi:index": "node scripts/build-openapi-index.cjs"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,2135 @@
+{
+  "generatedFrom": "public/openapi/hotelier-tools-openapi.json",
+  "title": "Hotelier Tools API",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "pathCount": 205,
+  "operationCount": 244,
+  "groupCount": 28,
+  "servers": [
+    "/api/v1",
+    "https://dashboard.hotelier.tools/api/v1"
+  ],
+  "groups": [
+    {
+      "tag": "Methods",
+      "count": 26,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/methods",
+          "summary": "List All Methods",
+          "permission": "",
+          "operationId": "listMethods",
+          "auth": "public"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getReservations",
+          "summary": "getReservations",
+          "permission": "reservations.view",
+          "operationId": "run_getReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getReservationDetails",
+          "summary": "getReservationDetails",
+          "permission": "reservations.view",
+          "operationId": "run_getReservationDetails",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getReservationsByDateRange",
+          "summary": "getReservationsByDateRange",
+          "permission": "reservations.view",
+          "operationId": "run_getReservationsByDateRange",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/addPaymentRecord",
+          "summary": "addPaymentRecord",
+          "permission": "developer.raw",
+          "operationId": "run_addPaymentRecord",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getNewReservationTemplate",
+          "summary": "getNewReservationTemplate",
+          "permission": "reservations.view",
+          "operationId": "run_getNewReservationTemplate",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/createReservation",
+          "summary": "createReservation",
+          "permission": "developer.raw",
+          "operationId": "run_createReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/updateReservation",
+          "summary": "updateReservation",
+          "permission": "developer.raw",
+          "operationId": "run_updateReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/updateStatusReservation",
+          "summary": "updateStatusReservation",
+          "permission": "developer.raw",
+          "operationId": "run_updateStatusReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/fetchReservationsCSV",
+          "summary": "fetchReservationsCSV",
+          "permission": "reservations.view",
+          "operationId": "run_fetchReservationsCSV",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getIdPropertyAppTheBookingButton",
+          "summary": "getIdPropertyAppTheBookingButton",
+          "permission": "reservations.view",
+          "operationId": "run_getIdPropertyAppTheBookingButton",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getUuidPropertyAppTheBookingButton",
+          "summary": "getUuidPropertyAppTheBookingButton",
+          "permission": "reservations.view",
+          "operationId": "run_getUuidPropertyAppTheBookingButton",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getUuidPropertyLittleHotelier",
+          "summary": "getUuidPropertyLittleHotelier",
+          "permission": "reservations.view",
+          "operationId": "run_getUuidPropertyLittleHotelier",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/generateInvoice",
+          "summary": "generateInvoice",
+          "permission": "developer.raw",
+          "operationId": "run_generateInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getInvoices",
+          "summary": "getInvoices",
+          "permission": "invoicing.view",
+          "operationId": "run_getInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getPropertyId",
+          "summary": "getPropertyId",
+          "permission": "reservations.view",
+          "operationId": "run_getPropertyId",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getInventory",
+          "summary": "getInventory",
+          "permission": "pricing.view",
+          "operationId": "run_getInventory",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getRoomTypes",
+          "summary": "getRoomTypes",
+          "permission": "reservations.view",
+          "operationId": "run_getRoomTypes",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/getIdsAfterLogin",
+          "summary": "getIdsAfterLogin",
+          "permission": "reservations.view",
+          "operationId": "run_getIdsAfterLogin",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/checkDirectBookingReservations",
+          "summary": "checkDirectBookingReservations",
+          "permission": "developer.raw",
+          "operationId": "run_checkDirectBookingReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/checkUpcomingCheckInReservations",
+          "summary": "checkUpcomingCheckInReservations",
+          "permission": "developer.raw",
+          "operationId": "run_checkUpcomingCheckInReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/checkTodayCheckedInReservations",
+          "summary": "checkTodayCheckedInReservations",
+          "permission": "developer.raw",
+          "operationId": "run_checkTodayCheckedInReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/checkTodayCheckOutReservations",
+          "summary": "checkTodayCheckOutReservations",
+          "permission": "developer.raw",
+          "operationId": "run_checkTodayCheckOutReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/checkCheckOutReservationsByDate",
+          "summary": "checkCheckOutReservationsByDate",
+          "permission": "developer.raw",
+          "operationId": "run_checkCheckOutReservationsByDate",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/searchGuests",
+          "summary": "searchGuests",
+          "permission": "reservations.view",
+          "operationId": "run_searchGuests",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/methods/searchGuestsByQuery",
+          "summary": "searchGuestsByQuery",
+          "permission": "reservations.view",
+          "operationId": "run_searchGuestsByQuery",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Reservations",
+      "count": 24,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/reservations",
+          "summary": "List Reservations",
+          "permission": "reservations.view",
+          "operationId": "listReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations",
+          "summary": "Create Reservation",
+          "permission": "reservations.edit",
+          "operationId": "createReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/new",
+          "summary": "New Reservation Options",
+          "permission": "reservations.edit",
+          "operationId": "getNewReservationOptions",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/rates",
+          "summary": "Stay Rates",
+          "permission": "reservations.edit",
+          "operationId": "getStayRates",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/compare",
+          "summary": "Stay Price Comparison",
+          "permission": "pricing.view",
+          "operationId": "getStayPriceComparison",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/{id}",
+          "summary": "Get Reservation Details",
+          "permission": "reservations.view",
+          "operationId": "getReservationDetails",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/{id}/invoices",
+          "summary": "Get Invoice Summary",
+          "permission": "invoicing.view",
+          "operationId": "getInvoiceSummary",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations/{id}/invoices",
+          "summary": "Generate Invoice",
+          "permission": "invoicing.issue",
+          "operationId": "generateInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations/{id}/invoices/resend",
+          "summary": "Email the invoice again",
+          "permission": "invoicing.issue",
+          "operationId": "resendInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/{id}/invoices/{invoiceId}/download",
+          "summary": "Download Invoice",
+          "permission": "invoicing.view",
+          "operationId": "downloadInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/daily/day",
+          "summary": "The front desk's day",
+          "permission": "reservations.view",
+          "operationId": "getDailyDay",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/{id}/direct-booking",
+          "summary": "A direct booking as it was made, next to Little Hotelier's state",
+          "permission": "reservations.view",
+          "operationId": "getReservationDirectBooking",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/list",
+          "summary": "The reservations of a window",
+          "permission": "reservations.view",
+          "operationId": "listDeskReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/calendar",
+          "summary": "The tape chart of a window",
+          "permission": "reservations.view",
+          "operationId": "getDeskCalendar",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/{id}/full",
+          "summary": "One reservation, every field",
+          "permission": "reservations.view",
+          "operationId": "getDeskReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations/{id}/status",
+          "summary": "Confirm, check in or check out",
+          "permission": "reservations.edit",
+          "operationId": "setDeskReservationStatus",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/reservations/{id}/notes",
+          "summary": "Replace the internal notes",
+          "permission": "reservations.edit",
+          "operationId": "updateDeskReservationNotes",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/reservations/{id}/guest-fields",
+          "summary": "Change the main guest's billing and address fields",
+          "permission": "reservations.edit",
+          "operationId": "updateDeskGuestFields",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservations/views",
+          "summary": "Saved views of the reservation desk",
+          "permission": "reservations.view",
+          "operationId": "listDeskViews",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations/views",
+          "summary": "Save a view",
+          "permission": "reservations.view",
+          "operationId": "createDeskView",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/reservations/views/{id}",
+          "summary": "Change a saved view",
+          "permission": "reservations.view",
+          "operationId": "updateDeskView",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/reservations/views/{id}",
+          "summary": "Delete a saved view",
+          "permission": "reservations.view",
+          "operationId": "deleteDeskView",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reservation-changes/history",
+          "summary": "What was done to a reservation",
+          "permission": "reservations.view",
+          "operationId": "getReservationChangeHistory",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/direct-booking/quote",
+          "summary": "What the web would charge this party",
+          "permission": "reservations.view",
+          "operationId": "getDirectBookingQuote",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Guest invoice links",
+      "count": 23,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/links",
+          "summary": "List guest links",
+          "permission": "invoice_links.view",
+          "operationId": "listInvoiceLinks",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links",
+          "summary": "Create a guest link",
+          "permission": "invoice_links.manage",
+          "operationId": "createInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/links/for-reservation",
+          "summary": "Before creating: the reservation and its links",
+          "permission": "invoice_links.view",
+          "operationId": "getInvoiceLinksForReservation",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/links/{id}",
+          "summary": "One guest link",
+          "permission": "invoice_links.view",
+          "operationId": "getInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/invoice-on-leave/links/{id}",
+          "summary": "Extend a guest link",
+          "permission": "invoice_links.manage",
+          "operationId": "extendInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/revoke",
+          "summary": "Revoke a guest link",
+          "permission": "invoice_links.manage",
+          "operationId": "revokeInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/rotate",
+          "summary": "Get a new link",
+          "permission": "invoice_links.manage",
+          "operationId": "rotateInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/refresh",
+          "summary": "Refresh a guest link",
+          "permission": "invoice_links.manage",
+          "operationId": "refreshInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/unlock",
+          "summary": "Unlock a guest link",
+          "permission": "invoice_links.manage",
+          "operationId": "unlockInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/grant-edits",
+          "summary": "Allow the guest more changes",
+          "permission": "invoice_links.manage",
+          "operationId": "grantInvoiceLinkEdits",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/links/{id}/email",
+          "summary": "Email the guest a new link",
+          "permission": "invoice_links.manage",
+          "operationId": "emailInvoiceLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-submissions",
+          "summary": "List what guests sent",
+          "permission": "invoice_links.view",
+          "operationId": "listInvoiceLinkSubmissions",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-submissions/count",
+          "summary": "How many wait for review",
+          "permission": "invoice_links.view",
+          "operationId": "countInvoiceLinkSubmissions",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-submissions/{id}",
+          "summary": "One submission, field by field",
+          "permission": "invoice_links.review",
+          "operationId": "getInvoiceLinkSubmission",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-submissions/{id}/approve",
+          "summary": "Approve and apply a submission",
+          "permission": "invoice_links.review",
+          "operationId": "approveInvoiceLinkSubmission",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-submissions/{id}/reject",
+          "summary": "Reject a submission",
+          "permission": "invoice_links.review",
+          "operationId": "rejectInvoiceLinkSubmission",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-submissions/{id}/rectified",
+          "summary": "Mark a post-invoice change rectified",
+          "permission": "invoice_links.review",
+          "operationId": "markInvoiceLinkSubmissionRectified",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-submissions/{id}/retry",
+          "summary": "Retry a submission",
+          "permission": "invoice_links.review",
+          "operationId": "retryInvoiceLinkSubmission",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-settings",
+          "summary": "Guest link settings",
+          "permission": "invoice_links.view",
+          "operationId": "getInvoiceLinkSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-settings",
+          "summary": "Change guest link settings",
+          "permission": "invoicing.configure",
+          "operationId": "saveInvoiceLinkSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-offers",
+          "summary": "Invitations to every guest",
+          "permission": "invoice_links.view",
+          "operationId": "listInvoiceLinkOffers",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/link-offers/preview",
+          "summary": "The invitation a guest receives",
+          "permission": "invoice_links.view",
+          "operationId": "previewInvoiceLinkOffer",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/link-offers/run",
+          "summary": "Send the day invitations now",
+          "permission": "invoice_links.manage",
+          "operationId": "runInvoiceLinkOffers",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Received invoices",
+      "count": 19,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/received-invoices",
+          "summary": "List received invoices",
+          "permission": "received_invoices.view",
+          "operationId": "listReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/count",
+          "summary": "Received-invoice counts",
+          "permission": "received_invoices.view",
+          "operationId": "countReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/summary",
+          "summary": "Received invoices, grouped",
+          "permission": "received_invoices.view",
+          "operationId": "getReceivedInvoiceSummary",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/expected",
+          "summary": "Invoices expected and not here",
+          "permission": "received_invoices.view",
+          "operationId": "listExpectedReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/expected/dismiss",
+          "summary": "Not this time / stop expecting",
+          "permission": "received_invoices.manage",
+          "operationId": "dismissExpectedReceivedInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/upload",
+          "summary": "Add invoices",
+          "permission": "received_invoices.manage",
+          "operationId": "uploadReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/analyze",
+          "summary": "Read invoices with the AI",
+          "permission": "received_invoices.analyze",
+          "operationId": "analyzeReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/bulk-status",
+          "summary": "One status for many invoices",
+          "permission": "received_invoices.manage",
+          "operationId": "setReceivedInvoicesStatus",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/scan",
+          "summary": "Scan the mailboxes now",
+          "permission": "received_invoices.scan",
+          "operationId": "scanReceivedInvoiceMailboxes",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/settings",
+          "summary": "Received-invoice settings",
+          "permission": "received_invoices.view",
+          "operationId": "getReceivedInvoiceSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/received-invoices/settings",
+          "summary": "Save received-invoice settings",
+          "permission": "received_invoices.manage",
+          "operationId": "setReceivedInvoiceSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/mailboxes",
+          "summary": "Mailboxes read for invoices",
+          "permission": "received_invoices.view",
+          "operationId": "listReceivedInvoiceMailboxes",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/export",
+          "summary": "Export for the accountant",
+          "permission": "received_invoices.view",
+          "operationId": "exportReceivedInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/{id}",
+          "summary": "One received invoice",
+          "permission": "received_invoices.view",
+          "operationId": "getReceivedInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/received-invoices/{id}",
+          "summary": "Correct a received invoice",
+          "permission": "received_invoices.manage",
+          "operationId": "updateReceivedInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/received-invoices/{id}",
+          "summary": "Delete a received invoice",
+          "permission": "received_invoices.manage",
+          "operationId": "deleteReceivedInvoice",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/{id}/file",
+          "summary": "The stored original",
+          "permission": "received_invoices.view",
+          "operationId": "getReceivedInvoiceFile",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/{id}/status",
+          "summary": "Move a received invoice through its lifecycle",
+          "permission": "received_invoices.manage",
+          "operationId": "setReceivedInvoiceStatus",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/{id}/analyze",
+          "summary": "Read one received invoice with the AI",
+          "permission": "received_invoices.analyze",
+          "operationId": "analyzeReceivedInvoice",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "INE survey",
+      "count": 13,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/ine/requests",
+          "summary": "The INE's survey requests",
+          "permission": "reports.view",
+          "operationId": "listIneSurveyRequests",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/ine/auto-filing",
+          "summary": "Whether the INE's requests are filed by themselves",
+          "permission": "reports.view",
+          "operationId": "getIneAutoFiling",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/ine/requests/{messageId}/file",
+          "summary": "Answer one INE request end to end",
+          "permission": "reports.submit",
+          "operationId": "fileIneRequest",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/ine/establishment",
+          "summary": "The INE establishment record",
+          "permission": "reports.view",
+          "operationId": "getIneEstablishment",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/ine/establishment",
+          "summary": "Save the INE establishment record",
+          "permission": "reports.configure",
+          "operationId": "saveIneEstablishment",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reports",
+          "summary": "The saved occupancy reports",
+          "permission": "reports.view",
+          "operationId": "listSavedReports",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reports/{slug}",
+          "summary": "One saved report",
+          "permission": "reports.view",
+          "operationId": "getSavedReport",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reports/{slug}/xml",
+          "summary": "The XML the INE receives",
+          "permission": "reports.view",
+          "operationId": "getSavedReportXml",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/reports/{slug}/receipt",
+          "summary": "The INE's receipt (PDF)",
+          "permission": "reports.view",
+          "operationId": "getSavedReportReceipt",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reports/{slug}/validate-ine",
+          "summary": "Validate a report",
+          "permission": "reports.view",
+          "operationId": "validateSavedReport",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reports/{slug}/no-shows",
+          "summary": "Confirm a guest did not arrive",
+          "permission": "reports.manage",
+          "operationId": "confirmReportNoShow",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/reports/{slug}/no-shows",
+          "summary": "Withdraw a confirmed did-not-arrive",
+          "permission": "reports.manage",
+          "operationId": "undoReportNoShow",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reports/{slug}/submit-ine",
+          "summary": "File a report with the INE",
+          "permission": "reports.submit",
+          "operationId": "submitSavedReport",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Property",
+      "count": 13,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/property",
+          "summary": "Get Property Info",
+          "permission": "property.view",
+          "operationId": "getPropertyInfo",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/room-types",
+          "summary": "List Room Types",
+          "permission": "reservations.view",
+          "operationId": "listRoomTypes",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/settings/property-details",
+          "summary": "Property & rooms",
+          "permission": "property.view",
+          "operationId": "getPropertyDetails",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/settings/property-details",
+          "summary": "Save Property & rooms",
+          "permission": "property.manage",
+          "operationId": "savePropertyDetails",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/settings/property-details/read",
+          "summary": "Read everything about the property from Little Hotelier now",
+          "permission": "property.manage",
+          "operationId": "readPropertyDetailsFromLittleHotelier",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/settings/property-details/translate-estimate",
+          "summary": "Estimate AI translation of everything missing",
+          "permission": "property.manage",
+          "operationId": "estimatePropertyTranslations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/settings/property-details/translate",
+          "summary": "Draft translations with AI",
+          "permission": "property.manage",
+          "operationId": "draftPropertyTranslations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/settings/property-details/publish",
+          "summary": "Publish changes to Little Hotelier",
+          "permission": "property.manage",
+          "operationId": "publishPropertyDetails",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/settings/property-details/log",
+          "summary": "Publishes to Little Hotelier",
+          "permission": "property.view",
+          "operationId": "listPropertyDetailsPublishes",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/settings/property-names",
+          "summary": "The name guests see",
+          "permission": "property.view",
+          "operationId": "getPropertyNames",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/settings/property-names",
+          "summary": "Save the name guests see",
+          "permission": "property.manage",
+          "operationId": "savePropertyNames",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/settings/guest-profile",
+          "summary": "What guests see about the property",
+          "permission": "property.view",
+          "operationId": "getGuestProfile",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/settings/guest-profile",
+          "summary": "Change what guests see about the property",
+          "permission": "property.manage",
+          "operationId": "saveGuestProfile",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Team",
+      "count": 12,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/account/members",
+          "summary": "List the team",
+          "permission": "team.view",
+          "operationId": "listTeamMembers",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/account/members/{id}",
+          "summary": "Change a member",
+          "permission": "team.manage",
+          "operationId": "updateTeamMember",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/account/members/{id}",
+          "summary": "Remove a member",
+          "permission": "team.manage",
+          "operationId": "removeTeamMember",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/account/invites",
+          "summary": "List invitations",
+          "permission": "team.view",
+          "operationId": "listTeamInvites",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/account/invites",
+          "summary": "Invite someone",
+          "permission": "team.manage",
+          "operationId": "inviteTeamMember",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/account/invites/{id}",
+          "summary": "Revoke an invitation",
+          "permission": "team.manage",
+          "operationId": "revokeTeamInvite",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/account/invites/{id}/resend",
+          "summary": "Resend an invitation",
+          "permission": "team.manage",
+          "operationId": "resendTeamInvite",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/account/roles",
+          "summary": "List roles",
+          "permission": "team.view",
+          "operationId": "listRoles",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/account/roles",
+          "summary": "Create a custom role",
+          "permission": "team.roles",
+          "operationId": "createRole",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/account/roles/{key}",
+          "summary": "Edit a role",
+          "permission": "team.roles",
+          "operationId": "updateRole",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/account/roles/{key}",
+          "summary": "Delete a custom role, or reset a built-in one",
+          "permission": "team.roles",
+          "operationId": "deleteRole",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/account/audit",
+          "summary": "Team activity",
+          "permission": "team.view",
+          "operationId": "listTeamAudit",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Invoice issuers",
+      "count": 11,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/invoices/issuers",
+          "summary": "Invoice issuers",
+          "permission": "invoicing.view",
+          "operationId": "listInvoiceIssuers",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoices/issuers",
+          "summary": "Create an invoice issuer",
+          "permission": "invoicing.configure",
+          "operationId": "createInvoiceIssuer",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/invoices/issuers/{id}",
+          "summary": "Change or archive an invoice issuer",
+          "permission": "invoicing.configure",
+          "operationId": "updateInvoiceIssuer",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoices/issuers/{id}/logo",
+          "summary": "An issuer's own logo",
+          "permission": "invoicing.view",
+          "operationId": "getInvoiceIssuerLogo",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoices/issuers/{id}/logo",
+          "summary": "Upload an issuer's own logo",
+          "permission": "invoicing.configure",
+          "operationId": "uploadInvoiceIssuerLogo",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/invoices/issuers/{id}/logo",
+          "summary": "Remove an issuer's own logo",
+          "permission": "invoicing.configure",
+          "operationId": "deleteInvoiceIssuerLogo",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoices/issuers/assign",
+          "summary": "Invoice a reservation in another name",
+          "permission": "invoicing.issue",
+          "operationId": "assignInvoiceIssuer",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoices/issuers/reservations",
+          "summary": "Reservations invoiced in another name",
+          "permission": "invoicing.view",
+          "operationId": "listInvoiceIssuerReservations",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoices/issuers/reservation/{id}",
+          "summary": "The issuer of a reservation's invoice",
+          "permission": "invoicing.view",
+          "operationId": "getReservationInvoiceIssuer",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoices/issuers/restore",
+          "summary": "Put the property's own invoice details back",
+          "permission": "invoicing.issue",
+          "operationId": "restoreInvoiceIssuer",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoices/issuers/read-default",
+          "summary": "Read the property's own issuer from Little Hotelier",
+          "permission": "invoicing.configure",
+          "operationId": "readDefaultInvoiceIssuer",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Promo codes",
+      "count": 11,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/pricing/promo-codes",
+          "summary": "The website's promo codes",
+          "permission": "pricing.view",
+          "operationId": "listPromoCodes",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes",
+          "summary": "Create a promo code",
+          "permission": "pricing.apply",
+          "operationId": "createPromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes/refresh",
+          "summary": "Read the codes from TheBookingButton now",
+          "permission": "pricing.view",
+          "operationId": "refreshPromoCodes",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes/preview",
+          "summary": "Preview a change",
+          "permission": "pricing.view",
+          "operationId": "previewPromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/pricing/promo-codes/log",
+          "summary": "The promo-code write log",
+          "permission": "pricing.view",
+          "operationId": "listPromoCodeLog",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/pricing/promo-codes/{id}",
+          "summary": "One promo code",
+          "permission": "pricing.view",
+          "operationId": "getPromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/pricing/promo-codes/{id}",
+          "summary": "Change a promo code",
+          "permission": "pricing.apply",
+          "operationId": "updatePromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/pricing/promo-codes/{id}",
+          "summary": "Delete a promo code",
+          "permission": "pricing.apply",
+          "operationId": "deletePromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes/log/{id}/reconcile",
+          "summary": "Read a write again",
+          "permission": "pricing.apply",
+          "operationId": "reconcilePromoCodeWrite",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes/{id}/pause",
+          "summary": "Pause a promo code",
+          "permission": "pricing.apply",
+          "operationId": "pausePromoCode",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/pricing/promo-codes/{id}/resume",
+          "summary": "Resume a paused promo code",
+          "permission": "pricing.apply",
+          "operationId": "resumePromoCode",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Guest register",
+      "count": 10,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/guest-register/arrivals",
+          "summary": "Arrivals and their register stage",
+          "permission": "guest_register.view",
+          "operationId": "listGuestRegisterArrivals",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-register/status",
+          "summary": "One booking: online check-in and police register (ours and Chekin)",
+          "permission": "guest_register.view",
+          "operationId": "getGuestRegisterStatus",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-register/communications",
+          "summary": "Partes sent to SES.Hospedajes",
+          "permission": "guest_register.view",
+          "operationId": "listSesCommunications",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-register/links",
+          "summary": "Online check-in links",
+          "permission": "guest_register.view",
+          "operationId": "listCheckinLinks",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/guest-register/links",
+          "summary": "Create or email a check-in link",
+          "permission": "guest_register.manage",
+          "operationId": "createCheckinLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/guest-register/submissions/{id}/send",
+          "summary": "File a check-in with SES.Hospedajes",
+          "permission": "guest_register.submit",
+          "operationId": "sendParte",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/guest-register/communications/{id}/check",
+          "summary": "Ask the Ministry about a parte",
+          "permission": "guest_register.manage",
+          "operationId": "checkSesCommunication",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/guest-register/communications/{id}/cancel",
+          "summary": "Cancel an accepted parte",
+          "permission": "guest_register.submit",
+          "operationId": "cancelSesCommunication",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-register/statuses",
+          "summary": "The guest register of a window",
+          "permission": "guest_register.view",
+          "operationId": "listGuestRegisterStatuses",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-register/chekin-guests",
+          "summary": "The guests Chekin holds for a booking",
+          "permission": "guest_register.manage",
+          "operationId": "listChekinGuests",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Invoice on leave",
+      "count": 8,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/resolve",
+          "summary": "One reservation's enrolment",
+          "permission": "invoicing.view",
+          "operationId": "resolveInvoiceOnLeave",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/enrolments",
+          "summary": "Enrolled and invoiced stays",
+          "permission": "invoicing.view",
+          "operationId": "listInvoiceOnLeaveEnrolments",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/summary",
+          "summary": "What automatic invoicing sent in the last 30 days",
+          "permission": "invoicing.view",
+          "operationId": "getInvoiceOnLeaveSummary",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/invoices",
+          "summary": "The invoices invoice on leave issued",
+          "permission": "invoicing.view",
+          "operationId": "listInvoiceOnLeaveInvoices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/enrol",
+          "summary": "Enrol or unenrol a reservation",
+          "permission": "invoicing.enrol",
+          "operationId": "enrolInvoiceOnLeave",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/schedule",
+          "summary": "Is automatic invoicing scheduled?",
+          "permission": "invoicing.view",
+          "operationId": "getInvoiceOnLeaveSchedule",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/invoice-on-leave/schedule",
+          "summary": "Create, retime or pause the daily invoicing task",
+          "permission": "invoicing.configure",
+          "operationId": "scheduleInvoiceOnLeave",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/invoice-on-leave/schedule-check",
+          "summary": "Does invoicing run after check-out?",
+          "permission": "invoicing.view",
+          "operationId": "checkInvoiceOnLeaveSchedule",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Payment reminders",
+      "count": 8,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/payment-reminders/rules",
+          "summary": "Payment reminder rules",
+          "permission": "payment_reminders.view",
+          "operationId": "listPaymentReminderRules",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/payment-reminders/rules",
+          "summary": "Create a rule",
+          "permission": "payment_reminders.manage",
+          "operationId": "createPaymentReminderRule",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/payment-reminders/rules/{id}",
+          "summary": "One rule",
+          "permission": "payment_reminders.view",
+          "operationId": "getPaymentReminderRule",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/payment-reminders/rules/{id}",
+          "summary": "Change a rule",
+          "permission": "payment_reminders.manage",
+          "operationId": "updatePaymentReminderRule",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/payment-reminders/rules/{id}",
+          "summary": "Delete a rule",
+          "permission": "payment_reminders.manage",
+          "operationId": "deletePaymentReminderRule",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/payment-reminders/rules/{id}/preview",
+          "summary": "Preview a rule",
+          "permission": "payment_reminders.manage",
+          "operationId": "previewPaymentReminderRule",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/payment-reminders/rules/{id}/send-now",
+          "summary": "Send one reminder now",
+          "permission": "payment_reminders.manage",
+          "operationId": "sendPaymentReminderNow",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/payment-reminders/log",
+          "summary": "What the reminders sent",
+          "permission": "payment_reminders.view",
+          "operationId": "listPaymentReminderLog",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Payments",
+      "count": 7,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/settings/ota-prepayments",
+          "summary": "OTA Prepayment Settings",
+          "permission": "checks.view",
+          "operationId": "getOtaPrepaymentSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/settings/ota-prepayments",
+          "summary": "Save OTA Prepayment Settings",
+          "permission": "checks.configure",
+          "operationId": "saveOtaPrepaymentSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/payment-links",
+          "summary": "A booking's balance and payment links",
+          "permission": "reservations.view",
+          "operationId": "listPaymentLinks",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/payment-links",
+          "summary": "Create a payment link",
+          "permission": "reservations.payments",
+          "operationId": "createPaymentLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/payment-links/{uuid}/cancel",
+          "summary": "Cancel a payment link",
+          "permission": "reservations.payments",
+          "operationId": "cancelPaymentLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/reservations/{id}/payment-link",
+          "summary": "Create a payment link for a reservation",
+          "permission": "reservations.payments",
+          "operationId": "createReservationPaymentLink",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/reservations/{id}/payment-link/{linkId}",
+          "summary": "Cancel a reservation's payment link",
+          "permission": "reservations.payments",
+          "operationId": "cancelReservationPaymentLink",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Availability queue",
+      "count": 6,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/availability-watch",
+          "summary": "List the availability queue",
+          "permission": "availability.view",
+          "operationId": "listAvailabilityWatches",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/availability-watch",
+          "summary": "Queue a stay, or update one",
+          "permission": "availability.manage",
+          "operationId": "saveAvailabilityWatch",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/availability-watch/{id}",
+          "summary": "Cancel a watch",
+          "permission": "availability.manage",
+          "operationId": "cancelAvailabilityWatch",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/availability-watch/run-now",
+          "summary": "Check the queue now",
+          "permission": "availability.notify",
+          "operationId": "runAvailabilityQueueNow",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/availability-watch/settings",
+          "summary": "What the queue offers when a stay is full",
+          "permission": "availability.view",
+          "operationId": "getAvailabilityQueueSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/availability-watch/settings",
+          "summary": "Switch similar dates / other rooms",
+          "permission": "availability.configure",
+          "operationId": "saveAvailabilityQueueSettings",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Guest messaging",
+      "count": 6,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/messaging/reservation-conversations",
+          "summary": "A reservation's conversations",
+          "permission": "messaging.view",
+          "operationId": "listReservationConversations",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/messaging/free-cancellation-requests",
+          "summary": "Guests who asked for free cancellation",
+          "permission": "messaging.view",
+          "operationId": "listFreeCancellationRequests",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/messaging/conversations",
+          "summary": "The guest inbox",
+          "permission": "messaging.view",
+          "operationId": "listConversations",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/messaging/conversations/{id}",
+          "summary": "One conversation",
+          "permission": "messaging.view",
+          "operationId": "getConversation",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/messaging/conversations/{id}/guest-requests",
+          "summary": "A conversation's Booking.com guest requests",
+          "permission": "messaging.view",
+          "operationId": "listConversationGuestRequests",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/messaging/conversations/{id}/reply",
+          "summary": "Reply to a guest",
+          "permission": "messaging.reply",
+          "operationId": "replyToConversation",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Hotel mailbox",
+      "count": 6,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/received-invoices/hotel-mail",
+          "summary": "The invoice address",
+          "permission": "received_invoices.view",
+          "operationId": "getHotelMailAddress",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/hotel-mail/address",
+          "summary": "Create the invoice address",
+          "permission": "received_invoices.manage",
+          "operationId": "createHotelMailAddress",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/hotel-mail/rotate",
+          "summary": "A new invoice address",
+          "permission": "received_invoices.manage",
+          "operationId": "rotateHotelMailAddress",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/received-invoices/hotel-mail/messages",
+          "summary": "Mail the invoice address received",
+          "permission": "received_invoices.view",
+          "operationId": "listHotelMailMessages",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/hotel-mail/messages/{id}/dismiss",
+          "summary": "Set a held message aside",
+          "permission": "received_invoices.manage",
+          "operationId": "dismissHotelMailMessage",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/received-invoices/hotel-mail/upload",
+          "summary": "Deliver an email by hand",
+          "permission": "received_invoices.manage",
+          "operationId": "uploadHotelMailMessage",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Automated checks",
+      "count": 5,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/automated-issues",
+          "summary": "What the checks found",
+          "permission": "checks.view",
+          "operationId": "listAutomatedIssues",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/automated-issues/resolve",
+          "summary": "Resolve issues (or open them again)",
+          "permission": "checks.operate",
+          "operationId": "resolveAutomatedIssues",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/automated-issues/recheck",
+          "summary": "Check one issue again",
+          "permission": "checks.operate",
+          "operationId": "recheckAutomatedIssue",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/automated-issues/delete",
+          "summary": "Delete issues",
+          "permission": "checks.operate",
+          "operationId": "deleteAutomatedIssues",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/automated-issues/run-now",
+          "summary": "Run a check job now",
+          "permission": "checks.operate",
+          "operationId": "runAutomatedChecksNow",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Do-not-rebook list",
+      "count": 5,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/guest-watchlist",
+          "summary": "The do-not-rebook list",
+          "permission": "watchlist.view",
+          "operationId": "listWatchlistEntries",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/guest-watchlist",
+          "summary": "Add somebody to the list",
+          "permission": "watchlist.manage",
+          "operationId": "addWatchlistEntry",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/guest-watchlist/check",
+          "summary": "Check a reservation against the list",
+          "permission": "watchlist.view",
+          "operationId": "checkReservationAgainstWatchlist",
+          "auth": "bearer"
+        },
+        {
+          "method": "PATCH",
+          "path": "/guest-watchlist/{id}",
+          "summary": "Edit, deactivate or reactivate an entry",
+          "permission": "watchlist.manage",
+          "operationId": "updateWatchlistEntry",
+          "auth": "bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/guest-watchlist/{id}",
+          "summary": "Delete an entry",
+          "permission": "watchlist.manage",
+          "operationId": "deleteWatchlistEntry",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Emails you receive",
+      "count": 5,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/cron/emails",
+          "summary": "Emails the team received from the app",
+          "permission": "automations.view",
+          "operationId": "getEmailLoad",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/cron/emails/{id}",
+          "summary": "One email as it was sent",
+          "permission": "automations.view",
+          "operationId": "getEmailLoadMessage",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/cron/emails/ai-review",
+          "summary": "Ask the AI how to get fewer emails",
+          "permission": "automations.view",
+          "operationId": "reviewEmailLoadWithAi",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/cron/emails/overview",
+          "summary": "Every email the property can get, its jobs and its recipients",
+          "permission": "automations.view",
+          "operationId": "getEmailOverview",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/cron/emails/subscription",
+          "summary": "Unsubscribe an address from every team email, or subscribe it again",
+          "permission": "property.manage",
+          "operationId": "setEmailSubscription",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Expedia payments",
+      "count": 5,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/expedia/payments",
+          "summary": "Expedia Collect stays not requested yet",
+          "permission": "reservations.payments",
+          "operationId": "listExpediaPaymentCandidates",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/expedia/payments/overview",
+          "summary": "Every Expedia stay of a check-out range and where its money stands",
+          "permission": "reservations.payments",
+          "operationId": "getExpediaPaymentOverview",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/expedia/payments/request",
+          "summary": "Ask Expedia to pay Expedia Collect stays",
+          "permission": "reservations.payments",
+          "operationId": "requestExpediaPayments",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/expedia/payments/requests",
+          "summary": "Expedia payment requests made from here",
+          "permission": "reservations.payments",
+          "operationId": "listExpediaPaymentRequests",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/expedia/payments/requests/{id}",
+          "summary": "An Expedia payment request and its history",
+          "permission": "reservations.payments",
+          "operationId": "getExpediaPaymentRequest",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Competitor prices",
+      "count": 4,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/competitor-prices",
+          "summary": "Competitor prices",
+          "permission": "pricing.view",
+          "operationId": "listCompetitorPrices",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/competitor-prices/parity",
+          "summary": "Channel parity",
+          "permission": "pricing.view",
+          "operationId": "getPriceParity",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/competitor-prices/refresh",
+          "summary": "Queue a competitor scrape",
+          "permission": "pricing.operate",
+          "operationId": "refreshCompetitorPrices",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/competitor-prices/competitors",
+          "summary": "Pin or tune one direct competitor",
+          "permission": "pricing.configure",
+          "operationId": "setDirectCompetitor",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Extra beds",
+      "count": 4,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/extra-beds/settings",
+          "summary": "Extra-bed settings",
+          "permission": "checks.view",
+          "operationId": "getExtraBedSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/extra-beds/settings",
+          "summary": "Save extra-bed settings",
+          "permission": "checks.configure",
+          "operationId": "saveExtraBedSettings",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/extra-beds/room-limits",
+          "summary": "Read the room limits again",
+          "permission": "checks.configure",
+          "operationId": "readExtraBedRoomLimits",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/extra-beds/upcoming",
+          "summary": "Arrivals that need an extra bed or a cot",
+          "permission": "checks.view",
+          "operationId": "listExtraBedNeeds",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Price recommendations",
+      "count": 4,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/price-recommendations",
+          "summary": "Recommended prices",
+          "permission": "pricing.view",
+          "operationId": "listPriceRecommendations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/price-recommendations/generate",
+          "summary": "Recompute recommendations",
+          "permission": "pricing.operate",
+          "operationId": "generatePriceRecommendations",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/price-recommendations/apply",
+          "summary": "Write prices to Little Hotelier",
+          "permission": "pricing.apply",
+          "operationId": "applyPriceRecommendations",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/pricing-log",
+          "summary": "The price log",
+          "permission": "pricing.view",
+          "operationId": "getPricingLog",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Pricing",
+      "count": 3,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/settings/pricing-rules",
+          "summary": "Pricing Rules",
+          "permission": "pricing.view",
+          "operationId": "getPricingRules",
+          "auth": "bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/settings/pricing-rules",
+          "summary": "Save Pricing Rules",
+          "permission": "pricing.configure",
+          "operationId": "savePricingRules",
+          "auth": "bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/prices",
+          "summary": "Get Prices & Inventory",
+          "permission": "pricing.view",
+          "operationId": "getRoomPrices",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Scheduled tasks",
+      "count": 3,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/cron/task/{function}",
+          "summary": "Is a background task scheduled?",
+          "permission": "automations.view",
+          "operationId": "getScheduledTask",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/cron/task/{function}",
+          "summary": "Schedule, retime, pause or resume a task",
+          "permission": "automations.view",
+          "operationId": "configureScheduledTask",
+          "auth": "bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/cron/task/{function}/run",
+          "summary": "Run a background task now",
+          "permission": "automations.view",
+          "operationId": "runScheduledTaskNow",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Account",
+      "count": 1,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/account/context",
+          "summary": "Who this key acts as, and where",
+          "permission": "",
+          "operationId": "getAccountContext",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "Guests",
+      "count": 1,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/guests",
+          "summary": "Search Guests",
+          "permission": "reservations.view",
+          "operationId": "searchGuests",
+          "auth": "bearer"
+        }
+      ]
+    },
+    {
+      "tag": "System",
+      "count": 1,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/health",
+          "summary": "Health Check",
+          "permission": "",
+          "operationId": "getHealth",
+          "auth": "public"
+        }
+      ]
+    }
+  ]
+}
