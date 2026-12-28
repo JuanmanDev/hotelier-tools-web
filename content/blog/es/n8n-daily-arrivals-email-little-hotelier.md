@@ -1,131 +1,231 @@
 ---
-title: "Flujo de n8n: recibe por correo las llegadas de mañana de Little Hotelier cada mañana (con el código)"
-seoTitle: "n8n + Little Hotelier: correo diario de llegadas (2026)"
-description: "Crea un flujo de n8n que llama cada mañana a la API de Hotelier Tools, filtra las llegadas de mañana y las envía a recepción. Guía nodo a nodo con código."
+title: "n8n y Little Hotelier: recibe cada día un email con las llegadas de mañana (con el código)"
+seoTitle: "n8n + Little Hotelier: email diario con las llegadas"
+description: "Crea un flujo de n8n que lee las llegadas de mañana de tu Little Hotelier y manda un email en español a recepción. Paso a paso, con el código para copiar."
 date: 2026-11-26
+updated: 2026-12-28
 category: api
 tags: [n8n, automatización, flujo de trabajo, little hotelier, api, llegadas, recepción, sin código]
 keywords: [n8n little hotelier, automatización hotel n8n, automatización little hotelier n8n, flujo n8n api hotel, correo diario de llegadas hotel, n8n http request api hotel, automatización recepción hotel n8n, hotelier tools n8n]
 feature: automations
-demoPath: /developer/rest-api
-cover: /images/blog/demo/en/daily-lists-arrivals.webp
-coverAlt: "Lista diaria de llegadas en Hotelier Tools con los huéspedes que hacen el check-in hoy, sus tipos de habitación y etiquetas de estado"
+demoPath: /daily/arrivals
+cover: /images/blog/demo/es/daily-lists-arrivals.webp
+coverAlt: "Listados del día en Hotelier Tools, pestaña Llegadas del 7 de noviembre de 2026: dos huéspedes de demostración con su habitación, la hora de llegada, el importe pendiente y la etiqueta Pendiente de cobro"
 faq:
   - q: "¿Necesito escribir código para usar n8n con Little Hotelier?"
-    a: "No mucho. El nodo HTTP Request hace la llamada a la API sin código. Este flujo usa un nodo Code corto para el filtro, que también puedes hacer con los nodos If y Filter integrados de n8n."
+    a: "Escribirlo, no: copiarlo. El nodo HTTP Request hace la llamada sin código, y el nodo Code de este flujo es un solo bloque que pegas tal cual. Si quieres otro texto en el email, cambias las frases que van entre comillas."
   - q: "¿A qué endpoint de la API llama el flujo?"
-    a: "A GET /reservations con startDate y endDate establecidos en mañana, más status=confirmed. Necesita el permiso reservations.view en la clave."
+    a: "A GET /api/v1/daily/day, con la fecha de mañana en el parámetro date. Devuelve las llegadas, las salidas y los alojados de ese día. La clave necesita el permiso reservations.view, y basta con que sea de solo lectura."
   - q: "¿Dónde guardo la clave de API en n8n?"
-    a: "En una credencial de n8n de tipo Header Auth, con el nombre Authorization y el valor Bearer seguido de tu clave htk_. No escribas la clave en el propio nodo, porque el nodo lo ve cualquiera que pueda editar el flujo."
+    a: "En una credencial de n8n de tipo Header Auth, con el nombre Authorization y el valor Bearer seguido de tu clave htk_. No la escribas en el propio nodo, porque ahí la ve cualquiera que pueda abrir el flujo."
   - q: "¿El flujo enviará mensajes a los huéspedes?"
-    a: "No en esta versión. Solo lee reservas y envía un correo a tu equipo. Añadir un mensaje a los huéspedes es un paso aparte que necesita su propia aprobación."
+    a: "No. Solo lee las llegadas y manda un email a tu equipo. Con una clave de solo lectura tampoco puede cambiar ninguna reserva."
   - q: "¿Y si la llamada a la API falla a las 7 de la mañana?"
-    a: "Activa Retry On Fail en el nodo HTTP Request con una espera corta y añade una rama de error que te envíe por correo el código del error. Un flujo que falla en silencio es peor que uno que llega tarde."
+    a: "Activa Retry On Fail en el nodo HTTP Request y crea un flujo con Error Trigger que te avise. Si no llega ningún email, ni siquiera uno con cero llegadas, es que el flujo no ha funcionado."
 ---
 
-La mayoría de las recepciones empiezan el día con la misma pregunta: quién llega hoy o mañana y qué necesita. Este tutorial crea un flujo en [n8n](https://n8n.io) que consulta cada mañana la API de Hotelier Tools, se queda con las llegadas confirmadas de mañana y envía la lista por correo al equipo. Lleva unos 20 minutos, usa solo el endpoint de reservas y funciona sin que abras el panel.
+Si tu hotel u hostal usa Little Hotelier, este flujo de [n8n](https://n8n.io) te manda cada día un email en español con las llegadas de mañana: nombre, habitación, hora de llegada y lo que queda por cobrar. Lee los datos con la API de Hotelier Tools, usa cuatro nodos y no cambia nada en tus reservas.
 
-Necesitas una instancia de n8n (en la nube o alojada por ti), una clave de API de Hotelier Tools con `reservations.view` y un nodo de correo que ya uses. Para la clave, sigue [autenticación de la API](/blog/hotel-api-authentication-api-keys).
+En recepción esa lista suele hacerse a mano. Alguien abre Little Hotelier, filtra las llegadas, apunta quién viene tarde y mira si falta algún pago. Lo hace bien casi todos los días. El día que falla suele ser el de la familia que llega a las once de la noche y la habitación que nadie ha asignado.
+
+Antes de montar nada, una alternativa: si solo quieres ver o imprimir la lista, **Listados del día** (`/daily`) ya la tiene, sin n8n. Está explicado en [los listados diarios de Little Hotelier](/blog/little-hotelier-daily-lists). Este flujo es para cuando quieres que la lista vaya a buscarte a ti.
+
+## Qué necesitas
+
+- Little Hotelier conectado a Hotelier Tools, en **Credenciales**.
+- Una cuenta de n8n, en su nube o en tu servidor.
+- Un nodo de correo que ya funcione: Send Email, Gmail u Outlook.
+- Una clave de Hotelier Tools. En **API y MCP > Claves API** (`/developer/api-keys`), elige **Solo lectura** en **Qué puede hacer** y **365 días** en **Caduca a los**. Pulsa **Generar clave** y cópiala, porque no se vuelve a mostrar.
 
 ## Qué hace el flujo
 
-1. **Schedule Trigger** se activa a las 07:00 cada día.
-2. **HTTP Request** llama a `GET /reservations` para mañana con `status=confirmed`.
-3. **Code** conserva solo las filas cuyo check-in es mañana y da formato a una lista corta.
-4. **Send Email** envía la lista por correo a recepción.
+1. **Schedule Trigger** arranca a las 07:00.
+2. **HTTP Request** pide el día de mañana a Hotelier Tools.
+3. **Code** escribe el email con las llegadas.
+4. **Send Email** lo envía a recepción.
 
 ## Paso 1: guarda la clave como credencial
 
-1. En n8n, abre **Credentials, Create credential** y elige **Header Auth**.
-2. Nombre: `Hotelier Tools`.
+1. En n8n, crea una credencial nueva de tipo **Header Auth**.
+2. Llámala `Hotelier Tools`.
 3. Nombre de la cabecera: `Authorization`.
-4. Valor de la cabecera: `Bearer htk_YOUR_KEY`.
+4. Valor de la cabecera: `Bearer htk_TU_CLAVE`, con un espacio después de `Bearer`.
 
-Guardar la clave como credencial la mantiene fuera del nodo, fuera de los flujos exportados y fuera de los registros que ven las personas al editar el flujo.
+Así la clave no queda escrita dentro del nodo, donde la vería cualquiera que abra el flujo.
 
-## Paso 2: la programación
+## Paso 2: pon la hora y la zona horaria
 
-Añade un **Schedule Trigger** con la regla "todos los días a las 07:00" en la zona horaria de tu hotel. Configura también la zona horaria del flujo en sus ajustes, para que las 07:00 sean la hora local.
+Añade un **Schedule Trigger** que se ejecute todos los días a las 07:00.
 
-## Paso 3: el nodo HTTP Request
+Después abre los ajustes del flujo y elige la zona de tu hotel en **Timezone**, por ejemplo `Europe/Madrid`. Es fácil olvidarlo. Sin ese ajuste, las 07:00 pueden ser las de Nueva York, y «mañana» también.
+
+## Paso 3: pide las llegadas de mañana
 
 Añade un nodo **HTTP Request** después del disparador:
 
 | Ajuste | Valor |
 |---|---|
 | Method | GET |
-| URL | `https://dashboard.hotelier.tools/api/v1/reservations` |
-| Authentication | Generic Credential Type, luego Header Auth, luego **Hotelier Tools** |
-| Send Query Parameters | On |
-| `startDate` | `{{ $now.plus({ days: 1 }).toFormat('yyyy-MM-dd') }}` |
-| `endDate` | `{{ $now.plus({ days: 2 }).toFormat('yyyy-MM-dd') }}` |
-| `status` | `confirmed` |
-| `limit` | `100` |
+| URL | `https://dashboard.hotelier.tools/api/v1/daily/day` |
+| Authentication | Generic Credential Type > Header Auth > `Hotelier Tools` |
+| Send Query Parameters | Activado |
+| Nombre del parámetro | `date` |
+| Valor del parámetro, como expresión | `{{ $now.plus({ days: 1 }).toFormat('yyyy-MM-dd') }}` |
 
-En **Settings** de este nodo, activa **Retry On Fail** con tres intentos y una espera de 60 segundos. Así un pequeño fallo momentáneo de Little Hotelier no detiene el correo de la mañana.
+En **Settings**, activa **Retry On Fail** con 3 intentos. La espera máxima entre intentos en n8n es de 5 segundos: basta para un tropiezo de la conexión, no para una caída larga.
 
-Ejecuta el nodo una vez. La salida tiene los campos `success`, `count` y `data`, y las reservas están en `data`. Cada reserva tiene `guestName`, `status`, `checkIn`, `checkOut`, `roomType` y `totalAmount`. Revisa tu propia salida, porque el esquema dice que su forma puede variar.
+Ejecuta el nodo. En la respuesta, las llegadas están en `data.arrivals`, y cada una trae estos campos:
 
-::screenshot{src="/images/blog/demo/en/daily-lists-arrivals.webp" alt="Lista diaria de llegadas en Hotelier Tools con nombres de huéspedes, tipos de habitación y etiquetas de estado de los huéspedes que hacen el check-in hoy" caption="Las mismas llegadas que enviarás por correo desde n8n, mostradas en el panel para que puedas comparar los totales de un día." path="/daily-lists"}
+| Campo | Qué es | Ojo con esto |
+|---|---|---|
+| `guestName` | Apellido y nombre | |
+| `rooms` | Habitaciones asignadas | Vacío si no hay ninguna |
+| `roomTypes` | Tipos de habitación | |
+| `nights` | Noches de la estancia | |
+| `adults`, `children`, `infants` | Personas | `null` si no se pudo leer |
+| `eta` | Hora de llegada, tal como la da Little Hotelier | `null` si el huésped no la dijo |
+| `balanceDue` | Importe pendiente | `null` significa «sin leer», no cero |
+| `flags` | Avisos, como `no_room` o `unpaid` | |
+
+Las reservas canceladas no vienen en la lista.
+
+::screenshot{src="/images/blog/demo/es/daily-lists-arrivals.webp" alt="Listados del día en Hotelier Tools, pestaña Llegadas del 7 de noviembre de 2026, con las columnas Huésped, Habitación, Huéspedes, Estancia, Canal, Hora de llegada, Pendiente, Check-in online y Notas" caption="Las mismas llegadas en Hotelier Tools. Abre la fecha de mañana y compara con lo que recibe n8n." path="/daily/arrivals"}
 ::
 
-## Paso 4: filtra en un nodo Code
+## Paso 4: escribe el email en español
 
-Añade un nodo **Code** en modo "Run Once for All Items" y pega esto:
+Añade un nodo **Code** en modo **Run Once for All Items** y pega esto:
 
-```js [Code node]
-// Keep only reservations whose check-in is tomorrow, and build one text line per guest.
-const tomorrow = $now.plus({ days: 1 }).toFormat('yyyy-MM-dd');
-const rows = ($input.first().json.data ?? []).filter(r => r.checkIn === tomorrow);
+```js [Code: llegadas de mañana]
+const dia = $input.first().json.data;
+const [anio, mes, numero] = dia.date.split('-');
+const fecha = `${numero}/${mes}/${anio}`;
 
-const lines = rows
-  .sort((a, b) => String(a.roomType ?? '').localeCompare(String(b.roomType ?? '')))
-  .map(r => `- ${r.guestName ?? 'Guest'} | ${r.roomType ?? 'room type not set'} | ${r.status}`);
+const contar = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
-return [{
-  json: {
-    date: tomorrow,
-    count: rows.length,
-    subject: `Arrivals tomorrow (${tomorrow}): ${rows.length}`,
-    body: rows.length
-      ? `Confirmed arrivals for ${tomorrow}:\n\n${lines.join('\n')}`
-      : `No confirmed arrivals for ${tomorrow}.`,
-  },
-}];
+const dinero = n => (n === null
+  ? 'sin leer, míralo en Little Hotelier'
+  : `${n.toFixed(2).replace('.', ',')} ${dia.currency ?? ''}`.trim());
+
+const personas = r => {
+  if (r.adults === null) return 'personas sin leer';
+  const partes = [contar(r.adults, 'adulto', 'adultos')];
+  if (r.children) partes.push(contar(r.children, 'niño', 'niños'));
+  if (r.infants) partes.push(contar(r.infants, 'bebé', 'bebés'));
+  return partes.join(', ');
+};
+
+const habitacion = r => {
+  const partes = [...r.rooms];
+  if (r.flags.includes('no_room')) partes.push('FALTA ASIGNAR');
+  return partes.join(' + ') || 'sin leer';
+};
+
+const fichas = dia.arrivals.map(r => [
+  r.guestName || 'Huésped sin nombre',
+  `  Habitación: ${habitacion(r)} (${r.roomTypes.join(', ') || 'tipo sin leer'})`,
+  `  Estancia: ${r.nights === null ? 'noches sin leer' : contar(r.nights, 'noche', 'noches')}, ${personas(r)}`,
+  `  Hora de llegada: ${r.eta ?? 'no la ha dicho'}`,
+  `  Pendiente de cobro: ${dinero(r.balanceDue)}`,
+  `  Reserva: ${r.bookingReference}`,
+].join('\n'));
+
+const total = dia.arrivals.length;
+
+return [{ json: {
+  asunto: `Llegadas de mañana (${fecha}): ${total}`,
+  texto: total
+    ? `Buenos días:\n\nMañana, ${fecha}, tenemos ${contar(total, 'llegada', 'llegadas')}.\n\n${fichas.join('\n\n')}`
+    : `Buenos días:\n\nMañana, ${fecha}, no hay llegadas.`,
+} }];
 ```
 
-Aquí importan dos detalles. El filtro compara `checkIn` como una cadena `YYYY-MM-DD` simple, así que no hay sorpresas de zona horaria. Y un día sin llegadas también envía un correo, lo que le indica al equipo que el flujo se ejecutó.
+Este código no adivina nada. Si falta un dato, lo dice. Y si no llega nadie, también escribe, así sabes que el flujo se ha ejecutado.
 
-## Paso 5: envía el correo
+## Paso 5: envía el email a recepción
 
-Añade un nodo **Send Email** (o Gmail, Outlook o Slack, el que lea el equipo). Asigna:
+Añade un nodo **Send Email** (o Gmail, u Outlook) y rellena:
 
-- **To:** la dirección de recepción
-- **Subject:** `{{ $json.subject }}`
-- **Text:** `{{ $json.body }}`
+- **To Email:** la dirección de recepción
+- **Subject:** `{{ $json.asunto }}`
+- **Email Format:** texto, no HTML, para que se respeten los saltos de línea
+- **Text:** `{{ $json.texto }}`
 
-Envíate una prueba a ti mismo y después activa el flujo.
+### El email que recibirás
+
+Los huéspedes son inventados:
+
+**Asunto:** Llegadas de mañana (15/01/2027): 3
+
+```text [Email de ejemplo]
+Buenos días:
+
+Mañana, 15/01/2027, tenemos 3 llegadas.
+
+Berg, Emma
+  Habitación: 201 (Doble estándar)
+  Estancia: 5 noches, 1 adulto
+  Hora de llegada: 17:00
+  Pendiente de cobro: 342,78 EUR
+  Reserva: EJEMPLO-1031
+
+Marino, Onur
+  Habitación: 104 (Individual)
+  Estancia: 2 noches, 1 adulto
+  Hora de llegada: no la ha dicho
+  Pendiente de cobro: 0,00 EUR
+  Reserva: EJEMPLO-1036
+
+Vidal, Clara
+  Habitación: FALTA ASIGNAR (Familiar)
+  Estancia: 3 noches, 2 adultos, 1 niño
+  Hora de llegada: 23:00
+  Pendiente de cobro: 96,00 EUR
+  Reserva: EJEMPLO-1042
+```
+
+Con esa lista, a las siete y cinco ya sabes tres cosas: hay que asignar la habitación de Clara, llamar a Onur para saber a qué hora viene y dejar a alguien pendiente a las once de la noche.
+
+## Prueba el flujo antes de publicarlo
+
+1. Pon tu propia dirección en **To Email**.
+2. Pulsa **Execute workflow**.
+3. Abre **Listados del día > Llegadas** con la fecha de mañana y compara: mismo número de llegadas, mismas habitaciones, mismos importes.
+4. Prueba un día sin llegadas: escribe una fecha fija en el parámetro `date`.
+5. Vuelve a poner la expresión, cambia la dirección por la de recepción y publica el flujo. En versiones anteriores de n8n es un interruptor llamado **Active**.
+
+Hemos escrito el flujo a partir de la documentación de la API y de n8n, pero no lo hemos ejecutado en una instalación real de n8n. No te saltes esta prueba.
 
 ## Errores y qué vigilar
 
-- **401 Unauthorized.** La credencial es incorrecta o la clave se revocó. Crea una clave nueva y actualiza la credencial, no los nodos.
-- **403 con `permission_denied`.** La clave no tiene `reservations.view`. Lee `data.permission` en el cuerpo del error.
-- **429.** Demasiadas llamadas en un minuto. Un flujo diario nunca debería llegar a esto, así que comprueba que ningún otro script comparte la IP.
-- **Cero filas en un día con mucha actividad.** Comprueba que el estado de la reserva es `confirmed` y no otro. Confirma también la ventana de fechas en la salida.
+- **401.** La clave está mal copiada, ha caducado o se ha revocado. Crea otra y actualiza la credencial.
+- **403 con `permission_denied`.** A la clave le falta `reservations.view`. Revisa el rol de la persona que la creó.
+- **409 con `lh_not_connected`.** Falta conectar Little Hotelier en **Credenciales**.
+- **423 con `lh_frozen`.** El acceso a Little Hotelier está en pausa tras inicios de sesión fallidos. Arréglalo en Hotelier Tools antes de volver a ejecutar el flujo.
+- **502 con `lh_unavailable`.** Little Hotelier no ha respondido. Suele ser pasajero: vuelve a ejecutar el flujo dentro de un rato.
+- **Cero llegadas en un día lleno.** Mira qué fecha se ha enviado en `date` y qué zona horaria tiene el flujo.
 
-Añade un flujo con **Error Trigger** que te envíe un correo cuando este falle. Una lista matinal que nunca llega es fácil de pasar por alto.
+Crea un segundo flujo que empiece con **Error Trigger** y te escriba, y elígelo como flujo de error en los ajustes del primero.
 
-## Mejóralo, sin hacerlo arriesgado
+## Mejoras sencillas y sin riesgo
 
-- Añade un segundo correo con las salidas de la mañana siguiente, con el mismo patrón y `checkOut`.
-- Envía la lista a Slack en lugar de por correo con la misma salida del nodo Code.
-- Mantén el flujo de solo lectura. Un mensaje a los huéspedes o un cambio en una reserva debería ser un paso aparte y deliberado, con la aprobación de una persona.
+- **Una segunda pasada por la tarde.** Una reserva que entra a mediodía para mañana no estaba en el email de las siete. Añade otra hora al Schedule Trigger, por ejemplo las 20:00.
+- **Las salidas.** Están en la misma respuesta, en `data.departures`. En [las tres recetas de n8n para recepción](/blog/n8n-little-hotelier-api-mcp-connect) tienes el código para saldos pendientes y salidas sin factura.
+- **Otro canal.** Cambia Send Email por el nodo de mensajería que lea tu equipo. El texto es el mismo.
 
-Para las demás formas de conectar n8n, lee [n8n y Little Hotelier: conectar la API y el servidor MCP](/blog/n8n-little-hotelier-api-mcp-connect). Para los detalles de la llamada, consulta [listar reservas con código](/blog/hotel-api-list-reservations-code).
+Mantén el flujo en solo lectura. Escribir a un huésped o cambiar una reserva son decisiones de una persona. Y como el email lleva nombres e importes, envíalo solo a direcciones del hotel.
+
+::callout{type="info" title="Herramienta independiente"}
+Hotelier Tools no está afiliado a SiteMinder, a Little Hotelier ni a n8n, ni cuenta con su respaldo. No hay un nodo oficial para n8n: este flujo usa el nodo HTTP Request normal. El portal para desarrolladores está en alfa y puede cambiar.
+::
+
+Puedes empezar con Hotelier Tools **gratis, sin tarjeta**: [crea tu cuenta](https://dashboard.hotelier.tools/register) o mira antes la [demo abierta](https://demo.hotelier.tools), que no pide registro.
 
 ## Resumen
 
-- Schedule, HTTP Request, Code, Email: cuatro nodos.
-- La clave vive en una credencial Header Auth, nunca en un nodo.
-- Filtra por `checkIn` como cadena de fecha y envía un correo incluso cuando la lista está vacía.
-- Activa los reintentos y un flujo de errores, y mantenlo de solo lectura.
+- Cuatro nodos: Schedule Trigger, HTTP Request, Code y Send Email.
+- La llamada es `GET /api/v1/daily/day` con la fecha de mañana, y las llegadas están en `data.arrivals`.
+- Usa una clave de solo lectura, guardada en una credencial Header Auth.
+- Pon la zona horaria del flujo. Sin ella, «mañana» puede ser otro día.
+- Manda el email aunque haya cero llegadas, y crea un flujo de error que te avise.
+- Compara el primer email con **Listados del día** antes de publicarlo.

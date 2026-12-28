@@ -1,172 +1,182 @@
 ---
-title: "Tamu meminta tanggal yang belum bisa Anda jual? Simpan antrean permintaan ketersediaan"
-seoTitle: "Permintaan ketersediaan hotel: jangan sampai ada yang hilang"
-description: "Tamu menanyakan tanggal penuh atau belum bertarif, lalu emailnya tenggelam. Catat di log, atau biarkan antrean memeriksa dan membalas saat ada kamar."
+title: "Tamu minta tanggal yang belum bisa dijual? Simpan di antrean ketersediaan"
+seoTitle: "Permintaan ketersediaan hotel: jangan sampai terlewat lagi"
+description: "Tamu menanyakan tanggal penuh atau belum ada harga, lalu emailnya tenggelam. Catat manual, atau biarkan antrean memeriksa dan mengabari saat kamar tersedia."
 date: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-28
 category: operations
-tags: [availability, waitlist, enquiries, little hotelier, group requests, direct booking]
-keywords: [tamu tanya kamar tanggal belum tersedia, cara mencatat permintaan kamar hotel, follow up permintaan ketersediaan hotel, template log permintaan tamu hotel, notifikasi tamu saat kamar tersedia, tarif belum dibuka booking engine hotel, permintaan kamar rombongan hotel penuh, waiting list hotel tanggal mendatang]
+tags: [ketersediaan, daftar tunggu, pertanyaan tamu, little hotelier, permintaan grup, pemesanan langsung]
+keywords: [tamu tanya tanggal belum tersedia hotel, tindak lanjut permintaan ketersediaan hotel, template log pertanyaan tamu hotel, beri tahu tamu saat kamar tersedia, tarif hotel belum dibuka booking engine, permintaan kamar grup hotel penuh, daftar tunggu hotel tanggal mendatang, waitlist little hotelier, cara melacak permintaan kamar hotel]
 feature: waitlist
 demoPath: /availability-watch
 cover: /images/blog/demo/en/availability-queue-requests.webp
-coverAlt: "Halaman Availability queue di Hotelier Tools: tombol Add to the queue, kartu Public waiting-list page berstatus terbuka dengan tautannya, dan In the queue dengan tiga permintaan aktif: Tom Walker (email dan WhatsApp, 1 kamar tipe apa pun, 27–29 Nov), Lena Fischer (1 Doble Superior, 18–21 Des) dan Viajes Ejemplo (agen) yang meminta 3 Doble Estándar plus 1 Familiar 4 pax untuk 26–29 Mar 2027"
+coverAlt: "Halaman Antrean ketersediaan di Hotelier Tools: tombol Tambahkan ke antrean, kartu Halaman daftar tunggu publik bertanda dibuka beserta tautannya, dan daftar dalam antrean dengan tiga permintaan aktif: Tom Walker (email dan WhatsApp, 1 kamar tipe apa pun, 27 hingga 29 November), Lena Fischer (1 Doble Superior, 18 hingga 21 Desember), dan Viajes Ejemplo (agen) yang meminta 3 Doble Estándar ditambah 1 Familiar 4 pax untuk 26 hingga 29 Maret 2027"
 featured: true
 faq:
-  - q: "Apa yang harus saya lakukan saat tamu meminta tanggal yang belum saya beri tarif?"
-    a: "Catat permintaannya dengan malam, kamar, dan kontak yang persis, katakan kepada tamu bahwa Anda akan menulis begitu tanggalnya dibuka, dan periksa daftar itu setiap kali Anda memasukkan tarif baru. Tool seperti antrean ketersediaan Hotelier Tools melakukan pengecekan untuk Anda dan menulis kepada tamu saat pertama kali kamarnya bisa dipesan."
+  - q: "Apa yang harus saya lakukan saat tamu menanyakan tanggal yang belum saya beri harga?"
+    a: "Catat permintaannya lengkap dengan jumlah malam, kamar, dan kontak yang tepat, beri tahu tamu bahwa Anda akan mengabari begitu tanggal tersebut dibuka, lalu periksa daftar itu setiap kali Anda memasukkan tarif baru. Alat seperti antrean ketersediaan Hotelier Tools melakukan pemeriksaan untuk Anda, secara bawaan setiap 3 jam, dan menghubungi tamu saat kamar yang diminta tersedia. Hati-hati: pemeriksaan itu menghitung kamar, bukan harga. Sebelum Anda membuka tanggal tersebut, tandai di Little Hotelier sebagai closed to arrival (CTA) pada setiap tarif."
   - q: "Apakah permintaan ketersediaan menahan kamar untuk tamu?"
-    a: "Tidak. Tidak ada yang dipesan atau diblokir. Ketika kamar kosong, tamu menerima pesan berisi tautan pemesanan, dan kamar jatuh kepada siapa pun yang memesan lebih dulu. Katakan dengan jelas di setiap balasan."
-  - q: "Bagaimana antrean tahu sebuah masa inap benar-benar kosong?"
-    a: "Antrean membaca inventory Little Hotelier untuk setiap malam dari masa inap dan mengambil jumlah terendah. Malam yang stop sell, ditutup untuk kedatangan pada hari kedatangan, atau tidak ada di inventory dihitung nol, jadi 'tidak ada data' tidak pernah dibaca sebagai 'kosong'."
-  - q: "Bagaimana jika hanya sebagian kamar yang diminta agen menjadi kosong?"
-    a: "Itu kecocokan 'partial'. Secara default hanya properti yang diberi tahu, sekali, agar Anda bisa menelepon agen dan menawarkan yang kosong. Permintaan tetap di antrean sampai semua kamar kosong."
-  - q: "Apakah tamu bisa menerima pesan yang sama dua kali?"
-    a: "Tidak. Sebuah permintaan mengumumkan 'available' sekali lalu ditutup. Hotelier Tools juga menolak memasukkan orang yang sama dua kali untuk tanggal yang sama, baik ditambahkan dari dashboard, asisten, API, maupun halaman publik."
+    a: "Tidak. Tidak ada kamar yang dipesan atau diblokir. Saat kamar tersedia, tamu menerima pesan berisi tautan pemesanan, dan kamar jatuh kepada siapa pun yang memesan lebih dulu. Sampaikan hal ini dengan jelas di setiap balasan."
+  - q: "Bagaimana antrean tahu suatu masa inap benar-benar tersedia?"
+    a: "Antrean membaca inventaris Little Hotelier untuk setiap malam dalam masa inap dan mengambil jumlah terendah. Hari kedatangan yang closed to arrival, hari keberangkatan yang closed to departure, atau malam yang tidak ada datanya di inventaris dihitung nol, sehingga ‘tidak ada data’ tidak pernah terbaca sebagai ‘tersedia’. Masa inap minimum, harga, dan kotak Close Channels tidak ikut diperhitungkan."
+  - q: "Bagaimana jika hanya sebagian kamar yang diminta agen yang tersedia?"
+    a: "Itu disebut kecocokan ‘sebagian’. Secara default, hanya properti yang diberi tahu, sekali saja, agar Anda bisa menelepon agen dan menawarkan kamar yang tersedia. Permintaan tetap berada di antrean sampai semua kamar tersedia."
+  - q: "Bisakah tamu menerima pesan yang sama dua kali?"
+    a: "Tidak. Satu permintaan hanya mengumumkan sekali bahwa semua yang diminta tersedia, lalu ditutup. Hotelier Tools juga menolak memasukkan orang yang sama dua kali untuk tanggal yang sama, baik permintaan datang dari dasbor, asisten, API, maupun halaman publik."
   - q: "Apakah Hotelier Tools bagian dari Little Hotelier?"
-    a: "Bukan. Hotelier Tools adalah tool independen, tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Layanan ini membaca ketersediaan dengan login Little Hotelier hotel Anda sendiri dan tidak pernah membuat atau mengubah reservasi dari antrean."
+    a: "Tidak. Hotelier Tools adalah alat independen, tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Alat ini membaca ketersediaan menggunakan login Little Hotelier milik hotel Anda sendiri dan tidak pernah membuat atau mengubah pemesanan dari antrean."
 ---
 
-Ketika tamu meminta tanggal yang belum bisa Anda jual hari ini (penuh, ditutup, atau belum ada tarifnya), catat permintaannya dengan malam, kamar, dan kontak yang persis, lalu lihat daftar itu setiap kali ada perubahan. Cara yang lebih cepat adalah antrean yang memeriksa Little Hotelier untuk Anda: **Availability queue** Hotelier Tools memeriksa setiap permintaan sesuai jadwal dan mengirim satu pesan kepada tamu, dengan tautan pemesanan, saat pertama kali setiap malam yang diminta bisa dipesan.
+Jika hotel atau B&B Anda menggunakan Little Hotelier dan seorang tamu menanyakan tanggal yang belum bisa Anda jual hari ini (penuh, ditutup, atau belum diberi harga), catat permintaannya lengkap dengan malam, kamar, dan kontaknya, lalu periksa daftar itu setiap kali ada perubahan. Cara tercepat adalah menggunakan antrean yang memeriksa Little Hotelier untuk Anda: **Antrean ketersediaan** dari Hotelier Tools memeriksa setiap permintaan setiap 3 jam dan mengirimkan satu pesan kepada tamu, lengkap dengan tautan pemesanan, begitu semua malam yang mereka minta tersedia.
 
-## Mengapa permintaan ketersediaan bisa hilang?
+## Mengapa permintaan ketersediaan sering hilang?
 
-Karena permintaan ada di satu tempat dan jawabannya muncul di tempat lain, berminggu-minggu kemudian. Kasus yang biasa terjadi:
+Karena pertanyaannya masuk di satu tempat, sementara jawabannya baru muncul di tempat lain berminggu-minggu kemudian. Kasus yang paling sering terjadi:
 
-- **Email atau WhatsApp-nya tenggelam.** "Ada kamar double untuk minggu pertama Agustus?" masuk pada bulan Maret. Saat kamar kosong, pesan itu sudah 400 email ke bawah, dan tidak ada yang ingat siapa yang bertanya.
-- **Tanggalnya belum ada tarif.** Anda belum memasukkan harga musim panas depan, jadi booking engine tidak menampilkan apa pun dan tamu menulis kepada Anda. Anda menjawab "nanti kami kabari", lalu memasukkan tarif pada sore yang sibuk.
-- **Tanggalnya penuh.** Sebuah pembatalan membebaskan kamar pada hari Selasa pukul 10.00. Tamu yang bertanya pada bulan Januari tidak pernah tahu, dan OTA menjualnya lagi.
-- **Agen menginginkan beberapa kamar.** Tiga kamar double dan satu kamar keluarga untuk akhir pekan Paskah. Anda punya dua double. Itu jawaban "tidak", atau alasan untuk menelepon?
-- **Sebagian permintaan menjadi mungkin.** Dua dari tiga malam kosong, atau satu dari dua kamar. Tidak ada yang memeriksa setiap malam dari setiap permintaan secara manual.
+- **Email atau WhatsApp tenggelam.** “Apakah ada kamar double untuk minggu pertama Agustus?” masuk di bulan Maret. Saat kamar akhirnya kosong, pesan itu sudah tertimbun 400 email di bawahnya, dan tidak ada yang ingat siapa yang bertanya.
+- **Tanggal belum memiliki tarif.** Anda belum memasukkan harga musim panas tahun depan, sehingga booking engine tidak menampilkan apa pun dan tamu memilih mengirim pesan. Anda menjawab “nanti kami kabari”, lalu Anda memasukkan tarif di sore yang sibuk dan lupa.
+- **Tanggal sudah penuh terjual.** Pembatalan membebaskan satu kamar pada Selasa pukul 10.00. Tamu yang bertanya di bulan Januari tidak pernah tahu, dan OTA langsung menjualnya lagi.
+- **Agen meminta beberapa kamar.** Tiga kamar double dan satu kamar keluarga untuk akhir pekan Paskah. Anda punya dua kamar double. Apakah itu berarti menolak, atau perlu menelepon mereka?
+- **Sebagian permintaan menjadi mungkin.** Dua dari tiga malam kosong, atau satu dari dua kamar tersedia. Tidak ada yang sempat memeriksa setiap malam dari setiap permintaan secara manual.
 
-Masing-masing adalah reservasi langsung yang sudah ada di inbox Anda.
+Setiap kasus di atas adalah pemesanan langsung yang sebenarnya sudah ada di kotak masuk Anda.
 
-## Bagaimana mencatat permintaan ketersediaan secara manual?
+## Bagaimana cara melacak permintaan ketersediaan secara manual?
 
-Log sederhana sudah cukup jika ada yang mengurusnya. Satu baris per permintaan:
+Catatan sederhana bisa berhasil asalkan ada yang rutin memperbaruinya. Buat satu baris per permintaan:
 
-| Yang dicatat | Alasannya |
+| Yang perlu dicatat | Alasannya |
 |---|---|
-| Tanggal permintaan, dan lewat apa (email, WhatsApp, telepon) | Agar pesan aslinya bisa ditemukan |
-| Nama, email, dan telepon dengan kode negara | Agar Anda bisa membalas di channel yang mereka pakai |
-| Malam pertama dan hari keberangkatan | Masa inap butuh setiap malam, bukan hanya yang pertama |
-| Kamar dan tipe kamar, per tipe untuk rombongan | "3 double + 1 keluarga" tidak sama dengan "4 kamar" |
-| Mengapa tidak bisa Anda jual | Penuh, ditutup, atau belum ada tarif: masing-masing memberi tahu kapan harus melihat lagi |
+| Tanggal bertanya, dan lewat mana (email, WhatsApp, telepon) | Agar Anda mudah menemukan pesan aslinya |
+| Nama, email, dan nomor telepon dengan kode negara | Agar Anda bisa membalas lewat saluran yang sama |
+| Malam pertama dan hari keberangkatan | Masa inap butuh setiap malam, bukan hanya malam pertama |
+| Jumlah dan tipe kamar, dirinci per tipe untuk grup | “3 double + 1 keluarga” tidak sama dengan “4 kamar” |
+| Alasan belum bisa dijual | Penuh, ditutup, atau belum ada tarif: masing-masing memberi tahu kapan harus mengecek lagi |
 | Status dan tanggal | Menunggu, ditawarkan, dipesan, batal |
 
-**Kapan melihatnya:**
+**Kapan harus memeriksa:**
 
-- **Setiap kali Anda memasukkan atau membuka tarif.** Di Little Hotelier Anda mengatur tarif serta menutup atau membuka tanggal di **Front Desk > Inventory**, satu per satu atau dengan **Bulk Update** ([pusat bantuan Little Hotelier](https://helpcentre.littlehotelier.com/en/articles/8673827-front-desk-manage-rates-availability-and-restrictions-in-the-inventory-grid), per November 2026). Filter log Anda berdasarkan tanggal yang baru dibuka.
-- **Setiap kali ada pembatalan** untuk tanggal yang ada di log.
-- **Seminggu sekali**, untuk menutup permintaan yang tanggalnya sudah lewat.
+- **Setiap kali Anda memasukkan atau membuka tarif.** Di Little Hotelier, Anda mengatur tarif serta menutup atau membuka tanggal di **Front Desk > Inventory**, satu per satu atau dengan **Bulk Update** ([Pusat Bantuan Little Hotelier](https://helpcentre.littlehotelier.com/en/articles/8673827-front-desk-manage-rates-availability-and-restrictions-in-the-inventory-grid), per November 2026). Saring catatan Anda berdasarkan tanggal yang baru saja dibuka.
+- **Setiap kali ada pembatalan masuk** untuk tanggal yang ada di catatan.
+- **Sekali seminggu**, untuk menutup permintaan yang tanggalnya sudah lewat.
 
-**Cara menjawab:** berikan tamu tautan pemesanan langsung untuk tanggal persisnya, katakan terus terang bahwa tidak ada yang ditahan, dan beri batas waktu jika Anda menawarkannya kepada beberapa orang. Jika Anda bekerja di Gmail, label seperti "Permintaan ketersediaan" menyatukan email-email aslinya ([Bantuan Gmail](https://support.google.com/mail/answer/118708)).
+**Cara membalas:** kirimkan tautan pemesanan langsung untuk tanggal persis yang tamu minta, nyatakan dengan jelas bahwa tidak ada kamar yang ditahan, dan tetapkan batas waktu jika Anda menawarkannya ke beberapa orang. Jika Anda memakai Gmail, label seperti “Permintaan ketersediaan” membantu mengumpulkan semua email aslinya di satu tempat ([Bantuan Gmail](https://support.google.com/mail/answer/118708)).
 
-Titik lemahnya tetap manusia: seseorang harus mencocokkan setiap malam dari setiap baris dengan inventory, dan ingat untuk melakukannya.
+Titik lemahnya tetap pada faktor manusia: seseorang harus membandingkan setiap malam di setiap baris dengan inventaris, dan harus ingat untuk melakukannya.
 
-## Cara yang lebih cepat: antrean ketersediaan Hotelier Tools
+## Cara cepat: Antrean ketersediaan Hotelier Tools
 
-**Availability queue** (`/availability-watch`, beta) menyimpan daftar dan melakukan pengecekan. Anda menambahkan masa inap sekali. Tugas terjadwal membaca Little Hotelier untuk seluruh antrean, dan ketika kamar bisa dipesan pada setiap malam, tamu dan/atau Anda diberi tahu lewat email atau WhatsApp. Tidak ada yang dipesan atau ditahan, dan pesan itu menyatakannya.
+**Antrean ketersediaan** (`/availability-watch`, beta) menyimpan daftar sekaligus menjalankan pemeriksaannya. Anda cukup menambahkan masa inap sekali. Tugas terjadwal akan membaca Little Hotelier untuk seluruh antrean, dan begitu kamar tersedia di setiap malam, tamu, Anda, atau keduanya akan diberi tahu lewat email atau WhatsApp. Tidak ada yang dipesan atau ditahan, dan pesannya menyatakan hal tersebut.
 
-1. Buka **Availability queue** dan isi **Add a stay to watch**: malam, **Rooms needed**, dan **Room types**. Untuk agen, centang **Different numbers per room type**.
-2. Di bawah **Tell the guest** dan **Tell the property**, pilih channel dan kapan masing-masing diberi tahu.
-3. Klik **Add to the queue**.
-4. Periksa kartu **Checks on the queue**. Akun dengan login Little Hotelier biasanya sudah punya tugas ini, setiap malam pukul 01.00. Jika tertulis **Not configured yet**, tekan **Check every night at 01:00**, atau **Choose** jadwal lain (paling sering setiap 20 menit).
+1. Buka **Antrean ketersediaan** dan isi **Tambahkan masa inap untuk dipantau**: malam inap, **Kamar yang dibutuhkan**, dan **Tipe kamar**. Untuk agen, centang **Jumlah berbeda per tipe kamar**. Apakah tanggal tersebut belum dijual? Sebelum menambahkannya, tutup tanggal untuk kedatangan (**CTA**) di Little Hotelier: alasannya dijelaskan di bawah.
+2. Di bawah **Beri tahu tamu** dan **Beri tahu properti**, pilih saluran dan kapan masing-masing diberi tahu.
+3. Klik **Tambahkan ke antrean**.
+4. Lihat kartu **Pemeriksaan antrean**. Pada akun yang sudah terhubung dengan login Little Hotelier, tugas ini otomatis diatur setiap 3 jam, siang dan malam. Jika tertulis **Belum dikonfigurasi**, tekan **Periksa setiap 3 jam**. Untuk jadwal lain, tekan **Ubah** (atau **Pilih**, jika belum ada tugas); jadwal paling sering yang diizinkan adalah setiap 20 menit. Jika seseorang menjeda atau menghapusnya, tidak ada pemeriksaan yang berjalan.
 
-Langkah demi langkah untuk tanggal penuh dan pembatalan ada di panduan pendamping, [cara mengelola waiting list untuk tanggal penuh](/blog/hotel-waitlist-sold-out-dates). Panduan ini membahas cara antrean memutuskan, dan cara-cara baru permintaan masuk ke dalamnya.
+Panduan langkah demi langkah untuk tanggal yang penuh dan pembatalan ada di artikel pendamping, [cara menjalankan daftar tunggu untuk tanggal penuh](/blog/hotel-waitlist-sold-out-dates). Untuk tanggal-tanggal ramai lengkap dengan contoh balasan siap pakai, lihat [Agustus, Paskah, dan akhir pekan panjang](/blog/hotel-waitlist-august-easter-long-weekends). Panduan ini menjelaskan cara antrean mengambil keputusan dan bagaimana permintaan masuk ke dalamnya.
 
-::screenshot{src="/images/blog/demo/en/availability-queue-requests.webp" alt="Halaman Availability queue: tombol Add to the queue, kartu Public waiting-list page berstatus terbuka dengan alamatnya, dan In the queue dengan tiga entri aktif: Tom Walker lewat email dan WhatsApp untuk 1 kamar tipe apa pun, 27–29 Nov 2026; Lena Fischer untuk 1 Doble Superior, 18–21 Des 2026; dan Viajes Ejemplo (agen) untuk 3 Doble Estándar plus 1 Familiar 4 pax, 26–29 Mar 2027, masing-masing bertanda Not checked yet" caption="Satu daftar untuk setiap permintaan: tamu perorangan, pertanyaan lewat WhatsApp, dan rombongan agen berbulan-bulan sebelumnya." path="/availability-watch"}
+::screenshot{src="/images/blog/demo/en/availability-queue-requests.webp" alt="Halaman Antrean ketersediaan: tombol Tambahkan ke antrean, kartu Halaman daftar tunggu publik bertanda dibuka beserta alamatnya, dan daftar dalam antrean dengan tiga entri aktif: Tom Walker lewat email dan WhatsApp untuk 1 kamar tipe apa pun, 27 hingga 29 November 2026, dan Lena Fischer untuk 1 Doble Superior, 18 hingga 21 Desember 2026, keduanya bertanda belum diperiksa; serta Viajes Ejemplo (agen) untuk 3 Doble Estándar ditambah 1 Familiar 4 pax, 26 hingga 29 Maret 2027" caption="Satu daftar untuk semua permintaan: tamu individu, pertanyaan lewat WhatsApp, dan grup agen untuk beberapa bulan ke depan." path="/availability-watch"}
 ::
 
-### Bagaimana antrean memutuskan sebuah masa inap kosong?
+### Bagaimana antrean memutuskan suatu masa inap tersedia?
 
-- **Malam dengan kamar paling sedikit yang menentukan.** Tipe kamar dengan empat kamar kosong pada hari Jumat dan nol pada hari Sabtu tidak bisa menjual masa inap Jumat sampai Minggu. Antrean mengambil jumlah terendah di semua malam, yaitu jumlah yang benar-benar bisa Anda jual.
-- **Ditutup berarti tidak bisa dipesan.** Malam yang stop sell (**Close Channels** di Little Hotelier), ditutup untuk kedatangan pada hari kedatangan, atau tidak ada di inventory dihitung nol, meskipun jumlah kamarnya berkata lain. "Tidak ada data" tidak pernah dibaca sebagai "kosong".
-- **Jadi tanggal tanpa tarif juga bisa.** Jika Anda menutup musim depan sampai tarifnya masuk, tamu yang meminta Agustus menunggu di antrean. Pengecekan pertama setelah Anda memasukkan tarif dan membuka tanggal itu menemukan kamar kosong, dan tamu diberi tahu tanpa Anda mencari apa pun.
-- **Satu pengecekan untuk seluruh antrean.** Setiap permintaan yang menunggu diperiksa pada setiap putaran, jadi dua tamu yang menunggu malam yang sama mendengar tentang pembatalan yang sama pada saat yang sama. Little Hotelier dibaca sekali per tanggal kedatangan, bukan sekali per permintaan.
-- **Diumumkan sekali saja.** Ketika sebuah permintaan diumumkan tersedia, permintaan itu ditutup. Ketersediaan naik-turun, dan tamu tidak seharusnya menerima pesan setiap 30 menit tentang kamar yang sama.
-- **Masa inap yang sudah dimulai dipensiunkan** tanpa mengirim apa pun.
+- **Malam dengan jumlah kamar paling sedikit yang menentukan.** Tipe kamar yang punya empat kamar kosong di hari Jumat dan nol di hari Sabtu tidak bisa dijual untuk masa inap Jumat hingga Minggu. Antrean mengambil angka terendah di seluruh malam, yaitu jumlah yang benar-benar bisa Anda jual.
+- **Closed to arrival dan closed to departure dihitung penuh.** Hari kedatangan yang ditutup untuk kedatangan, hari keberangkatan yang ditutup untuk keberangkatan, atau malam yang tidak ada datanya di inventaris dihitung nol, meskipun jumlah kamarnya menunjukkan ada. “Tidak ada data” tidak pernah terbaca sebagai “tersedia”.
+- **Masa inap minimum tidak diperhitungkan.** Untuk masa inap persis yang diminta, antrean hanya melihat jumlah kamar serta hari kedatangan dan keberangkatan, bukan jumlah malam minimum. Jika tamu meminta satu malam sementara tarif Anda mensyaratkan dua malam, mereka bisa menerima pesan lalu gagal memesan di situs web Anda. Masukkan masa inap sesuai jumlah malam yang memang Anda jual.
+- **Harga dan Close Channels juga tidak diperhitungkan.** Antrean tidak melihat apakah malam tersebut sudah memiliki tarif, atau status kotak **Close Channels** di Little Hotelier. Malam yang Anda tutup hanya lewat kotak itu, sementara kamarnya belum terjual, bisa terbaca sebagai tersedia.
+- **Untuk tanggal yang belum ada harganya, gunakan CTA.** Tandai malam-malam musim depan sebagai closed to arrival (**CTA**) pada setiap tarif di tiap tipe kamar sampai harga Anda siap, sehingga siapa pun yang ingin tiba di bulan Agustus akan menunggu di antrean. Pemeriksaan pertama setelah Anda memasukkan harga dan menghapus tanda itu akan menemukan kamar tersedia, dan tamu langsung diberi tahu tanpa Anda perlu mencari apa pun.
+- **Satu pemeriksaan untuk seluruh antrean.** Semua permintaan yang menunggu diperiksa pada setiap putaran, sehingga dua tamu yang menunggu malam yang sama akan mendengar kabar pembatalan pada waktu yang bersamaan. Little Hotelier dibaca sekali per tanggal kedatangan, bukan sekali per permintaan.
+- **Hanya memberi tahu sekali.** Begitu sebuah permintaan diumumkan tersedia, permintaan itu ditutup. Ketersediaan bisa berubah-ubah, dan tamu tidak seharusnya menerima pesan di setiap pemeriksaan untuk kamar yang sama.
+- **Masa inap yang sudah dimulai akan dikeluarkan dari antrean**, dan tidak ada pesan yang dikirim.
 
-### Siapa diberi tahu apa: available, partial, atau expiring
+### Siapa menerima kabar apa: tersedia, sebagian, atau hampir kedaluwarsa
 
-Setiap pengecekan berakhir pada salah satu dari tiga situasi, dan tamu serta properti berlangganan secara terpisah:
+Di bawah **Beri tahu mereka saat** (tamu) dan **Beri tahu kami saat** (Anda), Anda memilih situasi mana yang perlu dikabarkan kepada masing-masing pihak:
 
-| Situasi | Label di formulir | Siapa yang diberi tahu secara default |
+| Situasi | Label di formulir | Siapa yang diberi tahu secara bawaan |
 |---|---|---|
-| **Available**: setiap kamar yang diminta bisa dipesan pada setiap malam | **Everything asked for is free** | Tamu dan properti. Permintaan ditutup. |
-| **Partial**: ada yang kosong, tetapi kamarnya lebih sedikit dari yang diminta | **Some rooms came free, but not all** | Hanya properti. Ini urusan telepon, bukan email otomatis. |
-| **Expiring**: masa inap dimulai dalam 48 jam dan tidak ada yang ditemukan | **About to expire with nothing found** | Hanya properti. Kesempatan terakhir Anda menawarkan alternatif. |
+| **Tersedia**: semua kamar yang diminta bisa dipesan di setiap malam | **Semua yang diminta tersedia** | Tamu dan properti. Permintaan ditutup. |
+| **Sebagian**: ada kamar yang tersedia, tetapi lebih sedikit dari yang diminta | **Sebagian kamar tersedia, tetapi tidak semua** | Properti saja. Ini butuh panggilan telepon, bukan email otomatis. |
+| **Hampir kedaluwarsa**: masa inap dimulai kurang dari 48 jam lagi dan belum ada hasil | **Hampir kedaluwarsa tanpa hasil** | Properti saja. Kesempatan terakhir Anda menawarkan alternatif. |
+| **Tanggal serupa**: tanggal yang diminta masih penuh, tetapi ada masa inap lain yang berbagi minimal satu malam yang tersedia | **Tanggal serupa tersedia** | Properti, dan hanya jika Anda mengaktifkan opsi ini. Tamu juga, jika mereka memintanya. |
+| **Kamar lain**: tipe yang diminta penuh, tetapi tipe lain tersedia di malam yang sama | **Tipe kamar lain tersedia** | Sama seperti di atas. |
 
-Kecocokan partial yang tidak berubah dilaporkan sekali, bukan pada setiap putaran, dan permintaan tetap menunggu semua kamarnya. Inilah kasus agen: "2 dari 3 double kosong" sampai ke resepsionis, dan agen tidak menerima email yang tidak bisa mereka tindak lanjuti.
+Hanya situasi pertama yang menutup permintaan. Dua situasi terakhir nonaktif sampai Anda mengaktifkannya di **Tanggal dan kamar serupa** (`/availability-watch/settings`), dan setiap saran hanya dikirim sekali.
+
+Kecocokan sebagian yang tidak berubah hanya dilaporkan sekali, bukan di setiap putaran, dan permintaan tetap menunggu sampai semua kamar tersedia. Ini berlaku untuk kasus agen.
+
+Contoh dengan angka fiktif: Viajes Ejemplo meminta tiga kamar double seharga €90 dan satu kamar keluarga seharga €140, dari 26 hingga 29 Maret 2027. Totalnya €410 per malam atau €1.230 untuk tiga malam. Pada suatu hari Selasa, dua kamar double menjadi tersedia. Agen tersebut tidak menerima email yang tidak bisa mereka tindak lanjuti; Andalah yang menerima pemberitahuan: **Ketersediaan sebagian**. Anda menelepon, menawarkan dua kamar double tersebut (€540 untuk tiga malam), dan permintaan tetap di antrean kalau-kalau sisanya nanti tersedia. Ingat satu hal: jika agen mengambil dua kamar double itu, ubah entrinya menjadi sisa kamar yang masih kurang. Kalau tidak, Anda akan terus menunggu empat kamar untuk pihak yang sekarang hanya butuh dua.
 
 ### Email atau WhatsApp, untuk tamu dan untuk Anda
 
-Tamu bisa diberi tahu lewat email, WhatsApp, atau keduanya, dan properti lewat channel-nya sendiri. Pesan WhatsApp dikirim dari nomor Anda yang terhubung ([WhatsApp dengan Little Hotelier](/blog/whatsapp-little-hotelier)); nomor telepon harus menyertakan kode negara, dan Hotelier Tools tidak pernah menebaknya. Biarkan **Property email** kosong untuk memakai alamat notifikasi akun Anda. Email tamu ditulis dalam bahasa yang Anda pilih di **Guest's language**, dan pada pesan **available** email itu menyertakan tautan pemesanan langsung dengan tanggal dan jumlah kamar yang sudah terisi. **History** (`/availability-watch/history`) menyimpan pesan persis yang dikirim setiap permintaan.
+Tamu bisa diberi tahu lewat email, WhatsApp, atau keduanya, dan properti lewat salurannya sendiri. Pesan WhatsApp dikirim dari nomor yang Anda hubungkan ([WhatsApp dengan Little Hotelier](/blog/whatsapp-little-hotelier)); nomor telepon harus menyertakan kode negara, dan Hotelier Tools tidak pernah mengarangnya. Biarkan **Email properti** kosong untuk memakai alamat notifikasi akun Anda. Email untuk tamu ditulis dalam bahasa yang Anda pilih di **Bahasa tamu** dan, jika semua yang diminta tersedia, menyertakan tautan pemesanan langsung dengan tanggal dan jumlah kamar yang sudah terisi otomatis (Anda memerlukan halaman pemesanan). Email itu juga memuat kalimat tetap bahwa pemeriksaan berjalan setiap 3 jam dan daftar ini masih baru: kalimat ini tidak berubah meskipun Anda mengatur pemeriksaan lebih sering. **Riwayat** (`/availability-watch/history`) menyimpan pesan persis yang dikirim untuk setiap permintaan.
 
-::screenshot{src="/images/blog/demo/en/availability-queue-history.webp" alt="Halaman Waiting list history: penghitung 1 fulfilled, 1 expired, 1 cancelled dan 3 with a message, lalu Closed entries: Pierre Dubois fulfilled, kamar kosong dan sudah diumumkan (AVAILABLE Doble Superior ×3, told guest/email, hotel/email) dengan tombol What was sent; Lucas Moreau expired karena masa inapnya dimulai sebelum ada kamar yang kosong; Sean Murphy cancelled oleh resepsionis karena tamu memesan tanggal lain lewat telepon" caption="Setiap permintaan yang ditutup tetap tercatat, dengan pesan persis yang diterima tamu." path="/availability-watch/history"}
+::screenshot{src="/images/blog/demo/en/availability-queue-history.webp" alt="Halaman Riwayat daftar tunggu: penghitung 1 Terpenuhi, 1 Kedaluwarsa, 1 Dibatalkan, dan 3 Dengan pesan, lalu entri tertutup: Pierre Dubois, terpenuhi, kamar tersedia dan diumumkan (AVAILABLE Doble Superior ×3, memberi tahu tamu/email, hotel/email) dengan tombol untuk melihat pesan yang dikirim; Lucas Moreau, kedaluwarsa karena masa inap dimulai sebelum ada kamar tersedia; Sean Murphy, dibatalkan properti karena tamu memesan tanggal lain lewat telepon" caption="Setiap permintaan yang ditutup tetap tercatat, lengkap dengan pesan persis yang diterima tamu." path="/availability-watch/history"}
 ::
 
-### Permintaan yang masuk lewat inbox
+### Permintaan yang masuk lewat kotak masuk
 
-Asisten AI ([AI Chat](/blog/ai-assistant-hotel-front-desk), beta, dan asisten inbox, alpha) tahu kapan properti Anda memakai antrean. Ketika tamu menanyakan tanggal dan booking engine tidak menemukan apa pun untuk dijual, asisten menawarkan waiting list dalam balasan yang sama, alih-alih berhenti di "tidak ada ketersediaan". Asisten lebih dulu memeriksa apakah orang itu sudah menunggu, lewat email atau telepon, dan tidak pernah memasukkannya dua kali untuk tanggal yang sama. Permintaan muncul sebagai kartu yang Anda konfirmasi, berisi tamu, masa inap, kamar, dan siapa yang akan diberi tahu. Jika hanya sebagian kamar yang bisa dipesan, asisten memberi harga untuk kamar itu dan menawarkan antrean untuk sisanya. Selengkapnya di [balasan AI untuk pesan tamu](/blog/ai-replies-guest-messages).
+Asisten AI ([Chat AI](/blog/ai-assistant-hotel-front-desk), beta, dan asisten Kotak Masuk, alpha) tahu kapan properti Anda menggunakan antrean. Saat tamu menanyakan tanggal dan booking engine tidak menemukan kamar untuk dijual, asisten langsung menawarkan daftar tunggu di balasan yang sama, alih-alih berhenti di “tidak tersedia”. Pertama, asisten memeriksa apakah orang tersebut sudah menunggu berdasarkan email atau nomor telepon, dan tidak pernah menambahkannya dua kali untuk tanggal yang sama. Permintaan muncul sebagai kartu yang tinggal Anda konfirmasi, berisi nama tamu, masa inap, kamar, dan siapa yang akan diberi tahu. Jika hanya sebagian kamar yang bisa dipesan, asisten menawarkan kamar tersebut beserta harganya dan menyarankan antrean untuk sisanya. Selengkapnya di [balasan AI untuk pesan tamu](/blog/ai-replies-guest-messages).
 
-## Biarkan tamu meminta lewat situs web Anda: halaman waiting list publik
+## Biarkan tamu mendaftar di situs Anda: Halaman daftar tunggu publik
 
-**Public waiting-list page** (`/availability-watch/public`) memungkinkan tamu menambahkan diri mereka sendiri. Halaman ini mati sampai Anda menyalakan **Page open**, dan **Ask guests to confirm their email (double opt-in)** menyala secara default: permintaan baru masuk ke antrean setelah tamu menekan tombol di email konfirmasi.
+**Halaman daftar tunggu publik** (`/availability-watch/public`) memungkinkan tamu menambahkan diri mereka sendiri. Halaman ini nonaktif sampai Anda menyalakan **Halaman dibuka**, dan **Minta tamu mengonfirmasi email mereka (double opt-in)** aktif secara bawaan: permintaan baru masuk antrean setelah tamu mengonfirmasi lewat email. Anda bisa membukanya untuk **Masa inap mendatang apa pun** atau **Hanya masa inap dalam tanggal ini**.
 
-**Bisa dipesan sekarang: pesan saja, jangan menunggu.** Ketika tamu memilih masa inap, halaman ini memeriksa booking engine publik Anda (tidak pernah Little Hotelier) untuk tanggal dan jumlah tamu itu. Jika ada kamar kosong, halaman menampilkan harga dengan kode promo langsung Anda dan tombol **Book now**, dan tidak memasukkan masa inap itu ke waiting list. Jika yang kosong hanya tipe kamar lain atau kamarnya lebih sedikit, halaman menampilkannya dan tetap membiarkan tamu bergabung untuk sisanya. Jika booking engine tidak bisa dibaca, halaman menyatakannya dan tamu tetap bisa bergabung.
+**Bisa dipesan sekarang: pesan langsung, jangan menunggu.** Saat tamu memilih masa inap, formulir memeriksa halaman pemesanan publik Anda (tanpa masuk ke akun Little Hotelier Anda) untuk tanggal dan jumlah tamu tersebut. Jika kamar tersedia, halaman menampilkan harga dengan kode promo langsung Anda yang sudah diterapkan beserta tombol **Pesan sekarang**, dan tidak memasukkan masa inap itu ke daftar tunggu. Jika hanya tipe kamar lain atau jumlah kamar yang lebih sedikit yang tersisa, halaman menampilkan pilihan itu dan membiarkan tamu mendaftar untuk sisanya. Jika harga tersebut tidak bisa dibaca, halaman akan memberi tahu dan tamu tetap bisa mendaftar.
 
-::screenshot{src="/images/blog/demo/en/availability-queue-bookable-now.webp" alt="Formulir waiting list publik untuk 18–21 Des 2026, 1 kamar untuk 2 dewasa: kotak hijau bertuliskan Good news: you can book these dates now, berisi Dormitorio 6 camas mixto, Doble Estándar, Doble Superior dan Familiar 4 pax dengan sisa kamar, harga dicoret dan total setelah diskon per tarif, catatan tentang kode diskon langsung DEMOSOL, dan tombol Book now" caption="Jika tanggalnya bisa dipesan, tamu melihat harga langsung Anda dan memesan, bukan menunggu." path="/waitlist"}
+::screenshot{src="/images/blog/demo/en/availability-queue-bookable-now.webp" alt="Formulir daftar tunggu publik untuk 18 hingga 21 Desember 2026, 1 kamar untuk 2 dewasa: kotak hijau berisi kabar baik bahwa tanggal ini bisa dipesan sekarang, menampilkan Dormitorio 6 camas mixto, Doble Estándar, Doble Superior, dan Familiar 4 pax, jumlah kamar tersisa, harga coret dan total diskon per tarif, catatan kode diskon langsung DEMOSOL, serta tombol Pesan sekarang" caption="Jika tanggalnya bisa dipesan, tamu langsung melihat harga langsung Anda dan memesan tanpa menunggu." path="/waitlist"}
 ::
 
-Anda mematikan pengecekan ini di **When a room is free now**, bersama tautan **Book on our website**. Pengaturan lainnya menentukan apa yang dilihat tamu:
+Anda bisa mematikan pemeriksaan ini di **Saat kamar tersedia sekarang**. Di kartu yang sama, Anda dapat menghapus tautan **Pesan di situs kami**. Pengaturan lain mengatur apa yang dilihat tamu:
 
-- **Look of your booking page:** tempel alamat direct-book.com Anda lalu **Import** warna, banner, foto properti, dan deskripsi kamarnya. Tidak ada yang ditampilkan sampai Anda mencentang apa yang dipakai.
-- **What the page shows about your property:** nama, alamat, telepon, email, dan situs web, masing-masing **From the property card**, **Own value for this page**, atau **Do not show**. Alamat login tidak pernah ditampilkan kepada tamu.
-- **Map links and more ways to reach you:** tautan Google Maps dan Apple Maps yang dibuat dari alamat Anda, hingga tiga tautan peta lain, WhatsApp, dan hingga tiga alamat email tambahan (misalnya untuk rombongan).
-- **Arrival and departure warnings:** halaman memperingatkan, tidak pernah menolak, ketika tamu memilih hari yang biasanya Anda tutup untuk kedatangan atau keberangkatan.
+- **Tampilan halaman pemesanan Anda:** tempelkan alamat `direct-book.com` Anda lalu tekan **Impor**. Di sini Anda memilih apakah foto dan deskripsi kamar ditampilkan.
+- **Peringatan kedatangan dan keberangkatan:** halaman memberi peringatan, tidak pernah menolak, saat tamu memilih hari yang biasanya Anda tutup untuk kedatangan atau keberangkatan, lalu menyarankan tanggal yang bisa dipilih.
+- **Banner & okupansi halaman publik:** secara bawaan, hanya menampilkan pemberitahuan status untuk beberapa hari ke depan, seperti **Penuh dipesan** atau **Ketersediaan terbatas**. Angka dan persentase dimatikan. Pikirkan dulu sebelum menyalakannya: siapa pun bisa melihatnya, termasuk pesaing.
 
-::screenshot{src="/images/blog/demo/en/availability-queue-public-settings.webp" alt="Pengaturan halaman waiting list publik: kartu When a room is free now dengan Check availability on the booking engine dan Show a Book on our website link yang sama-sama menyala, dan Direct promo code DEMOSOL dengan tautan pemesanannya; di bawahnya kartu Look of your booking page dengan kolom alamat direct-book.com dan tombol Import, Nothing imported yet" caption="Periksa booking engine lebih dulu, lalu pinjam tampilan halaman pemesanan Anda." path="/availability-watch/public"}
+Tema, warna, banner, nama, alamat, detail kontak, dan tautan peta berada di tempat lain, yaitu di **Pengaturan situs publik** (`/settings/guest-profile`), karena digunakan bersama oleh semua halaman tamu Anda. Setiap detail bisa diambil **Dari kartu properti**, diberi **Nilai khusus untuk halaman ini**, atau diatur ke **Jangan tampilkan**. Alamat login tidak pernah ditampilkan kepada tamu.
+
+::screenshot{src="/images/blog/demo/en/availability-queue-public-settings.webp" alt="Pengaturan halaman daftar tunggu publik: kartu Saat kamar tersedia sekarang dengan pemeriksaan ketersediaan di booking engine dan tautan Pesan di situs kami keduanya aktif, serta kode promo langsung DEMOSOL beserta tautan pemesanannya; di bawahnya, kartu Tampilan halaman pemesanan Anda dengan kolom alamat direct-book.com dan tombol Impor, belum ada yang diimpor" caption="Booking engine diperiksa lebih dulu; di bawahnya, halaman ini mengikuti tampilan halaman pemesanan Anda." path="/availability-watch/public"}
 ::
 
 ### Bagikan tautan yang sudah terisi, atau sematkan formulirnya
 
-**Share and embed** (`/availability-watch/embed`) membuat dua hal untuk disalin. **Link** yang mengisi formulir, dengan nama parameter yang sama seperti halaman pemesanan Anda (`checkInDate`, `checkOutDate`, `items[0][adults]`, `promocode`, `locale`), sehingga Anda bisa membalas pertanyaan dengan tautan yang sudah berisi tanggal tamu. Dan **Frame for your website**: sebuah `<iframe>` selebar penuh atau 480, 640, atau 800 px, dengan pratinjau. Hanya halaman publik ini yang bisa ditampilkan dalam frame di situs lain; bagian dashboard lainnya tidak bisa.
+**Bagikan dan sematkan** (`/availability-watch/embed`) membuat dua hal yang siap disalin. Pertama, **Tautan** yang langsung mengisi formulir menggunakan nama parameter yang sama dengan halaman pemesanan Anda (`checkInDate`, `checkOutDate`, `items[0][adults]`, `promocode`, `locale`), sehingga Anda bisa membalas pertanyaan tamu dengan tautan yang sudah terisi tanggal mereka. Kedua, **Bingkai untuk situs Anda**: sebuah `<iframe>` dengan lebar penuh atau 480, 640, atau 800 px, lengkap dengan pratinjau. Hanya halaman publik ini yang bisa disematkan di situs web lain; bagian dasbor lainnya tidak bisa.
 
-::screenshot{src="/images/blog/demo/en/availability-queue-embed.webp" alt="Halaman Share and embed: What the link fills in dengan Your nights, Rooms, Adults, Children, Room type (opsional), Language diatur ke The guest's own dan Promo code DEMOSOL, serta kartu Link dengan alamat waitlist, Copy link dan Open" caption="Balas pertanyaan dengan tautan yang sudah berisi tanggal tamu." path="/availability-watch/embed"}
+::screenshot{src="/images/blog/demo/en/availability-queue-embed.webp" alt="Halaman Bagikan dan sematkan: kolom yang diisi tautan meliputi malam inap, kamar, dewasa, anak-anak, tipe kamar (opsional), bahasa diatur ke bahasa tamu sendiri, dan kode promo menampilkan DEMOSOL, serta kartu Tautan berisi alamat daftar tunggu, tombol salin tautan, dan buka" caption="Balas pertanyaan tamu dengan tautan yang sudah terisi tanggal menginap mereka." path="/availability-watch/embed"}
 ::
 
-## Antrean memberi masukan untuk harga Anda
+## Antrean menjadi masukan untuk harga Anda
 
-Orang yang menunggu sebuah malam adalah permintaan. Di dynamic pricing Hotelier Tools (alpha), setiap pihak yang menunggu menaikkan rekomendasi harga malam itu sebesar 3%, hingga 12% per malam, hanya untuk tipe kamar yang mereka minta, dan tamu yang sama dihitung sekali. Ubah atau matikan di aturan harga (`/pricing/settings/rules`): **Raise per guest on the waiting list** dan **Never raise for the waiting list more than**. Lihat [dynamic pricing untuk hotel kecil](/blog/dynamic-pricing-little-hotelier).
+Orang yang menunggu suatu malam berarti ada permintaan untuk malam itu. Di fitur harga dinamis Hotelier Tools (alpha), setiap pihak yang menunggu menaikkan rekomendasi harga malam tersebut sebesar 3%, hingga maksimal 12% per malam, hanya untuk tipe kamar yang mereka minta, dan tamu yang sama hanya dihitung sekali. Anda bisa mengubah atau mematikannya di aturan harga (`/pricing/settings/rules`): **Naikkan per tamu di daftar tunggu** dan **Untuk daftar tunggu, jangan pernah naik lebih dari**. Lihat [harga dinamis untuk hotel kecil](/blog/dynamic-pricing-little-hotelier).
 
-## Untuk developer: MCP dan REST
+## Untuk pengembang: MCP dan REST
 
-Tool MCP (`availability_watch_list`, `_add`, `_update`, `_cancel`, `_check_now`, `_schedule`, `_set_schedule`, plus `list_room_types`) dan REST API (`/api/v1/availability-watch`) melakukan hal yang sama, dengan pengecekan duplikat yang sama. Memeriksa antrean mengirim pesan sungguhan, jadi AI Chat meminta konfirmasi Anda. Lihat [panduan API Little Hotelier](/blog/little-hotelier-api) dan [menghubungkan Claude ke Little Hotelier](/blog/connect-claude-to-little-hotelier).
+Alat MCP (`availability_watch_list`, `_add`, `_update`, `_cancel`, `_check_now`, `_schedule`, `_set_schedule`, plus `list_room_types`) dan REST API (`/api/v1/availability-watch`) melakukan hal yang sama, dengan pemeriksaan duplikat yang sama. Memeriksa antrean akan mengirim pesan sungguhan, sehingga Chat AI akan meminta konfirmasi Anda terlebih dahulu. Lihat [panduan API Little Hotelier](/blog/little-hotelier-api) dan [cara menghubungkan Claude ke Little Hotelier](/blog/connect-claude-to-little-hotelier).
 
-## Yang tidak dilakukan antrean
+## Apa yang tidak dilakukan antrean
 
-- **Antrean tidak menahan atau memesan apa pun.** Kamar jatuh kepada siapa pun yang memesan lebih dulu, di channel mana pun.
-- **Antrean tidak membuat reservasi** atau mengubah apa pun di Little Hotelier.
-- **Kecepatannya sebatas jadwalnya.** Pada musim ramai, periksa setiap 20 sampai 30 menit, bukan setiap malam.
-- **Antrean melihat apa yang ditampilkan Little Hotelier.** Jika pembacaan inventory mengembalikan tarif tetapi tanpa jumlah kamar, halaman menampilkan **Little Hotelier is not returning room counts** alih-alih melaporkan tanggalnya penuh.
-- **Tarif tidak termasuk dalam pengecekan.** Antrean membaca jumlah kamar dan penutupan, jadi biarkan tanggal tanpa harga tetap ditutup jika Anda tidak ingin tanggal itu diumumkan.
+- **Tidak menahan atau memesan kamar.** Kamar jatuh kepada siapa pun yang memesan lebih dulu, di saluran mana pun.
+- **Tidak membuat pemesanan** atau mengubah apa pun di Little Hotelier.
+- **Kecepatannya mengikuti jadwal.** Dengan pemeriksaan standar, pesan bisa butuh beberapa jam. Di musim ramai, ubah menjadi setiap 20 atau 30 menit.
+- **Tidak mendahulukan yang mendaftar lebih awal.** Antrean memberi tahu semua orang yang cocok pada pemeriksaan yang sama. Jika Anda ingin mengatur urutan, atur agar hanya Anda yang diberi tahu lalu hubungi tamu satu per satu.
+- **Hanya melihat apa yang ditampilkan Little Hotelier.** Jika pembacaan inventaris mengembalikan tarif tetapi tanpa jumlah kamar, halaman menampilkan **Little Hotelier tidak mengembalikan jumlah kamar** alih-alih menganggap tanggalnya penuh.
+- **Tidak memeriksa harga atau masa inap minimum.** Sebelum memasukkan tanggal yang belum Anda jual ke antrean, ingat kembali trik **CTA** di atas.
 
 ::demo-cta{path="/availability-watch"}
 ::
 
-Semua yang dilakukan antrean ada di [halaman Waitlist](/tools/bot/waitlist). Dashboard gratis untuk setiap hotel sampai penagihan dimulai pada 10 Januari 2027.
+Semua yang dilakukan antrean ada di [halaman daftar tunggu](/tools/bot/waitlist). Anda bisa mulai memakai Hotelier Tools **gratis, tanpa kartu**: [buat akun Anda](https://dashboard.hotelier.tools/register), atau lihat [demo terbuka](https://demo.hotelier.tools) terlebih dahulu tanpa perlu mendaftar.
 
-::callout{type="info" title="Tool independen"}
-Hotelier Tools tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Layanan ini membaca ketersediaan dengan login Little Hotelier hotel Anda sendiri dan tidak pernah membuat atau mengubah reservasi dari antrean.
+::callout{type="info" title="Alat independen"}
+Hotelier Tools tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Alat ini membaca ketersediaan menggunakan login Little Hotelier milik hotel Anda sendiri dan tidak pernah membuat atau mengubah pemesanan dari antrean.
 ::
 
-Lihat juga: [CTA, CTD, minimum stay, dan stop sell](/blog/little-hotelier-cta-ctd-stop-sell), [alamat email hotel untuk tamu](/blog/hotel-email-address), [kode promo di Little Hotelier](/blog/little-hotelier-promo-codes).
+Lihat juga: [apa yang harus dikatakan saat Agustus, Paskah, dan akhir pekan panjang](/blog/hotel-waitlist-august-easter-long-weekends), [CTA, CTD, masa inap minimum, dan stop sell](/blog/little-hotelier-cta-ctd-stop-sell), [alamat email hotel untuk faktur pemasok](/blog/hotel-email-address), [kode promo di Little Hotelier](/blog/little-hotelier-promo-codes).
 
 ## Ringkasan
 
-- Permintaan hilang karena pertanyaan datang jauh sebelum jawabannya: pesan yang tenggelam, tanggal tanpa tarif, malam yang penuh, permintaan rombongan, kecocokan sebagian.
-- Manual: catat malam, kamar per tipe, kontak, dan alasan tidak bisa dijual, lalu periksa setiap kali Anda memasukkan tarif atau menerima pembatalan.
-- **Availability queue** Hotelier Tools memeriksa setiap malam dari setiap permintaan dalam satu jadwal, menghitung malam yang ditutup atau tanpa data sebagai penuh, dan memberi tahu tamu sekali, dengan tautan pemesanan.
-- **Partial** dan **expiring** dikirim ke properti secara default; **available** dikirim ke keduanya.
-- Tamu bisa bergabung dari halaman publik yang lebih dulu menawarkan untuk menjual tanggalnya jika bisa dipesan sekarang. Tidak ada yang pernah ditahan.
+- Permintaan sering hilang karena pertanyaan datang jauh sebelum jawabannya: pesan tenggelam, tanggal belum ada harga, malam penuh terjual, permintaan grup, dan kecocokan sebagian.
+- Secara manual: catat malam inap, kamar per tipe, kontak, dan alasan belum bisa dijual, lalu periksa setiap kali Anda memasukkan tarif atau menerima pembatalan.
+- **Antrean ketersediaan** Hotelier Tools (beta) memeriksa semua permintaan dalam satu jadwal, secara bawaan setiap 3 jam, menghitung malam tanpa data dan kedatangan tertutup sebagai penuh, serta memberi tahu tamu sekali saja lengkap dengan tautan pemesanan.
+- Secara default, kecocokan sebagian dan permintaan yang hampir kedaluwarsa hanya dikirim ke properti; saat semua yang diminta tersedia, keduanya diberi tahu.
+- Tamu bisa mendaftar sendiri dari halaman publik yang, jika tanggalnya sudah bisa dipesan sekarang, menawarkan pemesanan langsung lebih dulu. Tidak ada kamar yang pernah ditahan.

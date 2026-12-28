@@ -3,7 +3,7 @@ title: "¿Un huésped pide fechas que aún no puedes vender? Lleva una cola de s
 seoTitle: "Solicitudes de disponibilidad en hotel: no pierdas ninguna"
 description: "Los huéspedes piden fechas llenas o aún sin precio y el email se pierde. Lleva un registro, o deja que una cola revise y avise cuando haya habitación."
 date: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-28
 category: operations
 tags: [disponibilidad, lista de espera, consultas, little hotelier, solicitudes de grupo, reserva directa]
 keywords: [huésped pide fechas no disponibles hotel, seguimiento solicitudes de disponibilidad hotel, registro de consultas de reserva hotel, avisar al huésped cuando haya habitación libre, tarifas sin cargar motor de reservas hotel, solicitud de grupo hotel completo, lista de espera hotel fechas futuras, little hotelier lista de espera]
@@ -14,20 +14,20 @@ coverAlt: "Página Cola de disponibilidad de Hotelier Tools: el botón Añadir a
 featured: true
 faq:
   - q: "¿Qué hago cuando un huésped pide fechas a las que aún no he puesto precio?"
-    a: "Apunta la solicitud con las noches exactas, las habitaciones y el contacto, dile al huésped que le escribirás en cuanto se abran las fechas y revisa la lista cada vez que cargues tarifas nuevas. Una herramienta como la cola de disponibilidad de Hotelier Tools hace la revisión por ti y escribe al huésped la primera vez que las habitaciones se pueden reservar."
+    a: "Apunta la solicitud con las noches exactas, las habitaciones y el contacto, dile al huésped que le escribirás en cuanto se abran las fechas y revisa la lista cada vez que cargues tarifas nuevas. Una herramienta como la cola de disponibilidad de Hotelier Tools hace la revisión por ti, de serie cada 3 horas, y escribe al huésped cuando encuentra las habitaciones libres. Ojo: esa revisión cuenta habitaciones, no precios. Hasta que abras las fechas, márcalas en Little Hotelier como cerradas a la llegada (CTA) en todas las tarifas."
   - q: "¿Una solicitud de disponibilidad le guarda una habitación al huésped?"
     a: "No. No se reserva ni se bloquea nada. Cuando se liberan las habitaciones, el huésped recibe un mensaje con un enlace de reserva y la habitación es de quien reserve primero. Dilo con claridad en cada respuesta."
   - q: "¿Cómo sabe la cola que una estancia está libre de verdad?"
-    a: "Lee el inventario de Little Hotelier de cada noche de la estancia y se queda con la cifra más baja. Una noche en stop sell, cerrada a la llegada el día de llegada o que falta en el inventario cuenta como cero, así que «sin datos» nunca se lee como «libre»."
+    a: "Lee el inventario de Little Hotelier de cada noche de la estancia y se queda con la cifra más baja. Un día de llegada cerrado a la llegada, un día de salida cerrado a la salida o una noche que falta en el inventario cuentan como cero, así que «sin datos» nunca se lee como «libre». La estancia mínima, el precio y la casilla Close Channels no entran en esa cuenta."
   - q: "¿Y si solo se liberan algunas de las habitaciones que pidió una agencia?"
     a: "Es una coincidencia «parcial». Por defecto solo lo sabe el alojamiento, una vez, para que puedas llamar a la agencia y ofrecer lo que hay libre. La solicitud sigue en la cola hasta que estén libres todas las habitaciones."
   - q: "¿Puede un huésped recibir el mismo mensaje dos veces?"
-    a: "No. Una solicitud avisa de «disponible» una sola vez y luego se cierra. Hotelier Tools tampoco deja apuntar dos veces a la misma persona para las mismas fechas, tanto si se añadió desde el panel, un asistente, la API o la página pública."
+    a: "No. Una solicitud avisa una sola vez de que está libre todo lo que pidió y luego se cierra. Hotelier Tools tampoco deja apuntar dos veces a la misma persona para las mismas fechas, venga la solicitud del panel, de un asistente, de la API o de la página pública."
   - q: "¿Hotelier Tools forma parte de Little Hotelier?"
     a: "No. Hotelier Tools es una herramienta independiente, no afiliada a SiteMinder ni a Little Hotelier ni respaldada por ellos. Lee la disponibilidad con el acceso a Little Hotelier de tu propio hotel y nunca crea ni cambia una reserva desde la cola."
 ---
 
-Cuando un huésped pide fechas que hoy no puedes vender (llenas, cerradas o aún sin precio), apunta la solicitud con las noches exactas, las habitaciones y el contacto, y mira esa lista cada vez que algo cambie. La forma más rápida es una cola que revise Little Hotelier por ti: la **Cola de disponibilidad** de Hotelier Tools revisa cada solicitud según un horario y envía al huésped un solo mensaje, con un enlace de reserva, la primera vez que se pueden reservar todas las noches que pidió.
+Si tu hotel u hostal usa Little Hotelier y un huésped pide fechas que hoy no puedes vender (llenas, cerradas o aún sin precio), apunta la solicitud con las noches exactas, las habitaciones y el contacto, y mira esa lista cada vez que algo cambie. La forma más rápida es una cola que revise Little Hotelier por ti: la **Cola de disponibilidad** de Hotelier Tools mira todas las solicitudes cada 3 horas y envía al huésped un solo mensaje, con un enlace de reserva, cuando encuentra libres todas las noches que pidió.
 
 ## ¿Por qué se pierden las solicitudes de disponibilidad?
 
@@ -66,14 +66,14 @@ El punto débil siguen siendo las personas: alguien tiene que comparar cada noch
 
 ## La forma rápida: la cola de disponibilidad de Hotelier Tools
 
-La **Cola de disponibilidad** (`/availability-watch`, beta; en el menú se llama **Lista de espera**) lleva la lista y hace las comprobaciones. Añades una estancia una vez. Una tarea programada lee Little Hotelier para toda la cola y, cuando las habitaciones se pueden reservar en todas las noches, el huésped y/o tú lo sabéis por email o WhatsApp. No se reserva ni se retiene nada, y el mensaje lo dice.
+La **Cola de disponibilidad** (`/availability-watch`, beta; en el menú se llama **Lista de espera**) lleva la lista y hace las comprobaciones. Añades una estancia una vez. Una tarea programada lee Little Hotelier para toda la cola y, cuando encuentra las habitaciones libres en todas las noches, el huésped, tú o los dos lo sabéis por email o WhatsApp. No se reserva ni se retiene nada, y el mensaje lo dice.
 
-1. Abre **Lista de espera** y rellena **Añadir una estancia a vigilar**: las noches, las **Habitaciones necesarias** y los **Tipos de habitación**. Para una agencia, marca **Cantidades distintas por tipo de habitación**.
+1. Abre **Lista de espera** y rellena **Añadir una estancia a vigilar**: las noches, las **Habitaciones necesarias** y los **Tipos de habitación**. Para una agencia, marca **Cantidades distintas por tipo de habitación**. ¿Son fechas que aún no están a la venta? Antes de apuntarlas, ciérralas a la llegada (**CTA**) en Little Hotelier: más abajo te cuento por qué.
 2. En **Avisar al huésped** y **Avisar al alojamiento**, elige los canales y cuándo se avisa a cada uno.
 3. Haz clic en **Añadir a la cola**.
-4. Mira la tarjeta **Revisiones de la cola**. Las cuentas con acceso a Little Hotelier suelen tener ya esta tarea, cada noche a la 01:00. Si pone **Sin configurar**, pulsa **Revisar cada noche a la 01:00**, o **Elegir** para otro horario (como mucho, cada 20 minutos).
+4. Mira la tarjeta **Revisiones de la cola**. En las cuentas con acceso a Little Hotelier la tarea se crea sola, cada 3 horas, de día y de noche. Si pone **Sin configurar**, pulsa **Comprobar cada 3 horas**. Para otro horario, pulsa **Cambiar** (o **Elegir**, si aún no hay tarea); lo más frecuente que admite es cada 20 minutos. Si alguien la pausa o la borra, no se revisa nada.
 
-El paso a paso para fechas agotadas y cancelaciones está en la guía complementaria, [cómo llevar una lista de espera para fechas agotadas](/blog/hotel-waitlist-sold-out-dates). Esta guía explica cómo decide la cola y las nuevas formas en que entran las solicitudes.
+El paso a paso para fechas agotadas y cancelaciones está en la guía complementaria, [cómo llevar una lista de espera para fechas agotadas](/blog/hotel-waitlist-sold-out-dates). Para las fechas grandes, con respuestas ya escritas, mira [agosto, Semana Santa y puentes](/blog/hotel-waitlist-august-easter-long-weekends). Esta guía explica cómo decide la cola y por dónde entran las solicitudes.
 
 ::screenshot{src="/images/blog/demo/es/availability-queue-requests.webp" alt="Página Cola de disponibilidad: el botón Añadir a la cola, la tarjeta Página pública de lista de espera marcada como abierta con su dirección, y En la cola con tres entradas activas: Tom Walker por email y WhatsApp para 1 habitación de cualquier tipo, del 27 al 29 nov 2026; Lena Fischer para 1 Doble Superior, del 18 al 21 dic 2026; y Viajes Ejemplo (agency) para 3 Doble Estándar más 1 Familiar 4 pax, del 26 al 29 mar 2027, todas marcadas Todavía sin revisar" caption="Una sola lista para todas las solicitudes: un huésped, una consulta por WhatsApp y un grupo de agencia con meses de antelación." path="/availability-watch"}
 ::
@@ -81,27 +81,35 @@ El paso a paso para fechas agotadas y cancelaciones está en la guía complement
 ### ¿Cómo decide la cola que una estancia está libre?
 
 - **Manda la noche con menos habitaciones.** Un tipo de habitación con cuatro libres el viernes y ninguna el sábado no puede vender una estancia de viernes a domingo. La cola toma la cifra más baja de todas las noches, que es lo que de verdad puedes vender.
-- **Cerrada significa no reservable.** Una noche en stop sell (**Close Channels** en Little Hotelier), cerrada a la llegada el día de llegada o que falta en el inventario cuenta como cero, aunque el número de habitaciones diga otra cosa. «Sin datos» nunca se lee como «libre».
-- **Así que también sirve para fechas sin precio.** Si mantienes cerrada la próxima temporada hasta tener las tarifas, un huésped que pide agosto espera en la cola. La primera revisión después de que cargues tarifas y abras esas fechas encuentra las habitaciones libres, y el huésped se entera sin que tú busques nada.
+- **Los días sin llegada o sin salida cuentan como llenos.** Un día de llegada cerrado a la llegada, un día de salida cerrado a la salida o una noche que falta en el inventario cuentan como cero, aunque el número de habitaciones diga otra cosa. «Sin datos» nunca se lee como «libre».
+- **La estancia mínima no cuenta.** Para la estancia exacta, la cola mira habitaciones y días de llegada y salida, no el mínimo de noches. Si alguien pide una noche y tu tarifa exige dos, puede llegarle el aviso y no poder reservar en tu web. Apunta la estancia con las noches que de verdad vendes.
+- **El precio y Close Channels tampoco cuentan.** La cola no mira si la noche tiene tarifa ni la casilla **Close Channels** de Little Hotelier. Una noche que has cerrado solo así, con habitaciones sin vender, puede leerse como libre.
+- **Para fechas sin precio, usa CTA.** Marca las noches de la próxima temporada como cerradas a la llegada (**CTA**), en todas las tarifas de cada habitación, hasta tener los precios, y quien pida llegar en agosto esperará en la cola. La primera revisión después de que los cargues y quites esa marca encuentra las habitaciones libres, y el huésped se entera sin que tú busques nada.
 - **Una revisión para toda la cola.** Cada solicitud en espera se revisa en cada ejecución, así que dos huéspedes que esperan la misma noche se enteran de la misma cancelación a la vez. Little Hotelier se lee una vez por fecha de llegada, no una vez por solicitud.
-- **Avisa una sola vez.** Cuando una solicitud se anuncia como disponible, se cierra. La disponibilidad va y viene, y un huésped no debería recibir un mensaje cada 30 minutos por la misma habitación.
+- **Avisa una sola vez.** Cuando una solicitud se anuncia como disponible, se cierra. La disponibilidad va y viene, y un huésped no debería recibir un mensaje en cada revisión por la misma habitación.
 - **Una estancia que ya ha empezado se retira** sin enviar nada.
 
 ### Quién se entera de qué: disponible, parcial o a punto de caducar
 
-Cada revisión termina en una de tres situaciones, y el huésped y el alojamiento se suscriben a ellas por separado:
+En **Avisarle cuando** (el huésped) y **Avisarnos cuando** (tú) eliges qué situaciones quiere conocer cada uno:
 
-| Situación | Etiqueta en el formulario (el panel la muestra en inglés) | A quién se avisa por defecto |
+| Situación | Cómo se llama en el formulario | A quién se avisa de serie |
 |---|---|---|
-| **Disponible**: todas las habitaciones pedidas se pueden reservar en todas las noches | **Everything asked for is free** (todo lo pedido está libre) | Al huésped y al alojamiento. La solicitud se cierra. |
-| **Parcial**: se liberó algo, pero menos habitaciones de las pedidas | **Some rooms came free, but not all** (se liberaron algunas habitaciones, no todas) | Solo al alojamiento. Es una llamada, no un email automático. |
-| **A punto de caducar**: la estancia empieza en menos de 48 horas y no se encontró nada | **About to expire with nothing found** (a punto de caducar sin encontrar nada) | Solo al alojamiento. Tu última oportunidad de ofrecer una alternativa. |
+| **Disponible**: todas las habitaciones pedidas se pueden reservar en todas las noches | **Está libre todo lo que pidió** | Al huésped y al alojamiento. La solicitud se cierra. |
+| **Parcial**: se liberó algo, pero menos habitaciones de las pedidas | **Se han liberado algunas habitaciones, pero no todas** | Solo al alojamiento. Es una llamada, no un email automático. |
+| **A punto de caducar**: la estancia empieza en menos de 48 horas y no se encontró nada | **A punto de caducar sin encontrar nada** | Solo al alojamiento. Tu última oportunidad de ofrecer una alternativa. |
+| **Fechas parecidas**: lo pedido sigue lleno, pero hay otra estancia libre que comparte alguna noche | **Hay fechas parecidas libres** | Al alojamiento, y solo si activas esta opción. Al huésped, si además lo ha pedido. |
+| **Otra habitación**: su tipo está lleno, pero hay otro libre las mismas noches | **Hay otro tipo de habitación libre** | Igual que la anterior. |
 
-Una coincidencia parcial que no cambia se comunica una vez, no en cada ejecución, y la solicitud sigue esperando a que estén libres todas las habitaciones. Es el caso de la agencia: «2 de las 3 dobles están libres» llega a recepción, y la agencia no recibe un email con el que no puede hacer nada.
+Solo la primera situación cierra la solicitud. Las dos últimas están desactivadas hasta que las enciendas en **Fechas y habitaciones parecidas** (`/availability-watch/settings`), y cada propuesta se envía una sola vez.
+
+Una coincidencia parcial que no cambia se comunica una vez, no en cada ejecución, y la solicitud sigue esperando a que estén libres todas las habitaciones. Es el caso de la agencia.
+
+Un ejemplo con cifras inventadas: Viajes Ejemplo pide tres dobles a 90 € y una familiar a 140 €, del 26 al 29 de marzo de 2027. Son 410 € por noche y 1.230 € por las tres noches. Un martes se liberan dos dobles. La agencia no recibe un email con el que no puede hacer nada; lo recibes tú: **Disponibilidad parcial**. Llamas, ofreces las dos dobles (540 € las tres noches) y la solicitud sigue en la cola por si aparece el resto. Eso sí, si la agencia se queda con las dos dobles, edita la entrada con lo que falta. Si no, seguirás esperando cuatro habitaciones para alguien que ya solo necesita dos.
 
 ### Email o WhatsApp, para el huésped y para ti
 
-Al huésped se le puede avisar por email, WhatsApp o ambos, y al alojamiento por sus propios canales. Los mensajes de WhatsApp salen desde tu número conectado ([WhatsApp con Little Hotelier](/blog/whatsapp-little-hotelier)); el teléfono debe llevar el prefijo del país, y Hotelier Tools nunca se lo inventa. Deja vacío **Email del alojamiento** para usar la dirección de notificaciones de tu cuenta. El email al huésped se escribe en el idioma que elijas en **Idioma del huésped** y, en un mensaje de **disponible**, lleva un enlace de reserva directa con las fechas y el número de habitaciones ya rellenos. **Historial** (`/availability-watch/history`) guarda el mensaje exacto que envió cada solicitud.
+Al huésped se le puede avisar por email, WhatsApp o ambos, y al alojamiento por sus propios canales. Los mensajes de WhatsApp salen desde tu número conectado ([WhatsApp con Little Hotelier](/blog/whatsapp-little-hotelier)); el teléfono debe llevar el prefijo del país, y Hotelier Tools nunca se lo inventa. Deja vacío **Email del alojamiento** para usar la dirección de notificaciones de tu cuenta. El email al huésped se escribe en el idioma que elijas en **Idioma del huésped** y, si está libre todo lo que pidió, lleva un enlace de reserva directa con las fechas y el número de habitaciones ya rellenos (necesitas tener página de reservas). Incluye también una frase fija que avisa de que la revisión es cada 3 horas y de que la lista es nueva: no cambia aunque tú revises más a menudo. **Historial** (`/availability-watch/history`) guarda el mensaje exacto que envió cada solicitud.
 
 ::screenshot{src="/images/blog/demo/es/availability-queue-history.webp" alt="Página Historial de la lista de espera: contadores de 1 Cumplidas, 1 Caducadas, 1 Canceladas y 3 Con mensaje, y después Entradas cerradas: Pierre Dubois, cumplida, se liberó una habitación y se avisó (AVAILABLE Doble Superior ×3, told guest/email, hotel/email) con un botón Qué se envió; Lucas Moreau, caducada, porque la estancia empezó antes de que se liberara nada; Sean Murphy, cancelada por el alojamiento porque el huésped reservó otras fechas por teléfono" caption="Cada solicitud cerrada queda registrada, con el mensaje exacto que recibió el huésped." path="/availability-watch/history"}
 ::
@@ -112,19 +120,20 @@ Los asistentes de IA ([Chat IA](/blog/ai-assistant-hotel-front-desk), beta, y el
 
 ## Deja que los huéspedes lo pidan desde tu web: la página pública de lista de espera
 
-La **Página pública de lista de espera** (`/availability-watch/public`) permite que los huéspedes se apunten solos. Está desactivada hasta que actives **Página abierta**, y **Pedir a los huéspedes que confirmen su email (doble opt-in)** viene activado por defecto: una solicitud solo entra en la cola cuando el huésped pulsa un botón en un email de confirmación.
+La **Página pública de lista de espera** (`/availability-watch/public`) permite que los huéspedes se apunten solos. Está desactivada hasta que actives **Página abierta**, y **Pedir a los huéspedes que confirmen su email (doble opt-in)** viene activado de serie: una solicitud solo entra en la cola cuando el huésped confirma desde un email. Puedes abrirla para **Cualquier estancia futura** o para **Solo estancias dentro de estas fechas**.
 
-**Reservable ya: resérvalo, no esperes.** Cuando un huésped elige una estancia, la página consulta tu motor de reservas público (nunca Little Hotelier) para esas fechas y esas personas. Si hay habitaciones libres, muestra los precios con tu código promocional directo aplicado y un botón **Reservar ahora**, y no apunta esa estancia en la lista de espera. Si solo quedan otros tipos de habitación o menos habitaciones, los muestra y deja que el huésped se apunte para el resto. Si no se puede leer el motor, lo dice y el huésped puede apuntarse igualmente.
+**Reservable ya: resérvalo, no esperes.** Cuando un huésped elige una estancia, el formulario consulta tu página de reservas pública (no entra en tu cuenta de Little Hotelier) para esas fechas y esas personas. Si hay habitaciones libres, muestra los precios con tu código promocional directo aplicado y un botón **Reservar ahora**, y no apunta esa estancia en la lista de espera. Si solo quedan otros tipos de habitación o menos habitaciones, los muestra y deja que el huésped se apunte para el resto. Si no puede leer esos precios, lo dice y el huésped puede apuntarse igualmente.
 
 ::screenshot{src="/images/blog/demo/es/availability-queue-bookable-now.webp" alt="Formulario público de lista de espera para el 18 al 21 dic 2026, 1 habitación para 2 adultos: un recuadro verde con Buenas noticias: puedes reservar estas fechas ya, con Dormitorio 6 camas mixto, Doble Estándar, Doble Superior y Familiar 4 pax, las habitaciones que quedan, precios tachados y totales con descuento por tarifa, la nota del código de descuento directo DEMOSOL y un botón Reservar ahora" caption="Si las fechas se pueden reservar, el huésped ve tu precio directo y reserva en lugar de esperar." path="/waitlist"}
 ::
 
-Esta comprobación se desactiva en **Cuando hay habitación libre ya**, junto con el enlace **Reservar en nuestra web**. El resto de ajustes define lo que ven los huéspedes:
+Esta comprobación se desactiva en **Cuando hay habitación libre ya**. En esa misma tarjeta puedes quitar el enlace **Reservar en nuestra web**. El resto de ajustes define lo que ven los huéspedes:
 
-- **Aspecto de tu página de reservas:** pega la dirección de tu direct-book.com y pulsa **Importar** para traer sus colores, el banner, las fotos del alojamiento y las descripciones de las habitaciones. No se muestra nada hasta que marques qué usar.
-- **Qué muestra la página sobre tu alojamiento:** nombre, dirección, teléfono, email y web, cada uno **De la ficha del alojamiento**, con un **Valor propio para esta página** o **No mostrar**. Las direcciones de inicio de sesión nunca se muestran a los huéspedes.
-- **Enlaces de mapa y más formas de contacto:** enlaces a Google Maps y Apple Maps creados a partir de tu dirección, hasta otros tres enlaces de mapa, WhatsApp y hasta tres direcciones de email más (para grupos, por ejemplo).
-- **Avisos de llegada y salida:** la página avisa, nunca rechaza, cuando un huésped elige un día en el que normalmente cierras llegadas o salidas.
+- **Aspecto de tu página de reservas:** pega la dirección de tu direct-book.com y pulsa **Importar**. Aquí eliges si se enseñan las fotos y las descripciones de las habitaciones.
+- **Avisos de llegada y salida:** la página avisa, nunca rechaza, cuando un huésped elige un día en el que normalmente cierras llegadas o salidas, y le propone fechas que sí encajan.
+- **Banner público y ocupación:** de serie enseña solo un aviso de estado de los próximos días, como **Completo** o **Disponibilidad limitada**. Las cifras y los porcentajes están desactivados. Piénsalo antes de encenderlos: los ve cualquiera, también la competencia.
+
+El tema, los colores, el banner, el nombre, la dirección, los contactos y los enlaces de mapa se cambian en otro sitio, **Ajustes de la web pública** (`/settings/guest-profile`), porque son los mismos para todas tus páginas de huéspedes. Cada dato puede salir **De la ficha del alojamiento**, llevar un valor propio o quedar en **No mostrar**. Las direcciones de inicio de sesión nunca se enseñan a los huéspedes.
 
 ::screenshot{src="/images/blog/demo/es/availability-queue-public-settings.webp" alt="Ajustes de la página pública de lista de espera: la tarjeta Cuando hay habitación libre ya con Comprobar disponibilidad en el motor de reservas y Mostrar el enlace «Reservar en nuestra web» activados, y Código promocional directo DEMOSOL con su enlace de reserva; debajo, la tarjeta Aspecto de tu página de reservas con un campo para la dirección de direct-book.com y un botón Importar, Aún no se ha importado nada" caption="Primero se consulta el motor de reservas; después, toma el aspecto de tu página de reservas." path="/availability-watch/public"}
 ::
@@ -148,25 +157,26 @@ Las herramientas MCP (`availability_watch_list`, `_add`, `_update`, `_cancel`, `
 
 - **No retiene ni reserva nada.** La habitación es de quien reserve primero, en cualquier canal.
 - **No crea reservas** ni cambia nada en Little Hotelier.
-- **Solo es tan rápida como su horario.** En temporada alta, revisa cada 20 o 30 minutos en lugar de cada noche.
+- **Solo es tan rápida como su horario.** Con la revisión de serie, un aviso puede tardar horas. En temporada alta, baja a cada 20 o 30 minutos.
+- **No respeta turnos.** Avisa en la misma revisión a todos los que encajan. Si quieres un orden, haz que te avise solo a ti y llama tú.
 - **Ve lo que muestra Little Hotelier.** Si la lectura del inventario devuelve tarifas pero no el número de habitaciones, la página dice **Little Hotelier no está devolviendo el número de habitaciones** en lugar de dar las fechas por llenas.
-- **Las tarifas no forman parte de la revisión.** La cola lee el número de habitaciones y los cierres, así que mantén cerradas las fechas sin precio si no quieres que se anuncien.
+- **No mira precios ni estancia mínima.** Antes de meter en la cola fechas que aún no vendes, repasa el truco del **CTA** de más arriba.
 
 ::demo-cta{path="/availability-watch"}
 ::
 
-Todo lo que hace la cola está en la [página de lista de espera](/tools/bot/waitlist). El panel es gratis para todos los hoteles hasta que empiece el cobro el 10 de enero de 2027.
+Todo lo que hace la cola está en la [página de lista de espera](/tools/bot/waitlist). Puedes empezar con Hotelier Tools **gratis, sin tarjeta**: [crea tu cuenta](https://dashboard.hotelier.tools/register) o mira antes la [demo abierta](https://demo.hotelier.tools), que no pide registro.
 
 ::callout{type="info" title="Herramienta independiente"}
 Hotelier Tools no está afiliado a SiteMinder ni a Little Hotelier, ni cuenta con su respaldo. Lee la disponibilidad con el acceso a Little Hotelier de tu propio hotel y nunca crea ni cambia una reserva desde la cola.
 ::
 
-Ver también: [CTA, CTD, estancia mínima y stop sell](/blog/little-hotelier-cta-ctd-stop-sell), [una dirección de email del hotel para los huéspedes](/blog/hotel-email-address), [códigos promocionales en Little Hotelier](/blog/little-hotelier-promo-codes).
+Ver también: [qué contestar en agosto, Semana Santa y puentes](/blog/hotel-waitlist-august-easter-long-weekends), [CTA, CTD, estancia mínima y stop sell](/blog/little-hotelier-cta-ctd-stop-sell), [una dirección de email del hotel para facturas de proveedores](/blog/hotel-email-address), [códigos promocionales en Little Hotelier](/blog/little-hotelier-promo-codes).
 
 ## Resumen
 
 - Las solicitudes se pierden porque la pregunta llega mucho antes que la respuesta: mensajes enterrados, fechas sin precio, noches agotadas, solicitudes de grupo, coincidencias parciales.
 - A mano: apunta las noches, las habitaciones por tipo, el contacto y por qué no pudiste vender, y revísalo cada vez que cargues tarifas o llegue una cancelación.
-- La **Cola de disponibilidad** de Hotelier Tools revisa cada noche de cada solicitud con un solo horario, cuenta como llenas las noches cerradas o sin datos y avisa al huésped una vez, con un enlace de reserva.
-- **Parcial** y **a punto de caducar** van al alojamiento por defecto; **disponible** va a los dos.
+- La **Cola de disponibilidad** de Hotelier Tools (beta) revisa todas las solicitudes con un solo horario, de serie cada 3 horas, cuenta como llenas las noches sin datos y las llegadas cerradas, y avisa al huésped una vez, con un enlace de reserva.
+- Las coincidencias parciales y las solicitudes a punto de caducar van solo al alojamiento de serie; cuando está libre todo, se avisa a los dos.
 - Los huéspedes pueden apuntarse desde una página pública que, si las fechas se pueden reservar ya, primero les ofrece reservarlas. Nunca se retiene nada.

@@ -1,170 +1,224 @@
 ---
-title: "How to fill in the INE hotel occupancy survey from Little Hotelier (Spain)"
+title: "Spain's INE hotel occupancy survey: how to fill it in from Little Hotelier"
 seoTitle: "INE hotel occupancy survey from Little Hotelier (Spain)"
-description: "Mandatory if the INE selects your hotel, with fines up to €30,050. What the survey asks, how IRIA works, and how to fill it in from Little Hotelier."
+description: "Spain's INE hotel survey with Little Hotelier: what it asks, where the province comes from, why a single week is rejected and when to send it."
 date: 2026-10-03
+updated: 2026-12-28
 category: compliance
 tags: [ine, spain, compliance, reports, little hotelier]
-keywords: [ine hotel occupancy survey, ine survey spain hotel, encuesta ocupacion hotelera ine, encuesta ine hoteles, iria ine encuesta, encuesta ine obligatoria multa]
+keywords: [ine hotel occupancy survey, ine survey spain hotel, encuesta ocupacion hotelera ine, iria ine survey, is the ine survey mandatory, ine survey fine, iria rejects xml file, little hotelier guest province]
 feature: ine-reports
 demoPath: /reports/guest-origins
 cover: /images/blog/demo/en/ine-guest-origins-report.webp
-coverAlt: "Guest Origin Statistics (INE HOT survey) in Hotelier Tools for 27 September to 3 October 2026: 8 arrivals, 24 overnight stays, 3.4 guests a day and 3 with missing data, above the Daily summary, By guest origin, Rooms, ADR by client and Data quality tabs"
+coverAlt: "Guest Origin Statistics (the INE report) in Hotelier Tools for 27 September to 3 October 2026: 8 arrivals, 24 overnight stays, 3.4 guests a day and 3 with missing data, above the Daily summary, By guest origin, Rooms, ADR by client and Data quality tabs"
 faq:
-  - q: "Is the INE occupancy survey mandatory for a small hostal or B&B?"
-    a: "Yes, if the INE has selected your establishment. The survey covers every hotel-type property in Spain, including hostales and pensiones, and the INE questionnaire states that answering is compulsory under Spain's statistics law. If you have received an INE letter or email with an order number and password, you must answer."
+  - q: "Is the INE occupancy survey mandatory for a small hostal (Spanish guesthouse) or B&B?"
+    a: "Yes, if the INE, Spain's statistics office, has selected your establishment. The survey covers every hotel-type property in Spain, including hostales and pensiones, and the INE questionnaire says answering is compulsory. If you have had a letter or email from the INE with an order number and password, you must answer."
   - q: "How much is the fine for not answering the INE survey?"
-    a: "The INE questionnaire quotes the statistics law: €60.10 to €300.51 for minor infringements, €300.52 to €3,005.06 for serious ones and €3,005.07 to €30,050.61 for very serious ones, such as sending false data. A late or missing answer is minor unless it seriously harms the statistic."
-  - q: "Does the INE survey need my guests' passport or DNI numbers?"
-    a: "No. The INE asks for totals: how many guests arrived and how many nights they stayed, grouped by country of residence or Spanish region, plus rooms, rates and staff. No ID numbers, names or addresses are sent. Guest identity data goes to SES.Hospedajes, which is a separate obligation."
+    a: "Spain's public statistics law sets €60.11 to €300.51 for minor infringements, €300.52 to €3,005.06 for serious ones and €3,005.07 to €30,050.61 for very serious ones. Answering late or not at all is minor if it does not seriously harm the statistic. Sending false data or refusing again and again is very serious."
   - q: "Does the INE survey use the guest's nationality or where they live?"
-    a: "Where they live. The INE classifies travelers by place of residence: Spanish residents by region and everyone else by country. A German citizen who lives in Valencia counts as a Valencia resident, so make sure the guest's address country and province are filled in."
-  - q: "Can I use this for tourist apartments or rural houses?"
-    a: "Apartments, campsites, rural houses and albergues answer their own INE questionnaires. Hotelier Tools builds the hotel survey (HOT) for hotel-type establishments such as hotels, hostales and pensiones."
-  - q: "Is Hotelier Tools an official INE or Little Hotelier product?"
-    a: "No. Hotelier Tools is independent and not affiliated with or endorsed by the INE, SiteMinder or Little Hotelier. It reads your reservations with your own Little Hotelier login and sends the report through the INE's IRIA system with your establishment's own IRIA access."
+    a: "Where they live. You need the country of residence for every guest and, for those who live in Spain, the province too. A German citizen who lives in Valencia counts as a Valencia resident."
+  - q: "Can I send the INE only the week it asks for?"
+    a: "On the IRIA web form, yes: you type just those days. In an XML file, no: the INE explains that the XML carries the days of the month, and a single week on its own is rejected. Hotelier Tools prepares it from day 1 to the last day the email asks for. We do not yet have an INE receipt for an XML like that; for the web form, we do."
+  - q: "What do I do with a booking for someone who never came?"
+    a: "Do not check them in. Cancel the booking in Little Hotelier if appropriate or, in the Hotelier Tools report, press “Did not arrive” next to it. It adds no travelers and no nights, and stops blocking the report."
+  - q: "Does it work for tourist apartments or rural houses?"
+    a: "Apartments, campsites, rural houses and hostels answer their own INE questionnaires. Hotelier Tools builds the hotel occupancy survey (EOH) for hotel-type establishments: hotels, hostales and pensiones."
 ---
 
-If the INE (Spain's National Statistics Institute) has selected your hotel or hostal for its occupancy survey, answering is compulsory. The INE's own form quotes fines from €60.10 to €30,050.61. You answer on the INE's **IRIA** web portal or by sending an XML file. Either way you report arrivals and overnight stays by where guests live, rooms occupied, average rates by type of client, and staff.
+If your small hotel or guesthouse in Spain uses Little Hotelier and the INE (Spain's National Statistics Institute) has picked you for its occupancy survey, you have to answer, and nearly all the figures are already in your bookings. You can type them by hand into **IRIA**, the INE's web portal, or send an XML file, which Hotelier Tools prepares and checks using those bookings.
 
-Little Hotelier holds most of those figures. This guide shows what the INE asks for, how to collect it from Little Hotelier, and how Hotelier Tools builds, checks and sends the report for you.
+This guide, for hotels in Spain, explains what the INE asks for and spends most of its time on the three places where it's easy to get stuck: the province nobody wrote down, the file that only holds the requested week, and the booking for someone who never came.
 
-::callout{type="info" title="Last verified: October 2026"}
-Facts below come from the INE's [2025 hotel survey methodology](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf) and its [hotel questionnaire](https://www.ine.es/daco/daco42/ocuphotel/eohxml_20.pdf). Your INE letter or email always has the final word on dates and deadlines.
+::callout{type="info" title="Last checked"}
+We checked the legal facts, the questionnaire and the XML file behavior in December 2026 against the BOE (Spain's official gazette), the INE's [2025 hotel survey methodology](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf) and its [hotel questionnaire](https://www.ine.es/daco/daco42/ocuphotel/eohxml_20.pdf) (both in Spanish). The letter or email the INE sends you always has the last word on dates and deadlines.
 ::
 
 ## What is the INE hotel occupancy survey?
 
-Its official name is the **Encuesta de Ocupación en Alojamientos Turísticos** (tourist accommodation occupancy survey). The hotel part is the **Encuesta de Ocupación Hotelera (EOH)**. The INE uses it to publish monthly figures on travelers, overnight stays, occupancy and hotel jobs for Spain, each region and the main tourist areas.
+Its official name is the **Encuesta de Ocupación en Alojamientos Turísticos** (tourist accommodation occupancy survey). The hotel part is the **Encuesta de Ocupación Hotelera (EOH)**. The INE uses it to publish monthly figures on travelers, overnight stays, occupancy and hotel jobs in Spain.
 
-It covers every *establecimiento hotelero*: hotel, aparthotel, motel, **hostal**, **pensión**, fonda and casa de huéspedes. Tourist apartments, campsites, rural houses and *albergues* (hostels) have their own questionnaires in the same family ([INE: hospitality and tourism statistics](https://www.ine.es/dyngs/INEbase/es/categoria.htm?c=Estadistica_P&cid=1254735576863)).
+It covers every *establecimiento hotelero* (hotel-type establishment): hotel, aparthotel, motel, **hostal**, **pensión**, fonda and casa de huéspedes. Tourist apartments, campsites, rural tourism and hostels (*albergues*) have their own questionnaires ([INE: hospitality and tourism statistics](https://www.ine.es/dyngs/INEbase/en/categoria.htm?c=Estadistica_P&cid=1254735576863)).
 
 ### Who has to answer it?
 
-Not every hotel. The INE draws a random sample by province, category and size. Five-star hotels and the largest properties in each group are always included. A selected hotel normally stays in the sample for four years, with about a quarter of the sample renewed ([methodology, section 6](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf)).
+Not every hotel. The INE draws a random sample by province, category and size. Five-star hotels and the largest in each group are always in. A selected hotel usually stays in the sample for four years ([methodology, section 6](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf)).
 
-If you are selected, the INE writes to you with an **order number** (*número de orden*, often shown as "NOrden") and a password for its portal. That message is your signal that the survey now applies to you.
+If you're selected, the INE writes to you with an **order number** (the “NOrden”) and a password for its portal. That message is your sign that the survey now applies to you.
 
 ## Is the INE survey mandatory? What is the fine?
 
-Yes, once you are selected. The questionnaire is marked *"Estadística de cumplimentación obligatoria"*. Spain's statistics law (Ley 12/1989, LFEP) says respondents must answer "truthfully, accurately, completely and within the deadline" (article 10.2). Laws 4/1990 and 13/1996 make this survey compulsory.
-
-Fines quoted on the INE form (article 51 LFEP):
+Yes, from the moment you're selected. Spain's public statistics law (Ley 12/1989, LFEP) says respondents must answer “truthfully, accurately, completely and within the deadline” (article 10.4; the INE's questionnaire still quotes 10.2, its old number). These are the fines in article 51:
 
 | Infringement | Example in the law | Fine |
 |---|---|---|
-| Minor (*leve*) | Late, missing or incomplete data, without serious harm | €60.10 to €300.51 |
-| Serious (*grave*) | The same, causing serious harm to the statistic | €300.52 to €3,005.06 |
-| Very serious (*muy grave*) | False data, or repeated refusal | €3,005.07 to €30,050.61 |
+| Minor | Data late, missing or incomplete, without serious harm | €60.11 to €300.51 |
+| Serious | The same, with serious harm to the statistic | €300.52 to €3,005.06 |
+| Very serious | False data or repeated refusal | €3,005.07 to €30,050.61 |
 
-The examples come from article 50 of the [Ley 12/1989 (BOE)](https://www.boe.es/buscar/act.php?id=BOE-A-1989-10767). Your answers are protected by statistical secrecy (article 13 LFEP). The INE says it does not share individual data with other administrations, except statistical offices bound by the same secrecy ([INE information for respondents](https://www.ine.es/dyngs/COL/index.htm?cid=441)).
+The examples come from article 50. You can read them in [Ley 12/1989 (BOE, in Spanish)](https://www.boe.es/buscar/act.php?id=BOE-A-1989-10767). Your answers are protected by statistical secrecy (article 13).
 
 ## What data does the INE survey ask for?
 
 | What the INE asks (Spanish term) | What you report | Where you find it |
 |---|---|---|
-| *Viajeros entrados* | Guests who arrive, by place of residence | Reservations and guest addresses |
+| *Viajeros entrados* | Guests arriving, by place of residence | Bookings and guest addresses |
 | *Pernoctaciones* | Nights stayed, by place of residence | Stay dates and number of guests |
 | *Habitaciones ocupadas* | Rooms occupied (double or single use) | Room assignments |
 | *Camas supletorias* | Extra beds and cots used | Your own records |
-| *Personal ocupado* | Staff that month: unpaid, paid permanent, paid temporary | Payroll, not Little Hotelier |
-| *ADR por tipo de cliente* | Average daily rate and share of rooms per client type | Rates and booking source |
+| *Personal ocupado* | Unpaid, paid permanent and paid temporary staff | Payroll, not Little Hotelier |
+| *ADR por tipo de cliente* | Average daily rate and share of rooms by client type | Rates and booking channel |
 
-Three details catch people out:
+Two details that are easy to get wrong:
 
-- **Residence, not nationality.** The INE groups guests by where they live: Spanish residents by region (the XML file uses the province), everyone else by country. A French citizen living in Málaga counts as Málaga.
-- **The ADR has strict rules.** The INE wants the rate of a double room, room only (no breakfast or board), gross of commissions and without VAT. It splits it across nine client types: traditional tour operator, traditional travel agency, companies, individuals, groups, direct booking on your website, online tour operator, online travel agency and others.
-- **Cots are extra beds.** The INE counts cots as *camas supletorias*. Declare them, or the nights you report can exceed your beds.
+- **The ADR (average daily rate) has strict rules.** The INE wants the rate for a double room, room only, with commissions included and without IVA (Spanish VAT).
+- **Cots are extra beds.** Declare them, or your overnight stays can exceed your number of beds.
 
-The survey asks for no passport or DNI numbers. It is aggregate data, not a guest register. Registering guests with the police is a separate obligation: see [SES Hospedajes with Little Hotelier](/blog/ses-hospedajes-little-hotelier).
+The survey asks for no names or ID numbers. The guest reports you send to the police are a separate duty in Spain: see [SES.Hospedajes with Little Hotelier](/blog/ses-hospedajes-little-hotelier) (SES.Hospedajes is the Interior Ministry's guest register).
 
-## Which dates does it cover, and when is it due?
+## Which dates does it cover, and how do you send it?
 
-The INE's 2025 methodology says the basic questionnaire covers **seven consecutive days of each month, chosen at random**, so that all hotels together cover the whole month. Three-, four- and five-star hotels are also asked for whole-month totals. An XML file carries every day of the reference month ([methodology, sections 7 and 8](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf)).
+The basic questionnaire covers **seven consecutive days of each month, chosen at random**. Three-, four- and five-star hotels are also asked for totals for the whole month ([methodology, sections 7 and 8](https://www.ine.es/daco/daco42/ocuphotel/meto_eoh.pdf)). Your deadline is the one in your request. For staff and ADR, the [INE form](https://www.ine.es/daco/daco42/ocuphotel/eohxml_20.pdf) gives the five calendar days after the end of the month.
 
-The complementary questionnaire (staff and ADR) is due within **five calendar days after the end of the month** the data refer to, according to the [INE form](https://www.ine.es/daco/daco42/ocuphotel/eohxml_20.pdf).
+There are two ways to answer, and they don't use the dates the same way:
 
-In practice, use exactly the dates and deadline in the INE's request to your establishment.
+1. **IRIA web form.** Sign in at [iria.ine.es](https://iria.ine.es/iriaPortal/contents/index.jsf) with the order number and password from the message, and type the figures for **the requested days only**. When you submit, IRIA issues a receipt with a unique number ([IRIA help](https://iria.ine.es/iriaPortal/contents/static/varios/ayuda.jsf), in Spanish).
+2. **XML file.** Management software builds it and nobody retypes figures. The file holds **the days of the month from the 1st**, even if the email asks for one week.
 
-## How do you send it: IRIA web form or XML file?
+By hand, it means going through every booking and counting guests and nights by country and province.
 
-1. **IRIA web form.** IRIA is the INE's online data collection portal ([iria.ine.es](https://iria.ine.es/iriaPortal/contents/index.jsf)). Enter the order number and password from the INE's message, then type the figures into a form that mirrors the paper questionnaire. When you submit, IRIA issues a certificate with a unique number ([IRIA help](https://iria.ine.es/iriaPortal/contents/static/varios/ayuda.jsf)). Keep it.
-2. **XML file.** Management software can generate a file in the INE's published format and send it, so nobody retypes figures. The INE's [monthly questionnaire](https://www.ine.es/daco/daco42/ocuphotel/eohm_13.pdf) also points to its ARCE system for XML uploads.
+## Country and province: where each guest's origin comes from
 
-Typing it by hand means going through every reservation in the period and counting guests and nights per country and per Spanish province. That is where the time goes, and where mistakes creep in.
+The INE groups travelers by where they live, not by nationality. You need two things:
 
-## How to get guest country and province right in Little Hotelier
+- **The country, for every guest.**
+- **The province, only for those who live in Spain.**
 
-Little Hotelier's guest record already has the fields the INE needs: **Country** and **Province/Region** in the address, plus **Nationality**. The trouble is that bookings from Booking.com and other channels often arrive without an address, so the fields stay empty.
+A guest from Lyon needs only the country, France. A guest from Gijón needs Spain and Asturias. A French citizen who lives in Málaga counts as Málaga.
 
-Three habits fix most of it:
+### In Little Hotelier
 
-1. Fill in country and province at check-in, from the guest's ID or a quick question.
-2. Install the free [Easy Save Province and Country](/tools/ui/easy-save-province-country) userscript. When you click the province field, it shows a list of Spain's provinces, and picking one sets the country to Spain.
-3. Let [automated checks](/tools/bot/automated-checks) flag reservations with a missing country or province after booking, on arrival and at check-out, while the guest is still there to ask.
+Open the booking, go to the **Guests** tab and fill in **Country** and **Province/Region**. The country list is in English (“Spain”, “France”). Bookings from Booking.com and other channels usually arrive without an address, so those fields are empty. The best moment is check-in, with the guest in front of you. Two weeks later you'd have to ring them to ask where they live, which sounds odd.
 
-::screenshot{src="/images/scripts/easy-save-province-country/to.webp" alt="Little Hotelier guest tab with the Easy Save Province and Country list of Spanish provinces open under the Province/Region field" caption="The free userscript turns the province field into a pick list and sets the country for you."}
+Enter the province, not the town. A town or a misspelt province ends up under **Missing/Unknown**. Names in two languages are understood: Vizcaya or Bizkaia, Gerona or Girona.
+
+The free script [Easy Save Province and Country](/tools/ui/easy-save-province-country) adds the list of provinces to that field. When you pick one, it sets Spain as the country. It installs in your computer's browser, and you still have to press **Save** yourself.
+
+::screenshot{src="/images/scripts/easy-save-province-country/to.webp" alt="Guests tab of a Little Hotelier booking, shown in Spanish, with the Easy Save Province and Country userscript's list of Spanish provinces open under the Provincia/Región field" caption="The free script turns the province field into a pick list and sets the country (Little Hotelier in Spanish here)."}
 ::
 
-## The faster way: the INE report straight from Little Hotelier
+### In Chekin, if you already use it
 
-As of October 2026 we found no INE survey export in Little Hotelier's help centre. Hotelier Tools fills that gap: it reads your reservations with your own Little Hotelier login, builds the INE figures, validates them and sends the XML through IRIA. The INE reports feature is marked stable.
+If your guests register with Chekin, they may already have entered where they live. Connect your own account at `/credentials/chekin`. Then, on the report's **Data quality** tab:
 
-### 1. Set up your establishment once
+1. Press **Look up in Chekin**.
+2. Check each suggestion. “Check it: taken from another guest of the booking” asks you to look before you accept.
+3. Press **Save in Little Hotelier**, or **Save** on a single row.
 
-Open **INE Setup** (`/ine-setup`). Enter your IRIA order number (**NOrden**) and password, press **Test IRIA connection**, fill in the establishment's address and capacity, and choose the type and category. These go into the XML header. The password is stored encrypted and never shown in clear text.
+Only empty fields are filled. If Chekin says one thing and Little Hotelier another, it shows you and changes nothing.
 
-::screenshot{src="/images/blog/demo/en/ine-establishment-setup.webp" alt="INE setup, Establishment page in Hotelier Tools: a read-only demo notice, the IRIA access card with the NOrden field, the masked IRIA password stored encrypted and a Test IRIA connection button, then the establishment details with business name and address" caption="Enter your IRIA access and establishment details once." path="/ine-setup"}
+### What Hotelier Tools fills in, and what's left to you
+
+| Item | Who provides it |
+|---|---|
+| Arrivals and nights by origin | Hotelier Tools, from your bookings |
+| Rooms occupied | Hotelier Tools, from assigned rooms |
+| Extra beds | Hotelier Tools counts the people above the number included in the rate. Check it |
+| ADR by client type | Hotelier Tools, from rates and channel |
+| Country and province | You, in Little Hotelier. By default, they aren't filled in for you |
+| Staff for the period | You, in the report |
+| IRIA access and establishment details | You |
+
+One limit: every traveler on a booking is counted under the main guest's origin. If someone from Bordeaux and someone from Bilbao travel together, the report puts them in the same place.
+
+The [automated checks](/tools/bot/automated-checks) (beta) also look for guests with no country or province. You have to switch them on under **When they arrive**, **While they are here** or **When they leave**, and they only look at bookings already checked in or checked out.
+
+## How to do the INE survey with Hotelier Tools, step by step
+
+As of December 2026 we found no export for this survey in Little Hotelier's help center. Hotelier Tools reads your bookings with your own login and prepares the report. The feature is marked as stable.
+
+### 1. Set up your establishment
+
+Open **INE Setup** (`/ine-setup`). Enter the **NOrden** and password, press **Test IRIA connection** and fill in the address, capacity, type and category. You enter the establishment details once. The password changes: use the one in the INE's latest message. It is stored encrypted.
+
+::screenshot{src="/images/blog/demo/en/ine-establishment-setup.webp" alt="INE setup, Establishment page in Hotelier Tools: a Read-only in the demo notice, the IRIA access card with the NOrden field, the hidden IRIA password stored encrypted and the Test IRIA connection button, then the establishment details with registered business name and address" caption="IRIA access and establishment details." path="/ine-setup"}
 ::
 
-### 2. Generate the report for the dates the INE asks for
+### 2. Generate the report from day 1 of the month
 
-Open **Guest Origins** (`/reports/guest-origins`), pick the dates in the INE's request and press **Generate report**. Hotelier Tools reads those reservations and counts each day's arrivals and overnight stays by Spanish region or country, plus rooms occupied, extra beds and average rate by client type. Tabs split the result into **Daily summary**, **By guest origin**, **Rooms**, **ADR by client** and **Data quality**.
+Open **Guest Origins** (`/reports/guest-origins`). Choose from **day 1 of the month to the last day the INE asks for** and press **Generate report**. If the email asks for 18 to 24 January, the report runs from the 1st to the 24th. **Reference week (from the INE email)** takes the email's dates, 18 to 24.
 
-If the mailbox that receives the INE's emails is connected to the Hotelier Tools inbox, the INE's email shows a card with a button that generates the report for exactly the requested dates. The one-time IRIA password stays in the email.
+If the mailbox that receives the INE's emails is connected to the Hotelier Tools Inbox (alpha), you'll see the request with a **Generate the report** button that already sets the right dates.
 
-::screenshot{src="/images/blog/demo/en/ine-guest-origins-by-origin.webp" alt="By guest origin tab of the Guest Origins report: arrivals and stays for each night from 27/9 to 3/10, grouped under Other countries (Irlanda, Países Bajos, Reino Unido) and Missing/Unknown for guests with no Spanish province, above the start of the INE submission card" caption="Each night's arrivals and stays by guest origin, with guests missing a province listed apart so you can fix them." path="/reports/guest-origins"}
+::screenshot{src="/images/blog/demo/en/ine-guest-origins-by-origin.webp" alt="By guest origin tab of the Guest Origins report: arrivals and stays for each night from 27/9 to 3/10, grouped under Other countries (Irlanda, Países Bajos and Reino Unido, named in Spanish) and Missing/Unknown for guests with no Spanish province, above the start of the INE submission card" caption="Arrivals and nights by origin in the demo, with guests missing a province listed apart. It is a sample week: to answer the INE, the report starts on day 1." path="/reports/guest-origins"}
 ::
 
 ### 3. Fix guests with no origin
 
-Reservations without a nationality or province are flagged. Correct them in Little Hotelier, then refresh only those rows. You don't need to rebuild the whole report.
+The **Data quality** tab lists bookings without a country or province. Correct them in Little Hotelier and press **Refresh** on that row. You don't need to redo the whole report.
 
 ### 4. Validate, preview and send
 
-Press **Validate for the INE**, then **Preview XML** to see exactly what will go, then **Send to the INE**. The report goes to IRIA and the INE's receipt (*justificante*) is stored with it.
+Under **Staff employed during the period**, fill in **Unpaid (owners)**, **Paid, permanent (full-time equivalent)** and **Paid, temporary**. Press **Validate for the INE**, then **Preview XML** to see what will be sent. **Send to the INE** sends it to IRIA. There is no going back: a sent report is locked.
 
-### 5. Keep every receipt
+### 5. Keep the receipt
 
-**Saved Reports** (`/reports/list`) lists every report with its period, status and INE receipt. A sent report can no longer be changed or deleted, and you can still download its XML.
-
-::screenshot{src="/images/blog/demo/en/ine-saved-reports.webp" alt="Saved reports page in Hotelier Tools listing three guest-origin reports in Draft status, with Period, Status, INE receipt, Staff and Created columns, View and delete actions, and a New report button" caption="Every report with its period, status and, once sent, the INE's receipt." path="/reports/list"}
-::
-
-::callout{type="note" title="Trying it in the demo"}
-The public demo has a fictional hotel with a saved INE report. Sending to the INE is switched off there, so nothing reaches the INE, and you should never type real IRIA credentials into it.
-::
+The INE's receipt (*justificante*) is stored with the report. **Saved Reports** (`/reports/list`) shows each report with its period and status.
 
 ::demo-cta{path="/reports/guest-origins"}
 ::
 
-### Why does IRIA reject a questionnaire?
+The demo is a made-up hotel and nothing is sent to the INE from it. Don't type your IRIA password into it.
 
-Developers of an open-source hotel PMS who fixed recurring rejections listed these causes ([commitsun/pms, pull request 233](https://github.com/commitsun/pms/pull/233)):
+## Why does the INE reject an XML file with just one week?
 
-- the hotel questionnaire sent for a property registered as apartments
-- a date range that crosses two months, which repeats day numbers in the file
-- cots or extra beds not declared, so overnight stays exceed declared beds
-- a guest from a country with no standard ISO code, which leaves the country empty
+Because it expects the month from the beginning. The INE says the questionnaire collects seven days, and adds: “The XML file collects information about every day of the month”. It also says the XML is validated when you send it and, if it fails, it isn't loaded ([INE methodology report, section 18](https://www.ine.es/dynt3/metadatos/en/RespuestaPrint.htm?oper=238)).
 
-Run the validation step before every send, and keep your INE type and category in setup matching what the INE has on file.
+One of those checks is front desk arithmetic: tonight's overnight stays are last night's, plus arrivals, minus departures. With the made-up Hostal Mirador:
+
+| Day | Arrive | Leave | Sleeping |
+|---|---|---|---|
+| 17 January | 2 | 1 | 10 |
+| 18 January | 4 | 3 | 11 |
+| 19 January | 1 | 5 | 7 |
+
+The 18th adds up: 10 + 4 − 3 = 11. If the file starts on the 18th, the 17th isn't there and counts as zero: 0 + 4 − 3 = 1, while you're declaring 11. Rejected, even though your figures are right.
+
+That's why Hotelier Tools prepares the file from day 1 to the last requested day. Anything after that day is left out. If your report is shorter, it offers **Generate the report from day 1 of the month to the end of these dates**.
+
+And something you should know: the INE has already accepted a weekly questionnaire sent with Hotelier Tools through the IRIA web form. For an XML file that ends on the last requested day, we don't have a receipt yet. That file passes the sum above, but if IRIA rejects it, type the figures for the requested days into the web form.
+
+Other causes of rejection, collected by the developers of an open-source hotel system ([commitsun/pms, pull request 233](https://github.com/commitsun/pms/pull/233)): using the hotel questionnaire for apartments, dates that cross two months, undeclared extra beds or cots, and a guest from a country with no standard code.
+
+## When is the report ready to send?
+
+When the period is over and every booking is accounted for. At the top of the report you'll see **Ready to send to the INE** or **Not ready to send yet**, with the reasons. All of this has to be true:
+
+- The last requested day has passed. For a request for 18 to 24 January, that means from the 25th.
+- The data was read after that day. If not, press **Refresh report**.
+- No past arrival is still without a check-in, and no past departure without a check-out.
+- No booking is still provisional (unconfirmed).
+- Every stay has a room, a country and, where needed, a province.
+
+While anything is missing, **Send to the INE** is blocked. **Send anyway** only appears when the deadline is about to run out or isn't known. Use it only if you're sure of the figures, because what's sent can't be corrected.
+
+### And the guest who never came?
+
+Their booking stays “Confirmed” in Little Hotelier, just like that of someone who came and was never checked in. The report can't tell them apart, so it asks you.
+
+- **They didn't come:** press **Did not arrive** next to the booking and confirm with **Guest did not arrive**. The figures don't change, because they weren't counted. It is recorded with your name and can be undone. You can also cancel the booking in Little Hotelier, if appropriate.
+- **They did come:** mark the check-in and check-out in Little Hotelier and refresh the report. They count on their arrival date, even if you mark it late.
+
+To stop these piling up, go through the arrivals every evening: [what happens if you forget to mark the check-in](/blog/forgotten-check-in-little-hotelier).
+
+You can start with Hotelier Tools **free, no card needed**: [create your account](https://dashboard.hotelier.tools/register), or look at the [open demo](https://demo.hotelier.tools) first, which needs no sign-up.
 
 ## Summary
 
 - The INE survey is compulsory once the INE selects your establishment, and fines go up to €30,050.61 for false data.
-- It asks for totals by guest residence (not nationality), rooms, extra beds, ADR by client type and staff. No ID numbers.
-- Send it on IRIA by hand, or as an XML file from software.
-- Keep country and province filled in Little Hotelier, with the free [province userscript](/tools/ui/easy-save-province-country) and [automated checks](/tools/bot/automated-checks).
-- [Hotelier Tools INE reports](/tools/bot/ine-reports) builds, validates and sends the report through IRIA and keeps the receipts. It is free for every hotel until 10 January 2027. Hotelier Tools is independent and not affiliated with or endorsed by SiteMinder, Little Hotelier or the INE.
+- Country for every guest; province for those who live in Spain. Record them in Little Hotelier, ideally at check-in, with the free [province script](/tools/ui/easy-save-province-country).
+- On the IRIA form you type the requested days. The XML file runs from day 1 of the month.
+- Send it when the period is over and every booking is accounted for, including the one who never came.
+- [Hotelier Tools INE reports](/tools/bot/ine-reports) generate and validate the report, send it through IRIA when you ask and keep the receipts. Hotelier Tools is independent: it is not affiliated with or endorsed by SiteMinder, Little Hotelier or the INE.
 
-For the police guest register and other countries' rules, read [guest registration rules by country](/blog/guest-registration-rules-by-country).
+For police guest reports and other countries' rules, read [guest registration rules by country](/blog/guest-registration-rules-by-country).

@@ -1,82 +1,174 @@
 ---
-title: "Online check-in links for Little Hotelier guests: send them, track each one and file the police register"
-seoTitle: "Online Check-in Links for Little Hotelier (2026 Guide)"
-description: "Send guests an online check-in link, follow each one from sent to filed, and file the traveller register with SES.Hospedajes, with or without Chekin."
+title: "Online check-in with Little Hotelier: send the link, see who's done it and prepare the police register"
+seoTitle: "Little Hotelier online check-in: links and statuses"
+description: "Send an online check-in link to Little Hotelier bookings, see who hasn't checked in yet and, in Spain, prepare the SES.Hospedajes police report."
 date: 2026-11-25
+updated: 2026-12-28
 category: guests
-tags: [online check-in, guest register, ses hospedajes, chekin, guests, compliance]
-keywords: [little hotelier online check in, hotel online check-in link, hotel guest registration online, ses hospedajes online check in, chekin little hotelier, hotel police register online, guest check in link hotel, parte de viajeros online]
+tags: [online check-in, guest register, ses hospedajes, chekin, guests, little hotelier]
+keywords: [little hotelier online check in, hotel online check-in link, hotel guest registration online, ses hospedajes online check in, chekin little hotelier, hotel police register online, guest check in link hotel, online check-in form for guesthouse]
 feature: guest-inbox
 demoPath: /guest-register
-cover: /images/blog/demo/en/guest-invoice-links.webp
-coverAlt: "Guest invoice links in Hotelier Tools, one of the guest self-service pages where a guest completes a form before arrival or departure"
+cover: /images/blog/demo/en/daily-lists-arrivals.webp
+coverAlt: "Arrivals list for 7 November 2026 in Hotelier Tools, with an Online check-in column: Emma Berg and Onur Marino both show Invited, so they have their link but haven't filled it in yet"
 faq:
-  - q: "How does an online check-in link work?"
-    a: "You create the link for a booking, or email it to the booking's own address. The guest completes their details with it, and the check-in moves through the stages: sent, opened, completed and filed."
-  - q: "Can I resend a link?"
-    a: "Yes. A new link replaces the old one, so the earlier link stops working. Send the new one to the guest."
-  - q: "What does filing with SES.Hospedajes mean?"
-    a: "It sends the traveller register, the parte de viajeros, to the Ministry of the Interior. A filed parte is a police record and can only be cancelled. The cancellation is sent to the Ministry, and the parte stays filed until the Ministry confirms it."
-  - q: "How is Chekin related to this?"
-    a: "Chekin is an optional connection. When your property has it, the booking shows whether online check-in is done and whether the travellers were sent to the police. The guest list from Chekin is personal data, so only people with the manage permission can see it."
-  - q: "Does the list show guests' document numbers?"
-    a: "No. The arrivals list shows each stage and never a traveller's document. Document details are only in the filed register."
+  - q: "Does Little Hotelier have its own online check-in?"
+    a: "Yes, inside Guest Engagement: check-in forms and a connection to SES.Hospedajes, Spain's police guest-register system, according to its help center as of November 2026. Ask whether your plan includes it. If you already use it, you don't need a second check-in; pick one route so the report isn't sent twice."
+  - q: "What does a guest need to check in online?"
+    a: "Their link, their phone and each traveler's ID document. They install nothing and create no account. Before the form opens they confirm the surname or booking reference."
+  - q: "Is the report sent to the police as soon as the guest finishes?"
+    a: "No, not by default. In Spain, where the report is compulsory, the check-in waits in the Guest register until a person checks it and presses 'Send to the police'. There is an automatic mode, switched off, which only acts once Little Hotelier marks the stay as checked in."
+  - q: "What if the guest has lost the link?"
+    a: "Press 'Email a new link'. It goes to the booking's email address and the old one stops working. If the booking has no email, create a link to copy and send it yourself."
+  - q: "Is the photo of the ID uploaded?"
+    a: "No. The guest's phone reads the photo and fills in the details; the photo doesn't leave the phone. The exception is an optional box, unticked and separate, to help improve the scanner. It only appears if the property offers it, and the property never receives those photos."
+  - q: "Does it work in Catalonia or the Basque Country?"
+    a: "Not for sending the report: they have their own registration systems, and this connection is with SES.Hospedajes, run by Spain's Interior Ministry. The check-in link and the guest's details still work for you, but you'll have to report them your usual way."
 ---
 
-Every guest who stays in Spain must be registered with the police, and every check-in form is a small job for the front desk. Online check-in moves that work to before arrival: the guest completes their details from a link, and your team sees where each booking stands. This guide explains how to send the link, how to follow it through each stage, and how the traveller register is filed with SES.Hospedajes.
+Online check-in lets guests on your Little Hotelier bookings type their details on their phone before they arrive, instead of at the desk with a suitcase in their hand. With Hotelier Tools you send one link per booking, see which arrivals still have to check in and, if your hotel or guesthouse is in Spain, use those details to prepare the *parte de viajeros* (the police traveler report).
+
+The feature is in **alpha** and is off by default. Here's how to switch it on, what the guest sees, what each status means and what it doesn't do yet.
+
+::callout{type="info" title="Independent tool"}
+Hotelier Tools is not affiliated with or endorsed by SiteMinder or Little Hotelier. It connects with your hotel's own Little Hotelier login.
+::
+
+## The problem: four travelers, four documents and a queue
+
+It's eight in the evening. A family of four arrives, there's a couple behind them and the phone is ringing. In Spain you must register **every** traveler, children included, and report them within 24 hours of arrival ([guest register guide](/blog/ses-hospedajes-little-hotelier)). Four people means four names, four dates of birth and an address somebody is spelling out over the noise.
+
+If those details arrive typed from home, all that's left at the desk is to check the documents and hand over the key.
+
+## How it's done today
+
+There are three common routes, and none of them is bad:
+
+- **By hand.** You ask for the document, type it in and upload the report to the Ministry's website. It works. The limit is the queue.
+- **With Little Hotelier.** Its Guest Engagement module has check-in forms and can send the data to SES.Hospedajes, the Interior Ministry's system for hotels in Spain. As of November 2026 you set it up under **Guest Engagement > Check-in > Settings** ([help center](https://helpcentre.littlehotelier.com/en/articles/10303885-how-to-connect-automated-compliance-reporting-to-ses-hospedajes-platform)). Ask whether your plan includes it.
+- **With a separate service**, such as Chekin, which [connects to Little Hotelier](https://helpcentre.littlehotelier.com/en/articles/8674162-connecting-to-chekin).
+
+::callout{type="warning" title="One route for the report"}
+If you already send reports with Guest Engagement or Chekin, don't switch on another tool that sends them too. Decide which one files the report and use the others only to look things up.
+::
+
+## How to switch it on in Hotelier Tools
+
+1. In the menu, open **Guest register > Register settings** (`/guest-register/settings`).
+2. Switch on **Online check-in**.
+3. If you're in Spain and plan to report from here, fill in **SES.Hospedajes connection**: landlord code, establishment code, and the web service username and password. Leave **Environment** on **Test (pruebas)** and press **Test connection**.
+4. Save your changes.
+
+Step 3 can wait. Without those codes, guests can still check in and you can see their details; the only thing you can't do is send the report from the app.
 
 ## Send the link
 
-Create the guest's link for a booking, or email it to the booking's own address. A new link replaces the old one, so if a guest lost the first, send them the new one and the old link stops working.
+### One at a time, or all the arrivals at once
 
-Sending by email uses the address stored on the booking. Check it before you send.
+Open **Guest register** (`/guest-register`). At the top you choose the days: **Today**, **Tomorrow**, **Next 7 days** or **Last 7 days**. Each arrival without a link has an **Invite** button, which sends it to the booking's email. For several at once, tick the boxes and press, for example, **Invite (6)**.
 
-## Follow each link
+No email on the booking, or you'd rather send it some other way? Use **Create link to copy**. It's shown only once, so copy it there and then.
 
-The link goes through a few stages, and each one is visible per booking:
+### Let it send itself
 
-- **Created**: the link exists but has not been sent.
-- **Sent**: it has reached the guest, and the page shows how and when.
-- **Opened**: the guest has used it.
-- **Completed**: the guest has finished the form.
-- **Filed**: the traveller register has been filed with SES.Hospedajes.
-- **Expired, locked or revoked**: the link can no longer be used.
+In the settings, under **Guest emails**, you can switch on:
 
-The arrivals list shows, for each arrival in a window of up to 31 days, where it stands: no link, invited, opened, received, being filed, filed, rejected, or needing attention. A booking that needs attention is the one to call about first.
+- **Email the check-in link automatically.** By default, 3 days before arrival from 9:00. You can choose between 1 and 14 days. Each booking gets one invitation only.
+- **One reminder the day before arrival.** Only for those who haven't checked in. It carries a new link that replaces the old one.
+- **Message for the guest.** Up to 600 characters. For example: "Reception closes at 22:00. If you're arriving later, drop us a line."
 
-::callout{type="note" title="Nothing sensitive in the list"}
-The list shows the stage, never a traveller's document. The document details appear only in the filed register.
+The email's language is set **From the guest's country**, or you can fix one yourself. Your message isn't translated for you: you write it in each language you want.
+
+Two details that save some head-scratching. Automatic invitations always go to the booking's email. If there's no email, nothing is sent, and the arrival shows a yellow warning.
+
+## What the guest sees on their phone
+
+1. They open the link and **confirm it's them** with the surname or booking reference. This question is on by default and it's best left that way. Five wrong answers lock the link, and you unlock it.
+2. They press **Scan the document** or type the details by hand. The phone reads the photo and fills in the fields. The photo isn't uploaded.
+3. They complete anything missing: document, first name and surnames, date of birth, sex, nationality, address and a phone number or email. For children, the relationship.
+4. With **Add another traveller** they repeat it for each companion.
+5. They press **Send check-in** and see "Check-in received, thank you!".
+
+Did they get a letter wrong? They can go back in and fix it until the report is sent. If you'd rather each link worked only once, which is what the app itself recommends, change it under **Link security**.
+
+The page comes in eight languages. The link works until the end of the day after check-out, and never for less than 48 hours.
+
+::demo-cta{path="/guest-register"}
 ::
 
-## File with SES.Hospedajes
+## The statuses, and what to do about each
 
-When a check-in is received, you file it as a traveller register, the parte de viajeros, with the Ministry of the Interior through SES.Hospedajes. Filing is a police record, so think before you press it:
+Under **Arrivals** every booking has a status:
 
-- A **filed** parte can only be **cancelled**. There is no editing after filing.
-- A cancellation is sent to the Ministry. The parte stays filed until the Ministry confirms the cancellation.
-- You can ask the Ministry about a parte, to see what it answered.
+| Status | What it means | What you do |
+|---|---|---|
+| **No link yet** | Nobody has sent them anything | Press **Invite** |
+| **Invited** | There's a link and nobody has opened it | Wait, or send a new one. If it says the booking has no email, send it another way |
+| **Link opened** | They've opened it but sent nothing | A short message usually does it |
+| **Check-in received** | The details are here | Compare them with the document on arrival |
+| **Being filed** | The report is on its way | Nothing |
+| **Filed with the police** | The Ministry has replied that it accepts it | Nothing |
+| **Rejected** | The Ministry didn't accept it, or it couldn't be sent | Read the reason, fix it and file again |
+| **Needs attention** | The report was left unconfirmed, or it failed and check-in has to be redone | Start with these |
 
-The communications page lists every parte sent and what the Ministry answered. For more on the register itself, read [how SES.Hospedajes works with Little Hotelier](/blog/ses-hospedajes-little-hotelier).
+The **Check-in links** tab tells a different story: that of each link, not each booking. The statuses there are **Not sent**, **Sent**, **Opened**, **Check-in received**, **Filed with the police**, **Expired**, **Locked** and **Revoked**. It's the place to look when a guest swears nothing arrived: you can see when it went and how.
 
-## Chekin
+If you work from the morning list, **Daily lists > Arrivals** (`/daily/arrivals`) has an **Online check-in** column with the same thing in brief: **Not sent**, **Invited**, **Received** or **Filed**.
 
-If your property connects to Chekin, each booking also shows Chekin's side: whether online check-in is done, and whether the travellers and the booking were communicated to the police. Hotelier Tools shows both sides in one place, so the desk does not check two screens.
+### Example: a Friday with six arrivals
 
-Chekin's guest list includes personal data, such as name, birth date and nationality. Only people with the manage permission can open it. The list never includes a document number, a signature or a guest's link.
+Hostal Ejemplo, an invented guesthouse with 12 rooms, has six arrivals on Friday. The invitations went out by themselves on Tuesday. On Friday at 10:00, Marta, the receptionist, opens **Today** and sees this:
 
-Where Chekin has not read a booking, the page says so. It does not show "not in Chekin", so an unknown answer is not mistaken for a missing one.
+- **Three on "Check-in received".** She already has the details of seven travelers. She'll check the documents at the desk.
+- **One on "Link opened".** Paul Martin opened the link and hasn't sent anything. Marta writes to him: "Paul, we can see you opened the check-in but it hasn't reached us. Can I help with anything?"
+- **One on "Invited".** They got the reminder on Thursday and ignored it. Marta will take their details when they arrive, with **Register at the desk**.
+- **Another on "Invited", with a yellow warning:** "The booking has no guest email: send the link another way." It was a phone booking: two nights, €156.00. Marta presses **New link to copy** and sends it.
 
-## Good practice
+Out of six arrivals, Marta only has to chase two. The names are invented. The Friday queue, not so much.
 
-- Send the link as soon as the booking is confirmed, not on the day of arrival.
-- Check the arrivals list each morning, and call the bookings that need attention.
-- File only after you have checked the details, because a filed parte is a police record.
-- Give the manage permission to the few people who need it, as the guest list is personal data.
+## In Spain: preparing the report for SES.Hospedajes
+
+Once the check-in is in, press **Review and file**. The app checks that the details are complete and shows you the travelers. By default, nothing goes anywhere until you press **Send to the police**.
+
+Under **Partes sent** (`/guest-register/communications`) you see what happened to each report: **Processing**, **Accepted**, **Rejected**, **Failed**, **Uncertain**, **Cancelling** or **Cancelled**. The one to watch is **Uncertain**: it means the connection dropped and nobody knows whether the report arrived. The app doesn't resend it by itself. Check the Ministry's website before you send it again.
+
+To correct a report that has already been accepted you have to **cancel** it first and send another.
+
+::callout{type="warning" title="Start in Test"}
+The SES.Hospedajes connection is new and **no real report has yet been sent with it**. Use the test environment and, when you move to production, check the first reports on the Ministry's website. In the meantime, keep your usual method going.
+::
+
+There is a mode called **File automatically once the guest is checked in**. It is off by default and only sends when Little Hotelier marks the stay as checked in. Our advice: don't switch it on until you've spent a few weeks checking by hand.
+
+## If you already use Chekin
+
+You can connect your account under **Credentials** (`/credentials`), on the Chekin card. Hotelier Tools only reads: it changes nothing there. In return, each booking shows whether the guests checked in on Chekin and whether Chekin sent the report, without opening another tab. If something couldn't be read, it says so, rather than assuming it's missing.
+
+## Who can see the documents
+
+The lists show the status, never a document number. The photos don't reach your hotel: they're read on the guest's phone. They only leave it if you offer the optional box to improve the scanner (off by default) and the guest ticks it. Then Hotelier Tools receives them, not you. Travelers' details can only be opened by someone with permission to manage the register. Hand that permission out carefully; this is how [team roles and permissions](/blog/team-roles-permissions-little-hotelier) work.
+
+The data is kept for 3 years after check-out, which is what Spanish rules require for the register, and then deleted. You can change the period under **Privacy and notices**.
+
+## What it doesn't do yet
+
+- **It doesn't report the booking.** In Spain there are two reports: the travelers', and the booking's own, within 24 hours of it being made. Only the first is covered here.
+- **It doesn't collect the guest's signature** on the form.
+- **It doesn't send to other registers.** Catalonia and the Basque Country have their own systems.
+- **It doesn't replace looking at the document.** The guest types the details and you check they're theirs.
+- **It doesn't promise you're compliant.** It prepares and sends data. You're still the one responsible for the register.
+
+If your property is outside Spain, first see [what each country asks for](/blog/guest-registration-rules-by-country).
 
 ## Summary
 
-- Create or email an online check-in link per booking. A new link replaces the old one.
-- Each booking moves from created to sent, opened, completed and filed. The arrivals list shows where each one stands.
-- A filed parte is a police record. It can only be cancelled, and the cancellation stays until the Ministry confirms it.
-- Chekin, when connected, shows its side of the same booking. Its guest list is personal and needs the manage permission.
-- The list shows stages, never a traveller's document.
+- Switch it on under **Guest register > Register settings**. It's in alpha and off by default.
+- One link per booking, emailed to the booking's address or copied. A new one cancels the old.
+- The guest fills it in on their phone, for every traveler. The photo of the document isn't uploaded.
+- Under **Arrivals** you see who still has to check in. Start with "Needs attention" and the yellow warnings.
+- In Spain, by default, nothing is reported until you press **Send to the police**. Start in the test environment.
+- If you already send reports with Little Hotelier or Chekin, stick with one route.
+
+You can start with Hotelier Tools **free, no card needed**: [create your account](https://dashboard.hotelier.tools/register), or look at the [open demo](https://demo.hotelier.tools) first, which needs no sign-up.
+
+Related guides: [guest self-service pages](/blog/hotel-guest-self-service-pages), [Little Hotelier daily lists](/blog/little-hotelier-daily-lists) and [the SES.Hospedajes guest register](/blog/ses-hospedajes-little-hotelier).

@@ -1,148 +1,212 @@
 ---
-title: "Scaricare tutte le fatture di Little Hotelier in una volta (per il commercialista)"
-seoTitle: "Scaricare tutte le fatture Little Hotelier in una volta"
-description: "Little Hotelier mette in uno ZIP le fatture già emesse. Ecco come, come creare quelle mancanti e dare al commercialista uno ZIP e un CSV a trimestre."
+title: "Come scaricare tutte le fatture di Little Hotelier insieme e creare un mese intero in una volta"
+seoTitle: "Scaricare tutte le fatture Little Hotelier in blocco"
+description: "Crea un mese di fatture Little Hotelier in una volta senza scrivere agli ospiti, controlla gli errori e invia il trimestre al commercialista in un ZIP."
 date: 2026-10-03
+updated: 2026-12-28
 category: invoicing
-tags: [invoices, accounting, little hotelier, quarterly tax, zip]
-keywords: [scaricare tutte le fatture little hotelier, scaricare fatture little hotelier, esportare fatture little hotelier, little hotelier fatture pdf, fatture trimestrali per il commercialista, little hotelier xero]
+tags: [fatture, contabilità, little hotelier, trimestre fiscale, zip]
+keywords: [scaricare tutte le fatture little hotelier, report fatture little hotelier, esportare fatture little hotelier, fatture little hotelier, fatturazione little hotelier, creare tutte le fatture hotel mese, fatture trimestrali hotel commercialista]
 feature: invoicing
 demoPath: /invoices
 cover: /images/blog/demo/en/invoices-by-quarter.webp
-coverAlt: "Pagina Invoices di Hotelier Tools con 66 fatture in totale, il quarto e il terzo trimestre 2026 ciascuno con i pulsanti Preview CSV e ZIP, e settembre 2026 aperto come tabella di numeri di fattura, ospiti, codici fiscali, date di check-out e totali"
+coverAlt: "Pagina Fatture in Hotelier Tools con 66 fatture in totale, Q4 e Q3 2026 ciascuno con i pulsanti Anteprima CSV e ZIP, e settembre 2026 aperto come tabella con numeri di fattura, ospiti, codici fiscali, date di check-out e totali"
 featured: true
 faq:
-  - q: "Little Hotelier può scaricare tutte le mie fatture in PDF in una volta sola?"
-    a: "Sì, per le fatture già emesse. Vai su Front Desk > Reports > Invoices, filtra le date, premi Download invoice PDFs e poi Download zip. Little Hotelier ti chiede prima di confermare con l'autenticazione a più fattori."
-  - q: "Little Hotelier sincronizza automaticamente le fatture con Xero o QuickBooks?"
-    a: "No. L'Accounting report esporta le fatture segnate come definitive (final) in un CSV pensato per l'importazione in Xero e QuickBooks, e il file lo importi tu. Sono incluse solo le fatture definitive."
-  - q: "Hotelier Tools cambia la numerazione o il modello delle mie fatture?"
-    a: "No. Hotelier Tools chiede a Little Hotelier di generare ogni fattura, quindi è un documento di Little Hotelier, con la numerazione, il logo e il layout impostati in Customise invoices."
+  - q: "Little Hotelier può scaricare tutte le mie fatture in PDF in una volta?"
+    a: "Sì, quelle che esistono già. Vai su Front Desk > Reports > Invoices, filtra le date, premi Download invoice PDFs e poi Download zip. Little Hotelier ti chiede prima di confermare con l'autenticazione a più fattori."
+  - q: "Se genero un mese intero di fatture, gli ospiti ricevono un'email?"
+    a: "No. Generare per data in Hotelier Tools crea le fatture e le archivia, ma non invia nulla a nessuno. Il pulsante Emetti fattura nella pagina Errori è diverso: quello invia effettivamente la fattura via email all'ospite."
+  - q: "Posso scaricare uno ZIP per un solo mese?"
+    a: "In Hotelier Tools lo ZIP è trimestrale, in base alla data di check-out. Per un singolo mese puoi scaricare le fatture una per una da quel mese, oppure usare il report Invoices di Little Hotelier con le date esatte, che include le fatture già esistenti."
+  - q: "Hotelier Tools cambierà la numerazione o il modello delle mie fatture?"
+    a: "No. Hotelier Tools chiede a Little Hotelier di generare ogni fattura, quindi è il documento stesso di Little Hotelier, con la tua numerazione, il tuo logo e il layout impostato in Customize invoices."
   - q: "Cosa succede alle fatture annullate nella mia esportazione?"
-    a: "In Little Hotelier, una fattura definitiva poi annullata passa in Older invoices con lo stato Cancelled e i suoi dati compaiono ancora nelle esportazioni. Dillo al tuo commercialista, così i ricavi non vengono contati due volte."
-  - q: "Quanto costa Hotelier Tools?"
-    a: "È gratuito per ogni struttura fino all'inizio della fatturazione, il 10 gennaio 2027. Le strutture che iniziano prima del 31 dicembre 2026 pagano poi 50 € per struttura al mese per tutto il 2027. Per iniziare non serve la carta."
+    a: "In Little Hotelier, una fattura definitiva annullata passa in Older invoices con stato Cancelled, e i suoi dati compaiono comunque nelle esportazioni. Avvisa il tuo commercialista per evitare che l'incasso venga conteggiato due volte."
+  - q: "Posso provare Hotelier Tools senza pagare?"
+    a: "Sì. Inizi gratis e non serve alcuna carta. Se vuoi prima solo dare un'occhiata, la demo aperta funziona senza registrazione e usa dati inventati."
 ---
 
-Sì. Little Hotelier può mettere in un unico ZIP ogni fattura **già emessa**: apri **Front Desk > Reports > Invoices**, filtra il trimestre e premi **Download invoice PDFs**. Quello che non fa è creare le fatture che nessuno ha generato, né avvisarti di quelle che non andrebbero ancora emesse. Per questo Hotelier Tools genera in un'unica esecuzione le fatture mancanti, rifiuta quelle a rischio e ti dà il trimestre come un solo ZIP di PDF più un CSV riepilogativo.
+Se il tuo piccolo hotel, affittacamere o B&B usa Little Hotelier, puoi scaricare tutte le fatture che **esistono già** in un unico file ZIP: apri **Front Desk > Reports > Invoices**, filtra le date e premi **Download invoice PDFs**. Quelle che nessuno ha mai creato non sono in quello ZIP, ed è esattamente ciò a cui serve la seconda parte di questa guida: creare un mese intero di fatture in un colpo solo, senza inviare nemmeno un'email agli ospiti, e mandare il trimestre al commercialista.
 
-## Little Hotelier può esportare tutte le fatture in modo nativo?
+Il problema di solito salta fuori il 4 del mese successivo. La reception ha fatto tutti i check-out, ma la fattura è stata creata solo quando un ospite l'ha chiesta. Il tuo commercialista le vuole tutte. E aprire quaranta prenotazioni per creare quaranta fatture non è il modo in cui qualcuno vorrebbe passare il lunedì.
 
-Sì. A ottobre 2026 il centro assistenza di Little Hotelier descrive tre modi per estrarre le fatture. Quale ti serve dipende da cosa chiede il tuo commercialista.
+## Come scaricare le fatture che esistono già in Little Hotelier
+
+A dicembre 2026, il centro assistenza di Little Hotelier descrive tre modi per estrarre le fatture. Quale ti serva dipende da cosa ti chiede il commercialista.
 
 | Metodo | Cosa ottieni | Il limite |
 |---|---|---|
-| Invoice report | Uno ZIP di fatture in PDF e un elenco in CSV | Solo le fatture già emesse |
-| Accounting report | Un CSV pensato per l'importazione in Xero e QuickBooks | Solo le fatture segnate come definitive |
-| Una prenotazione alla volta | Un PDF (Print o Save as PDF) | Lento per un trimestre intero |
+| Report Invoices | Uno ZIP con i PDF delle fatture, oppure un elenco CSV | Solo le fatture già esistenti |
+| Report Accounting | Un CSV pensato per l'importazione nel gestionale contabile | Solo le fatture segnate come definitive |
+| Una prenotazione alla volta | Un PDF (Print o Save as PDF) | Lento per un mese intero |
 
-### L'Invoice report (PDF in uno ZIP)
+### Il report Invoices (PDF in uno ZIP)
 
 1. Vai su **My Apps > Front Desk > Reports** e clicca su **Invoices**.
-2. Scegli l'intervallo di date del tuo trimestre. Se vuoi, filtra per **Invoice status** e **Payment status**, poi clicca su **Apply**.
-3. Clicca su **Download invoice PDFs**, poi su **Download zip**.
-4. Conferma la richiesta di autenticazione a più fattori. Lo ZIP si scarica.
+2. Scegli l'intervallo di date. Controlla a quale data si riferisce il filtro: la pagina di assistenza parla di **Reservation date** per il report e di **Stay date** per scaricare i PDF, e le due opzioni non restituiscono lo stesso elenco.
+3. Se vuoi, filtra per **Invoice status** e **Payment status**, poi clicca su **Apply**.
+4. Clicca su **Download invoice PDFs**, poi su **Download zip**.
+5. Conferma la richiesta di autenticazione a più fattori. Parte il download dello ZIP.
 
-**Export** nello stesso report ti dà invece un CSV. Fonte: [How to run an Invoice report](https://helpcentre.littlehotelier.com/en/articles/14390555-how-to-run-an-invoice-report).
+**Export** nello stesso report ti dà invece un CSV. Fonte: [Come eseguire un report Invoices](https://helpcentre.littlehotelier.com/en/articles/14390555-how-to-run-an-invoice-report).
 
-### L'Accounting report (CSV per Xero o QuickBooks)
+Se tutte le tue fatture sono già state create, non ti serve altro. Davvero: questa è la via più breve.
 
-Vai su **My Apps > Front Desk > Reports > Accounting**, scegli **Yesterday**, **Last 7 days** oppure date personalizzate, e clicca su **Export**. Ottieni un CSV (o uno ZIP per le esportazioni grandi) con contatto, indirizzo, numero di fattura, date, importi, codici conto e codici IVA.
+### Il report Accounting e le singole prenotazioni
 
-Due limiti: vengono esportate solo le fatture **segnate come definitive (final)** e il file serve per un'importazione manuale. Non è una sincronizzazione in tempo reale. I codici dei conti si impostano una volta sola in **Front Desk > Setup > Accounting Integration**. Fonti: [Accounting: export invoices marked as final](https://helpcentre.littlehotelier.com/en/articles/8672956-accounting-export-invoices-marked-as-final) e [Accounting Integration: setup](https://helpcentre.littlehotelier.com/en/articles/8925025-accounting-integration-setup).
+In **My Apps > Front Desk > Reports > Accounting** scegli le date, che qui sono le date di creazione delle fatture, e premi **Export**. Ottieni un CSV con contatto, numero di fattura, date, importi e codici IVA. Sono incluse solo le fatture **segnate come definitive**, e il file va importato a mano ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/8672956-accounting-export-invoices-marked-as-final)).
 
-### Una prenotazione alla volta
+Per una singola fattura, apri la prenotazione, clicca su **Print**, scegli **Invoice** e seleziona **Save as PDF** ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/8673812-generate-print-and-email-a-guest-invoice)). Se lo fai spesso, lo script gratuito [Extra Invoice Print Button](/tools/ui/extra-invoice-print-button) aggiunge un link di stampa diretto nella prenotazione.
 
-Apri la prenotazione, clicca su **Print**, scegli **Invoice** e seleziona **Save as PDF** nella finestra di stampa ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/8673812-generate-print-and-email-a-guest-invoice)). Se lo fai spesso, lo script gratuito [Extra Invoice Print Button](/tools/ui/extra-invoice-print-button) mette un link di stampa diretto sulla prenotazione.
+### Cosa non fa l'esportazione
 
-## Cosa non fa l'esportazione nativa
+- **Non crea le fatture mancanti.** Il centro assistenza spiega come crearle una alla volta (scheda **Invoices** > **Generate invoice**). Un soggiorno su cui nessuno ha cliccato non è nello ZIP, e lo ZIP non te lo segnala.
+- **Non impedisce i duplicati.** Ogni richiesta di generazione crea un nuovo documento in Little Hotelier. Se due persone fatturano lo stesso soggiorno, il commercialista riceve due fatture dove se ne aspetta una.
+- **Non impedisce le fatture anticipate.** Una fattura emessa prima del check-out diventa subito superata appena si aggiunge un extra. Sistemarla richiede un altro documento: in Spagna, una *factura rectificativa* (una fattura rettificativa).
 
-Il download è la parte facile. Di solito i problemi del trimestre nascono prima:
+## Come creare un mese intero di fatture in una volta
 
-- **Fatture mancanti.** Lo ZIP contiene solo le fatture che qualcuno ha generato. Il centro assistenza descrive la creazione una prenotazione alla volta (scheda **Invoices** > **Generate invoice**), quindi un soggiorno su cui nessuno ha cliccato semplicemente non c'è.
-- **Duplicati.** Ogni richiesta di generazione crea un nuovo documento in Little Hotelier, quindi rigenerare un soggiorno può lasciare due fatture dove il commercialista ne aspetta una.
-- **Fatture anticipate.** Una fattura emessa prima del check-out dell'ospite diventa obsoleta appena si aggiunge un extra o un pagamento, e per correggerla serve una fattura correttiva, una nota di credito o, in Spagna, una *factura rectificativa*.
-- **Finalizzazione.** L'esportazione contabile richiede che ogni fattura sia segnata come definitiva e il centro assistenza descrive come farlo prenotazione per prenotazione.
+Hotelier Tools è una dashboard che si collega a Little Hotelier con le tue credenziali di accesso. La sua pagina **Download fatture** (`/invoices`) legge le prenotazioni in un intervallo di date e chiede a Little Hotelier la fattura per ogni soggiorno che soddisfa le condizioni. I soggiorni già fatturati non vengono riemessi: il loro PDF viene semplicemente archiviato.
 
-## Come scaricare un intero trimestre in un solo ZIP e CSV (il modo più veloce)
+Se non hai ancora un account, prima registrati e collega Little Hotelier nella pagina **Credenziali**. Poi segui questi passaggi.
 
-Hotelier Tools è una dashboard che si collega a Little Hotelier con il tuo login. La pagina **Invoice Download** crea le fatture di un intervallo di date in un'unica esecuzione e ti consegna il risultato per trimestre.
+### 1. Scegli le date
 
-1. Registrati su [dashboard.hotelier.tools](https://dashboard.hotelier.tools/register) e collega Little Hotelier in **Credentials**. Il tuo login viene conservato cifrato.
-2. Nel menu apri **Invoice Download** (`/invoices`).
-3. Premi **Generate invoices** e scegli le date, per esempio dal 1° luglio al 30 settembre.
-4. L'app legge quelle prenotazioni da Little Hotelier e crea le fatture per i soggiorni che ne hanno i requisiti. Tutto ciò che non riesce a fatturare finisce in **Errors** con il motivo. Niente viene saltato in silenzio.
-5. Le tue fatture compaiono raggruppate per trimestre e mese. Sul trimestre premi **ZIP** per scaricare tutti i PDF, oppure **Preview CSV** per controllare prima il riepilogo.
+1. Apri **Download fatture** nel menu e premi **Genera fatture**.
+2. Sotto **Date**, premi **Mese scorso**. Se non tocchi nulla, il modulo propone il mese in corso fino a oggi.
+3. Sotto **Tipo di data**, lascia **Data di check-out**. In questo modo un soggiorno dal 30 dicembre al 2 gennaio conta come gennaio.
+4. Sotto **Lingua delle fatture**, controlla come verranno emesse. Le opzioni sono spiegate più avanti.
 
-::screenshot{src="/images/blog/demo/en/invoices-quarter-zip-downloaded.webp" alt="Pagina Invoices raggruppata per trimestre, con i pulsanti Preview CSV e ZIP sul quarto e sul terzo trimestre 2026, la tabella delle fatture di settembre 2026 aperta e un avviso Pack downloaded che conferma il download del pacchetto di fatture del terzo trimestre 2026" caption="Ogni trimestre ha il suo ZIP di PDF e un CSV riepilogativo. Un clic su ZIP scarica l'intero trimestre." path="/invoices"}
-::
+### 2. Controlla le condizioni
 
-Le fatture sono documenti di Little Hotelier. Hotelier Tools chiede a Little Hotelier di generarle una per una, quindi la numerazione, il logo e il layout impostati in **Customise invoices** restano esattamente come sono.
+Prenditi un momento qui, perché alcune di queste caselle scrivono su Little Hotelier. Non è un report di sola lettura.
+
+| Casella | Stato iniziale | Cosa significa per te |
+|---|---|---|
+| **Check-out automatico delle prenotazioni in sospeso** | Selezionata | Se un ospite risulta ancora “checked-in” e la sua data di check-out è arrivata, l'app esegue il check-out in Little Hotelier |
+| **Segna come pagate le prenotazioni prepagate Expedia/OTA** | Selezionata | Registra il pagamento sulle prenotazioni già incassate dal portale (OTA) |
+| **Correggi le differenze di centesimi da arrotondamento** | Segue le tue impostazioni | Chiude un saldo residuo di pochi centesimi dovuto agli arrotondamenti |
+| **Richiedi un documento (NIF/passaporto)** | Selezionata | Un soggiorno senza numero di documento non viene fatturato e finisce in **Errori**. Il NIF è il codice fiscale spagnolo |
+| **Ricrea le fatture esistenti** | Non selezionata | Lasciala così: se selezionata, crea nuove fatture con nuovi numeri |
+| **SOLO ESPORTAZIONE: scarica un CSV delle prenotazioni** | Non selezionata | Lasciala così: con questa attiva, non viene creata nessuna fattura |
+
+Se preferisci fare i check-out o registrare i pagamenti dei portali a mano, deseleziona quelle due caselle prima di iniziare. Tutte le altre caselle non presenti in questa tabella possono restare così come sono.
+
+La casella del documento è quella che più facilmente può coglierti di sorpresa. La fattura di un ospite privato può essere emessa a suo nome senza numero di documento, ma il modulo parte in modalità rigorosa. Se molti dei tuoi ospiti privati non hanno il DNI (la carta d'identità spagnola) o un altro documento registrato, e il tuo commercialista è d'accordo, deselezionala. Una fattura aziendale senza CIF (il codice fiscale aziendale spagnolo) o senza indirizzo fiscale registrato non viene mai emessa.
+
+### 3. Premi Avvia generazione
+
+Puoi chiudere la finestra: l'operazione continua e la pagina mostra l'avanzamento. Può essere attiva solo una generazione alla volta per account, quindi un secondo clic impaziente non serve a nulla.
+
+Al termine vedrai la scheda **Ultima generazione**, con le fatture create e il link **Vedi tutti gli errori**.
+
+### Cosa non fa questa operazione
+
+- **Non invia email agli ospiti.** Nemmeno una. Crea la fattura e la archivia. Se vuoi che ogni ospite riceva la sua, vedi [come inviare la fattura al check-out](/blog/send-invoice-to-guest-at-checkout). Per un singolo ospite, apri la prenotazione e usa **Invia di nuovo**: invia la stessa fattura, senza generare un nuovo numero.
+- **Non fattura i soggiorni di cui nessuno ha fatto il check-in.** Se un ospite ha dormito da te ma la prenotazione risulta ancora “confermata”, compare come “Check-out non effettuato”. Per evitare che succeda di nuovo, leggi [cosa fare quando si dimentica un check-in](/blog/forgotten-check-in-little-hotelier).
+- **Non fattura check-out futuri, cancellazioni o no-show.**
+- **Non verifica i codici fiscali presso l'Agenzia delle Entrate spagnola.** Controlla solo che il formato sia corretto.
+- **Non cambia il tuo modello.** Numerazione, logo e layout di **Customize invoices** restano quelli di Little Hotelier.
 
 ::callout{type="info" title="Strumento indipendente"}
-Hotelier Tools non è affiliato né approvato da SiteMinder o Little Hotelier. Si collega con il login Little Hotelier della tua struttura.
+Hotelier Tools non è affiliato a SiteMinder o Little Hotelier, né è approvato da loro. Si collega utilizzando le credenziali di accesso a Little Hotelier del tuo hotel.
 ::
 
-## Controlli prima di fatturare: partite IVA mancanti, fatture anticipate e duplicati
+## La lista degli errori: cosa non ha funzionato e cosa fare
 
-Prima di chiedere una fattura a Little Hotelier, Hotelier Tools esegue un controllo preliminare. Rifiuta di fatturare un soggiorno quando:
+Tutto ciò che non è stato possibile fatturare finisce in **Errori** (`/invoices/errors`), una riga per prenotazione con il motivo indicato chiaramente. La pagina si apre sul trimestre corrente. Nelle prime settimane di un nuovo trimestre mostra quello precedente, cioè quello che stai chiudendo.
 
-- l'ospite **non ha ancora fatto il check-out**, perché le cifre non sono definitive
-- è una **fattura a un'azienda senza codice fiscale/partita IVA** o indirizzo fiscale
-- il **codice fiscale o la partita IVA hanno un formato errato**
-- il soggiorno è **già fatturato**, il che evita i duplicati
-
-Un ospite privato non ha bisogno di dati fiscali, quindi per lui un documento d'identità mancante è solo un avviso.
-
-È la differenza tra uno ZIP di cui il commercialista può fidarsi e uno ZIP che ti rimanda indietro con delle domande.
-
-## Cosa succede alle prenotazioni che non si possono fatturare?
-
-Finiscono in **Errors** (`/invoices/errors`), una riga per prenotazione con il motivo.
-
-1. Scegli l'intervallo di date in alto.
-2. Filtra per tipo di problema: **Missing DNI**, **Pending payment**, **Not checked out**, **Download failed** e altri.
-3. Correggi la prenotazione in Little Hotelier: aggiungi il codice fiscale o la partita IVA, registra il pagamento o fai il check-out dell'ospite.
-4. Torna in Errors e ricontrolla la prenotazione oppure segnala come risolta. **Copy CSV** ti dà l'elenco da passare a un collega.
-
-::screenshot{src="/images/blog/demo/en/invoice-failures.webp" alt="Pagina Errors and issues dal 1° luglio al 30 settembre 2026 con Copy CSV, chip di filtro per tipo di problema come Missing DNI, Pending payment, Not checked out e Download failed, e una tabella di prenotazioni con ID fattura, date del soggiorno, totale, badge del problema, motivo (in spagnolo) e azioni" caption="Ogni prenotazione che un'esecuzione non ha potuto fatturare, con il motivo e un modo per riprovare." path="/invoices/errors"}
+::screenshot{src="/images/blog/demo/en/invoice-failures.webp" alt="Pagina Errori e problemi dal 1° luglio al 30 settembre 2026 con Copia CSV, filtri per tipo di problema come DNI mancante, Pagamento in sospeso, Check-out non effettuato e Download non riuscito, e una tabella di prenotazioni con ID fattura, date di soggiorno, totale, etichetta del problema, motivo (in spagnolo in questi dati demo) e azioni" caption="Ogni prenotazione con un problema, con il motivo e le relative azioni. I motivi in questa demo sono in spagnolo." path="/invoices/errors"}
 ::
 
-Se un soggiorno è bloccato da un saldo di arrotondamento di un centesimo o due, l'opzione cent-fix in **Settings > Invoices** può chiudere quei saldi minuscoli.
+### Un esempio: dicembre all'Hostal Los Tilos
+
+L'affittacamere è inventato, e lo sono anche gli ospiti. Il 4 gennaio Clara lancia **Mese scorso**. Ecco cinque dei soggiorni:
+
+| Soggiorno | Cosa vede Clara | Cosa fa |
+|---|---|---|
+| Marta Ruiz, partita il 3, 142,00 € | Fattura creata | Nulla |
+| Noah Nilsson, partito il 9, 96,00 € | **DNI mancante** (nessun numero di documento) | Chiede il documento all'ospite e lo aggiunge alla prenotazione |
+| Talleres Ficticios, S.L., partita il 15, 310,00 € | **DNI mancante** | Chiede all'azienda il CIF e l'indirizzo fiscale registrato |
+| Camila Berg, partita il 20, 188,00 € | **Check-out non effettuato** | Nessuno aveva segnato il suo arrivo: corregge la prenotazione in Little Hotelier |
+| Onur Marino, partito il 28, 254,00 € | **Pagamento in sospeso** di 68,00 € | Verifica se ha pagato in contanti senza che venisse registrato |
+
+L'ultimo caso ha una particolarità. Un soggiorno con check-out effettuato ma con un importo ancora da saldare può comparire in **Errori** e avere comunque una fattura. Quindi non cercare di far tornare “fatture create più errori” uguale al numero di soggiorni. Non sempre combacia, e non hai sbagliato i conti.
+
+### L'ordine che funziona
+
+1. **Correggi il dettaglio in Little Hotelier**: il documento, il pagamento o il check-out.
+2. **Premi di nuovo Genera fatture con le stesse date.** I soggiorni già fatturati non vengono duplicati.
+3. **Ricontrolla Errori** e lascia solo ciò che davvero non deve avere fattura, come una cancellazione.
+
+I pulsanti nella pagina aiutano, ma ciascuno fa il proprio lavoro.
+
+- **Verifica se è risolto** rilegge la prenotazione e chiude la riga se il dato ora c'è. Non fermarti a quel clic: correggere il dato non crea la fattura. Su una riga “Check-out non effettuato” la cui data è passata, può anche eseguire il check-out dell'ospite in Little Hotelier.
+- **Segna come risolto** è solo una spunta per te. Anche questo non crea nulla.
+- **Correggi centesimi** chiude un saldo residuo da arrotondamento.
+- **Copia CSV** ti fornisce l'elenco da condividere con un collega.
+
+::callout{type="warning" title="Emetti fattura invia l'email all'ospite"}
+Il pulsante con il fulmine, **Emetti fattura**, crea la fattura per quella prenotazione e la invia via email all'ospite. Usalo quando è esattamente quello che vuoi. Per chiudere il mese senza inviare nulla, torna su **Genera fatture**.
+::
+
+## Come scaricare il trimestre in un unico ZIP con riepilogo CSV
+
+Le tue fatture compaiono raggruppate per trimestre e per mese. Il pulsante **ZIP** è sul trimestre, non sul mese.
+
+1. Premi **Anteprima CSV** e controlla il riepilogo: numero di fattura, data di check-out, totale, NIF, prenotazione e nome.
+2. Verifica che non ci siano buchi né doppioni nella numerazione.
+3. Premi **ZIP**. Dentro ci sono i PDF e lo stesso riepilogo in formato CSV. Se Excel lo apre tutto in una sola colonna, importalo scegliendo la tabulazione come separatore.
+4. Conta: il numero dei PDF deve corrispondere alle righe del CSV. Se un PDF non è stato letto, viene escluso dallo ZIP senza avvisi. Scarica quella fattura dal suo mese con **Scarica fattura**.
+
+::screenshot{src="/images/blog/demo/en/invoices-quarter-zip-downloaded.webp" alt="Pagina Fatture raggruppata per trimestre, con i pulsanti Anteprima CSV e ZIP su Q4 e Q3 2026, la tabella delle fatture di settembre 2026 aperta e una notifica di pacchetto scaricato che conferma il download del pacchetto fatture per Q3 2026" caption="Ogni trimestre ha il proprio ZIP di PDF e un riepilogo CSV. Con un clic su ZIP scarichi l'intero trimestre." path="/invoices"}
+::
+
+Due dettagli che ti risparmiano telefonate:
+
+- **È la data di check-out a decidere il trimestre**, non la data di emissione. Se emetti le fatture di dicembre a gennaio, finiscono nel Q4 2026. Chiedi al tuo commercialista se per lui conta invece la data della fattura.
+- **Entrano solo le fatture archiviate in Hotelier Tools.** Se un soggiorno è stato fatturato a mano in Little Hotelier e non è mai passato da una generazione, non c'è. Generare l'intero mese archivia anche quelle, tranne le prenotazioni rimaste in **Errori** perché manca il numero di documento.
+
+E per un solo mese? Aprilo dentro il trimestre e scarica ogni PDF con **Scarica fattura**. Se sono tanti, usa il report **Invoices** di Little Hotelier: una volta create le fatture, quello ZIP le include.
 
 ::demo-cta{path="/invoices"}
 ::
 
-## In che lingua saranno le fatture?
+## Cosa inviare al commercialista ogni trimestre
 
-La scegli in **Settings > Invoices** (`/settings/invoices`):
+Nessun pulsante invia le fatture al commercialista. Scarichi lo ZIP e glielo mandi tu, così hai modo di controllarlo prima. Questa routine previene parecchie domande:
 
-- **From the guest's country** (dal paese dell'ospite): ogni fattura usa la lingua del paese indicato nell'indirizzo dell'ospite. Un paese mancante o non riconosciuto usa la tua lingua di riserva.
-- **Always the same language** (sempre la stessa lingua): tutte le fatture in una sola lingua, chiunque sia l'ospite.
+1. **Genera ogni mese all'inizio del successivo**, quando tutti i check-out sono chiusi. Tre controlli brevi sono più semplici di uno lungo.
+2. **Svuota Errori** finché non restano solo i soggiorni che non prevedono fattura.
+3. **Scarica lo ZIP** e confronta i PDF con il CSV.
+4. **Segnala le fatture annullate.** In Little Hotelier, una fattura definitiva annullata passa in **Older invoices** con stato Cancelled, e i suoi dati restano nelle esportazioni ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/8672961-mark-reservation-invoices-as-final)).
+5. **Scrivi tre righe** su ciò che i file non mostrano.
 
-Scegli la **Fallback language** (lingua di riserva) e premi **Save changes**.
+Clara, nel nostro affittacamere inventato, scrive così:
 
-## Cosa mandare al commercialista ogni trimestre
+> Ciao Andrés, ti allego le fatture emesse per il Q4, raggruppate per data di check-out, con il riepilogo CSV. C'è una fattura annullata e sostituita, relativa al check-out del 12 novembre. Talleres Ficticios è ancora in sospeso perché non ci hanno ancora mandato il CIF.
 
-Una breve routine che evita la maggior parte delle email di sollecito:
+Per gli hotel in Spagna, tutto questo serve per la dichiarazione trimestrale dell'IVA spagnola, il [modelo 303](https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G414.shtml). Il CSV riporta i totali senza scorporo dell'IVA, quindi è un indice e non un registro IVA. Se usi VeriFactu (il sistema spagnolo di fatturazione verificata), Little Hotelier segna le fatture come definitive inviandole all'AEAT, l'agenzia delle entrate spagnola ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/15220249-mark-an-invoice-as-final-spain-with-verifactu)). Hotelier Tools non ha una funzione VeriFactu propria, quindi quel passaggio resta in Little Hotelier. Negli altri paesi con fatturazione elettronica obbligatoria, considera lo ZIP una copia per il tuo archivio e verifica le regole con il commercialista.
 
-1. **Genera le fatture del trimestre** qualche giorno dopo la chiusura, così anche i check-out in ritardo sono chiusi.
-2. **Svuota la pagina Errors** finché non restano solo i soggiorni che davvero non richiedono fattura.
-3. **Scarica lo ZIP e il CSV** e invia entrambi.
-4. **Controlla che la numerazione non abbia salti o doppioni** prima di inviare.
-5. **Segnala le fatture annullate.** In Little Hotelier, annullare una fattura definitiva la sposta in **Older invoices** con lo stato Cancelled e i suoi dati compaiono ancora nelle esportazioni ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/8672961-mark-reservation-invoices-as-final)). Il tuo commercialista deve saperlo, così i ricavi non vengono contati due volte.
+Il tuo commercialista vorrà anche l'altra metà: la lavanderia, la luce, le commissioni dei portali. È a questo che serve [la pagina delle fatture ricevute](/blog/supplier-invoices-by-email). E se gli servono i dati delle prenotazioni, vedi [come esportare le prenotazioni in Excel](/blog/export-little-hotelier-reservations-excel).
 
-In Spagna questo alimenta la dichiarazione IVA ([modelo 303](https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G414.shtml)). Se usi VeriFactu, Little Hotelier finalizza le fatture inviandole direttamente all'AEAT ([centro assistenza](https://helpcentre.littlehotelier.com/en/articles/15220249-mark-an-invoice-as-final-spain-with-verifactu)). Hotelier Tools non ha una funzione VeriFactu propria, quindi lascia quel passaggio in Little Hotelier. In qualsiasi paese con fatturazione elettronica obbligatoria, come l'Italia con il Sistema di Interscambio (SDI), considera i PDF dello ZIP come copie di cortesia per il tuo archivio e verifica le regole con il tuo commercialista.
+## In che lingua usciranno le fatture?
 
-Il commercialista ti chiederà anche l'altra metà: le fatture che ti hanno inviato i fornitori, come lavanderia, elettricità e commissioni delle OTA. La pagina **Received invoices** (fatture ricevute) di Hotelier Tools le raccoglie dalla tua casella o da un indirizzo privato per le fatture, aspetta che tu le controlli una per una ed esporta il trimestre in uno ZIP con anche un CSV. Vedi [come raccogliere le fatture dei fornitori via email](/blog/supplier-invoices-by-email).
+La tua preferenza si salva in **Impostazioni > Fatture** (`/settings/invoices`):
 
-Gli sviluppatori possono anche recuperare i PDF delle fatture uno per uno tramite l'[API REST di Hotelier Tools](/blog/little-hotelier-api). E se il commercialista vuole anche i dati delle prenotazioni, vedi [come esportare le prenotazioni in Excel](/blog/export-little-hotelier-reservations-excel).
+- **Dal paese dell'ospite**: ogni fattura usa la lingua del paese presente nell'indirizzo dell'ospite. Se il paese manca o non viene riconosciuto, viene usata la tua lingua di riserva.
+- **Sempre la stessa lingua**: tutte le fatture nella stessa lingua, chiunque sia l'ospite.
 
-Guide correlate: [la guida a Little Hotelier](/blog/little-hotelier-tips), [le integrazioni di Little Hotelier](/blog/little-hotelier-integrations).
+Scegli la **Lingua di riserva** e premi **Salva modifiche**. Il limite per la correzione dei centesimi si trova nella stessa pagina.
+
+Puoi iniziare con Hotelier Tools **gratis, senza carta**: [crea il tuo account](https://dashboard.hotelier.tools/register), oppure dai prima un'occhiata alla [demo aperta](https://demo.hotelier.tools), che non richiede registrazione.
 
 ## Riepilogo
 
-- L'**Invoice report** di Little Hotelier comprime in ZIP i PDF delle fatture già emesse; l'**Accounting report** esporta le fatture definitive come CSV per Xero o QuickBooks.
-- Nessuno dei due crea le fatture mancanti né ferma duplicati e fatture anticipate.
-- Hotelier Tools genera le fatture di un intervallo di date in un'unica esecuzione, rifiuta le fatture a rischio, elenca ogni errore con il suo motivo e ti dà uno ZIP e un CSV a trimestre.
-- Per non accumulare arretrati, [invia ogni fattura automaticamente al check-out](/blog/send-invoice-to-guest-at-checkout). Vedi tutto ciò che fa la funzione di fatturazione nella [pagina Invoicing](/tools/bot/invoicing).
+- Il report **Invoices** di Little Hotelier raccoglie in uno ZIP le fatture che esistono già. Se le hai già tutte, è la via più breve.
+- Per creare quelle mancanti di un mese, apri **Download fatture**, premi **Genera fatture**, scegli **Mese scorso** e controlla le condizioni.
+- La generazione non invia nessuna email agli ospiti. **Emetti fattura**, nella pagina Errori, sì.
+- Correggi il dettaglio, genera di nuovo le stesse date e ricontrolla **Errori**. I soggiorni già fatturati non vengono duplicati.
+- Lo ZIP è trimestrale, in base alla data di check-out. Confronta i PDF con il CSV prima di inviarlo.
+- Per evitare che si accumulino, [invia ogni fattura al check-out](/blog/send-invoice-to-guest-at-checkout) oppure leggi [come ridurre la burocrazia in un piccolo hotel](/blog/less-paperwork-small-hotel-guide). Tutto ciò che fa questa funzione è nella [pagina Fatturazione](/tools/bot/invoicing).

@@ -1,82 +1,208 @@
 ---
-title: "Translate your hotel description for Little Hotelier with AI, review it, then publish it to every channel"
-seoTitle: "Translate Little Hotelier Descriptions with AI (2026)"
-description: "Translate your property and room descriptions into each guest language with AI, check the cost first, review each draft and publish it to Little Hotelier."
+title: "Translate your hotel description for Little Hotelier with AI: fix the original first, then the languages"
+seoTitle: "Translate your hotel description for Little Hotelier with AI"
+description: "Translate your Little Hotelier texts with AI: improve the original, get drafts, check each language and paste them into your booking page."
 date: 2026-11-25
+updated: 2026-12-28
 category: ai
-tags: [translation, property description, little hotelier, ai, multilingual, channels]
-keywords: [little hotelier translation, translate hotel description ai, hotel description multiple languages, little hotelier property description, hotel room description translation, multilingual hotel listing, translate booking.com hotel description, little hotelier language settings]
+tags: [translation, property description, little hotelier, ai, multilingual, booking page]
+keywords: [little hotelier translation, translate hotel description ai, hotel description multiple languages, little hotelier property description, improve hotel description with ai, hotel room description translation, little hotelier language settings, multilingual hotel listing]
 feature: ai-assistant
 demoPath: /settings/property-details
-cover: /images/blog/demo/en/dashboard-overview.webp
-coverAlt: "Hotelier Tools dashboard overview, the starting point for the property settings where hotel texts are kept and translated"
+cover: /images/blog/demo/en/ai-replies-inbox-thread-plan.webp
+coverAlt: "Hotelier Tools guest inbox in the demo, with invented guests' messages in Spanish, German, English, Italian and French, and a reply drafted by AI waiting for a person to check it"
 faq:
-  - q: "Can Hotelier Tools translate my Little Hotelier descriptions?"
-    a: "Yes. Property and room texts are read from Little Hotelier, and AI drafts the missing translations for each guest language you set up. Nothing is saved until you review it."
-  - q: "How much will the translation cost?"
-    a: "Ask for an estimate first. It lists each call, the worst-case amount it is allowed, and the total in micro-dollars, and it calls no model. If the account cannot pay now, the estimate says so."
-  - q: "Do AI translations overwrite my own texts?"
-    a: "No, by default. Only missing translations are drafted. Overwriting saved translations is an explicit choice."
-  - q: "How do I send the texts to Little Hotelier?"
-    a: "Publish one group at a time, such as the general tab, a room type or the rate plans, or publish all pending groups. Each publish is written to a log with what was asked and Little Hotelier's own answer."
-  - q: "Does the weekly read undo my changes?"
-    a: "A text you change in Hotelier Tools is marked as yours, and the weekly read from Little Hotelier keeps it. Saving Little Hotelier's own value again removes the mark."
+  - q: "Does Little Hotelier translate my hotel description automatically?"
+    a: "It translates the generic parts of the booking page: buttons, calendar and property amenities. You write the description, rooms and policies yourself in each language, using the Choose language selector in each section of Direct Booking > Setup, according to its help centre."
+  - q: "Does Hotelier Tools publish the translations to Little Hotelier?"
+    a: "Not by default. What you save stays in Hotelier Tools, and you copy and paste it into Little Hotelier. The page says so at the top: 'Changes stay in this app'. Direct publishing exists, but it is off by default and we have not yet tested it for real."
+  - q: "Which languages does it translate into?"
+    a: "The eight Hotelier Tools guest languages: Spanish, English, French, German, Italian, Portuguese, Indonesian and Thai, minus the one your text is already in. For any other language, use your own AI and paste the result into Little Hotelier."
+  - q: "Can the AI overwrite a translation I already have?"
+    a: "Not on the page: it only fills empty boxes and marks them as AI drafts. Nothing is saved until you press Save changes."
+  - q: "Will my Booking.com listing change too?"
+    a: "No. On connected channels such as Booking.com or Expedia, the property information is managed on the channel itself. You'll need to check your listing there separately."
+  - q: "Is there a button to improve my description?"
+    a: "No. The Hotelier Tools AI translates what's there and adds nothing. To improve the original, use your own AI, such as Claude, ChatGPT or Gemini, with the prompt in this guide."
 ---
 
-A guest who reads your hotel in their own language books more often. Little Hotelier stores your descriptions, but it does not translate them for every channel and guest language. This guide shows how Hotelier Tools reads your property and room texts, drafts the translations with AI, lets you check them, and publishes the result back to Little Hotelier.
+If your small hotel or B&B uses Little Hotelier, you can use AI to translate your property description, rooms, policies and extras, then put each text on your booking page. The order matters: fix the original, ask for drafts, check them one language at a time, and only then paste them into Little Hotelier, which is where your guests read them.
 
-## What gets translated
+The AI does the heavy lifting. Making sure your Spanish *cama de matrimonio* didn't become a "marriage bed" is still your job.
 
-**Property & rooms** (`/settings/property-details`) holds the guest-facing texts of the property: the general and policy texts, every room type with its name, description and facts, the rate plans and the extras. Each text shows its source, its translations, and whether the AI reads it. The room types' order is kept too.
+## The problem: guests are reading something you wrote years ago
 
-The base language is your own. Every other guest language you set up gets its own draft.
+When did you last read your own description? It may be the one somebody typed in a hurry the day you connected Little Hotelier. It says "cosy", it says "unbeatable location" and it doesn't mention the two flights of stairs with no lift.
 
-## Read first
+Then a German couple arrives with three suitcases and finds out on the staircase.
 
-Press the read action, or let the nightly `refreshPropertySetup` task do it. The read pulls the property facts, room types, rate plans and extras from Little Hotelier, and it keeps each room type's physical rooms. Nothing is written to Little Hotelier during a read.
+A weak description is a problem in one language. Translate it as it is and you have the problem in eight. So this guide starts with the text in your own language.
 
-## Estimate before you spend
+## What does Little Hotelier translate, and what do you write yourself?
 
-Before any AI call, press **Translate the rest with AI** and check the estimate. It lists the calls, each within its per-call limit, and a long text is split by language. It shows the worst case each call is allowed to cost, the sum, and whether your account can pay it now. The estimate calls no model and costs nothing.
+According to the [Little Hotelier help centre](https://helpcentre.littlehotelier.com/en/articles/9427844-add-languages-and-translations) (updated in November 2026), the booking page has two kinds of translation:
 
-::callout{type="tip" title="Estimate, then translate"}
-Start with one language and one room type. Check the cost and the quality of the draft, then translate the rest.
+| Type | What's in it | Who does it |
+|---|---|---|
+| Generic | Buttons, calendar and property amenities | Little Hotelier, when you switch the language on |
+| Custom | Property description, rooms, policies and cancellation terms | You, language by language |
+
+The booking page detects the language of the guest's browser and uses it if you have it switched on. So a French guest can see the buttons in French and your description in English. It looks odd, like a menu with the prices in one language and the dishes in another.
+
+### How to do it by hand in Little Hotelier
+
+1. Go to **My apps > Direct Booking > Setup**, open **Property** and then the **Languages** tab.
+2. Choose the default language in **Default Booking Engine Language**, tick the others under **Available translations** and press **Save**.
+3. Open each section that holds your own text: **Property > General**, **Property > Policies**, **Rooms & Rates** (with **Edit** on each room), **Extras** and **Cancellations**.
+4. In each one, press **Choose language**, pick the language, paste your translation and press **Save**.
+
+It works. The slog is getting the texts. With four room types, your policies and three languages, that's a lot of empty boxes waiting for you.
+
+## Improve the original text first
+
+Hotelier Tools **has no "improve" button**. Its translator is under orders to be faithful: it adds no facts, removes no conditions and slips in no sales talk. If the original is thin, the translation will be just as thin, only in German.
+
+To improve it, use whatever AI you already have, and give it facts. This prompt works for any room:
+
+::prompt{label="Your AI: improve a room description"}
+Rewrite this description of a room in my hotel for my booking page. 70 words maximum, short sentences, no "cosy", "charming" or "unbeatable". Use only the facts I give you and invent nothing. If something a guest would ask about is missing (bed size, room size, floor, lift, noise, bathroom), ask me those questions in a list first. Current text: [paste your text here]
 ::
 
-## Translate, then review
+The last part is the one that matters: make it ask. An AI with no facts fills the gaps with adjectives, and no adjective tells anyone whether the cot will fit.
 
-The translation step drafts the missing translations for every text and every language except the base one. By default it does not replace texts you have already saved. If you want that, you have to say so with an explicit overwrite.
+### An example: the Patio Double at Hostal Las Tinajas
 
-The drafts are saved only after you review them. Read each one against the original: check room names, distances, policies and prices, because a translation can get a fact wrong and it will be published under your name.
+Hostal Las Tinajas is an invented guesthouse in Spain, but you'll recognise the style. Its text is in Spanish; here it is in English:
 
-Every AI draft is paid for from your account. The actual cost is charged, not the worst case, and it is shown with the draft.
+> Cosy double room with a double bed, bathroom and every comfort. A haven of peace in the heart of the city.
 
-## Publish to Little Hotelier
+The AI asks about the bed, the size, the floor, the bathroom and the noise. Marta, the owner, answers, and adds the Wi-Fi and air conditioning, which were missing too. It ends up like this:
 
-**Publish changes to Little Hotelier** writes what you changed to Little Hotelier. You choose what to send:
+> 16 m² double room with one double bed (150 x 190 cm) and a private bathroom with shower. It faces the inner courtyard and is one of our quietest. It is two floors up from the street and there is no lift. Free Wi-Fi and air conditioning.
 
-- **One group** at a time: the general or policy tab, one room type, one rate plan, one extra, a translation tab, the rooms of a room type, or the order of the room types.
-- **All pending groups**, in turn, with a limit per call.
+It's less poetic, but the guest now knows how they'll sleep and how far they'll climb. Note "two floors up from the street": it's written with translation in mind, and you'll see why below.
 
-Each publish appears in the log on the same page, newest first, with the group, the outcome and Little Hotelier's own words. Check that log after every publish.
+### Save the original in Little Hotelier before you translate
 
-## Keep your changes
+This step is easy to forget. If you only improve the text in Hotelier Tools, people booking will still read the old one. Change it in Little Hotelier first. The property record is under **Front Desk > Setup > Property & Room Settings > Property Details** ([official guide](https://helpcentre.littlehotelier.com/en/articles/13000076-add-property-details)) and the rooms are under **Rooms & Rates**. Check **Direct Booking > Setup** too, because the booking page has its own record there.
 
-A text you change in Hotelier Tools is marked as yours. The weekly read from Little Hotelier keeps that text. If you later want Little Hotelier's value back, save it again there, and the mark is removed.
+## How to translate the texts with Hotelier Tools, step by step
 
-The property name guests see is set separately, per booking channel and guest language. Every guest message uses it, from payment reminders to check-in links. See [how to use the property name in every channel](/blog/little-hotelier-integrations) for the channel side.
+Hotelier Tools reads your texts from Little Hotelier, shows you what's missing in each language and writes the drafts. It needs the dashboard's AI to be switched on, and it uses your account's AI balance. If you don't have that available, there's a version with your own AI further down.
 
-## Good practice
+1. Open **Settings > Property & rooms** (`/settings/property-details`).
+2. On the **Little Hotelier** card, press **Read from Little Hotelier**. It can take a minute. It only reads: nothing changes in Little Hotelier.
+3. Under **Translations**, choose the **Language of the Little Hotelier texts** and press **Save changes**.
+4. Look at the list of languages. Each shows how much is translated, and when you click one you see only the texts it's missing.
+5. Start with a short text. Open **Translations** below it and press **Draft missing with AI**.
+6. Read what it wrote. Each new box is marked **AI draft — review it**.
+7. Correct anything that needs it and press **Save changes**. Nothing is saved until then.
+8. If you're happy, press **Translate the rest with AI**. You'll see how many translations are missing and a button with that number on it, for example **Draft 12 translations**.
 
-- Keep the base language accurate first. Every translation starts from it.
-- Review the first draft for each language with a speaker of that language.
-- Publish one group at a time for the first round, so a problem is easy to find in the log.
-- Check the booking channels after each publish, because each channel can show the text differently.
+This covers the description, directions, cancellation and payment policies, terms and conditions, room types, rates and extras. It doesn't cover house notes or FAQs. The inbox AI reads those in your language, as [the guide to FAQs and house notes](/blog/teach-hotel-ai-your-faq-and-house-notes) explains.
+
+::callout{type="tip" title="Does a text say 'Typed here'?"}
+It means somebody changed it in Hotelier Tools, and a read from Little Hotelier won't replace it. If Little Hotelier has the right one, press **Use Little Hotelier's text** and save before you translate.
+::
+
+### What the translation costs
+
+Pressing **Translate the rest with AI** opens a window before anything is spent, with the line **The most it can cost**. That's the worst case. You're then charged for what the AI actually uses, which is usually a fair bit less. It comes out of your account's monthly AI allowance or your credit.
+
+If you draft a single text with **Draft missing with AI**, that window doesn't appear. Another reason to start with a short one.
+
+## What to check in each language
+
+You don't need to speak eight languages to catch the usual mistakes. Check the numbers first, then these words:
+
+| What to check | Why it goes wrong | What to confirm |
+|---|---|---|
+| Beds | In English, *double* is one large bed and *twin* is two. Some languages, such as Spanish with *habitación doble*, use one term for both | That the size and number of beds are written down |
+| Floors | Two floors up is the *second floor* in the UK and the *third floor* in the United States | Better to say "two floors up from the street" |
+| Times | 12:00 and 00:00 get muddled when turned into *am* and *pm* | Check-in, check-out and the time reception closes |
+| Amounts | €1,200 in English is 1.200 € in Spanish | Commas and full stops in every price, and who pays the tourist tax |
+| Dates | 05/06 is 5 June to you and May 6 to an American | The month, written in words |
+| Meal plans | Each language has its own exact term | *Half board*, *demi-pension*, *Halbpension* |
+| Forms of address | German and French have a formal and an informal "you" | *Sie* and *vous*, the same in every text |
+| Proper names | A street name isn't translated | That your street hasn't turned into a different one |
+
+For the Patio Double, Marta's check looks like this:
+
+| Language | Phrase | Verdict |
+|---|---|---|
+| English | *one double bed (150 x 190 cm)* | Correct: one bed and its size |
+| English | *two floors up from the street, no lift* | Right for a Brit and for an American |
+| French | *au deuxième étage, sans ascenseur* | Correct: France counts floors the way Spain does |
+| German | *ein Doppelbett (150 x 190 cm)* | Correct, and the size avoids surprises |
+
+### If nobody at your hotel reads that language
+
+Ask another AI to turn it back into your language and compare the facts. A back-translation won't tell you whether it sounds good, but it will tell you if "no lift" has vanished.
+
+::prompt{label="Your AI: check a translation"}
+Translate this text into English, word for word and without improving it. Then compare it with my original and list any differences in numbers, measurements, times, prices, conditions and services. Original: [paste]. Translation: [paste]
+::
+
+For cancellation and payment policies, find a person who reads the language. That's the text a guest will show you the day they dispute a charge.
+
+## Publish or copy and paste: how the translation reaches the guest
+
+At the top of **Property & rooms**, look for the notice **Changes stay in this app**. That's normal: direct publishing to Little Hotelier is off by default and we have not yet tested it for real. With that notice showing, you copy and paste:
+
+1. Copy the checked translation from its language box.
+2. In Little Hotelier, go to **Direct Booking > Setup** and open the right section.
+3. Press **Choose language**, paste the text and press **Save**.
+4. Open your booking page in a private window, switch language and read it as if you were about to book.
+
+Under each translation you may also see a link such as **Edit the German translation in Little Hotelier**, which opens Little Hotelier's editor in that language. Whichever door you use, step 4 is the real test.
+
+### Where does each text show up?
+
+| Where the guest reads | Which text they see | Where you change it |
+|---|---|---|
+| Your booking page | The one saved in Little Hotelier | **Direct Booking > Setup** |
+| Confirmation email | Goes out in the chosen language, if there's a translation | Little Hotelier |
+| Booking.com, Expedia | The channel's own listing | The channel's extranet, or its support team |
+| Replies from the Hotelier Tools inbox (**alpha**) | The translation saved in Hotelier Tools | **Property & rooms** |
+
+That last row is the bonus of saving in Hotelier Tools too. When somebody writes in French, the AI prepares the reply using your French description, already checked. See [how to reply to guest messages with AI](/blog/ai-replies-guest-messages).
+
+## The other route: your own AI
+
+If you already use Claude or ChatGPT, you can do this without spending your Hotelier Tools AI balance:
+
+- **By hand.** Paste the original and ask for a translation that is "faithful, with no facts added or removed". Check it and paste it into Little Hotelier. This works for any language, including Dutch, which isn't one of the eight.
+- **Connected.** If you [connect your AI to Hotelier Tools](/blog/connect-claude-to-little-hotelier), it can read your texts and tell you which translations are missing. With full access it saves them too, but in Hotelier Tools. You still carry them over to Little Hotelier.
+
+::prompt{label="Claude or ChatGPT, with Hotelier Tools connected"}
+Using Hotelier Tools, which of my property and room texts have no German translation? Make me a table with the original text and a suggested faithful translation. Don't save anything.
+::
+
+What else a connected AI can and can't touch is covered in [set up Little Hotelier with your AI](/blog/configure-little-hotelier-with-ai).
+
+::demo-cta{path="/settings/property-details"}
+::
+
+In the demo you can see the page and try the buttons, but the drafts are sample copies with a mark such as `[EN]`. Don't judge the translation quality there.
+
+## Limits worth knowing
+
+- A translation is a draft, and it can get a fact wrong while sounding perfect.
+- A text that's too long is left out, and the window tells you.
+- Translating doesn't change prices, availability or bookings.
+- If you change the original, go back over its translations, because saved ones don't update themselves. For a fresh draft, empty the box, save and draft again.
+
+::callout{type="info" title="Independent tool"}
+Hotelier Tools is not affiliated with or endorsed by SiteMinder or Little Hotelier. It connects with your hotel's own Little Hotelier login.
+::
+
+You can start with Hotelier Tools **free, no card needed**: [create your account](https://dashboard.hotelier.tools/register), or look at the [open demo](https://demo.hotelier.tools) first, which needs no sign-up.
 
 ## Summary
 
-- Property and room texts are read from Little Hotelier, then drafted into each guest language with AI.
-- The estimate shows the cost before anything is spent.
-- Existing translations are kept unless you choose to overwrite them.
-- Drafts are saved only after your review.
-- Publishing writes one group or all pending groups to Little Hotelier, and every publish is logged.
+- Little Hotelier translates the buttons on your booking page. You write your descriptions and policies in each language.
+- Improve the original first with your own AI and real facts: beds, size, floor, lift and noise. Save it in Little Hotelier.
+- In **Property & rooms**, read the texts, ask for drafts, check them and press **Save changes**.
+- Check numbers, beds, floors, times and amounts in every language. For policies, find someone who reads it.
+- Paste each translation into Little Hotelier and open it on your booking page. Booking.com and Expedia are separate jobs.
+- More texts scattered about? See [how to put your other hotel texts into your guests' languages](/blog/translate-hotel-setup-ai-every-guest-language).

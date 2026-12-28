@@ -1,148 +1,212 @@
 ---
-title: "Cara download semua invoice Little Hotelier sekaligus (untuk laporan pajak per kuartal)"
-seoTitle: "Download semua invoice Little Hotelier sekaligus (2026)"
-description: "Little Hotelier bisa meng-ZIP invoice yang sudah ada. Begini caranya, plus membuat yang belum ada dan mengirim satu ZIP dan CSV per kuartal ke akuntan."
+title: "Cara mengunduh semua faktur Little Hotelier sekaligus, dan membuat faktur sebulan penuh dalam sekali jalan"
+seoTitle: "Unduh semua faktur Little Hotelier sekaligus"
+description: "Buat faktur Little Hotelier sebulan penuh sekaligus tanpa email ke tamu, periksa kesalahannya, lalu kirim faktur kuartalan ke akuntan dalam file ZIP."
 date: 2026-10-03
+updated: 2026-12-28
 category: invoicing
-tags: [invoices, accounting, little hotelier, quarterly tax, zip]
-keywords: [download semua invoice little hotelier, invoice little hotelier, laporan invoice little hotelier, cara download invoice, export invoice little hotelier, little hotelier xero]
+tags: [faktur, akuntansi, little hotelier, pajak kuartalan, zip]
+keywords: [unduh semua faktur little hotelier, laporan faktur little hotelier, ekspor faktur little hotelier, faktur little hotelier, tagihan little hotelier, buat semua faktur hotel sebulan, faktur hotel kuartalan untuk akuntan]
 feature: invoicing
 demoPath: /invoices
 cover: /images/blog/demo/en/invoices-by-quarter.webp
-coverAlt: "Halaman Invoices di Hotelier Tools dengan total 66 invoice, Q4 dan Q3 2026 masing-masing dengan tombol Preview CSV dan ZIP, serta September 2026 terbuka sebagai tabel nomor invoice, tamu, tax ID, tanggal check-out, dan total"
+coverAlt: "Halaman Faktur di Hotelier Tools dengan total 66 faktur, Q4 dan Q3 2026 yang masing-masing memiliki tombol Pratinjau CSV dan ZIP, serta September 2026 yang terbuka sebagai tabel berisi nomor faktur, nama tamu, ID pajak, tanggal check-out, dan total"
 featured: true
 faq:
-  - q: "Bisakah Little Hotelier mengunduh semua invoice sebagai PDF sekaligus?"
-    a: "Bisa, untuk invoice yang sudah ada. Buka Front Desk > Reports > Invoices, filter tanggalnya, tekan Download invoice PDFs lalu Download zip. Little Hotelier akan meminta Anda mengonfirmasi dengan autentikasi multi-faktor terlebih dahulu."
-  - q: "Apakah Little Hotelier menyinkronkan invoice ke Xero atau QuickBooks secara otomatis?"
-    a: "Tidak. Laporan Accounting mengekspor invoice yang ditandai final ke file CSV yang dirancang untuk impor Xero dan QuickBooks, dan Anda mengimpor file itu sendiri. Hanya invoice yang sudah difinalisasi yang disertakan."
-  - q: "Apakah Hotelier Tools akan mengubah nomor invoice atau template saya?"
-    a: "Tidak. Hotelier Tools meminta Little Hotelier membuat setiap invoice, jadi itu dokumen Little Hotelier sendiri, dengan penomoran, logo, dan tata letak Anda dari Customise invoices."
-  - q: "Bagaimana dengan invoice yang dibatalkan di hasil ekspor saya?"
-    a: "Di Little Hotelier, invoice final yang dibatalkan dipindahkan ke Older invoices dengan status Cancelled, dan datanya tetap muncul di ekspor. Beri tahu akuntan Anda agar pendapatan tidak terhitung dua kali."
-  - q: "Berapa biaya Hotelier Tools?"
-    a: "Gratis untuk setiap hotel sampai penagihan dimulai pada 10 Januari 2027. Hotel yang mulai sebelum 31 Desember 2026 kemudian membayar €50 per hotel per bulan sepanjang 2027. Tidak perlu kartu untuk memulai."
+  - q: "Bisakah Little Hotelier mengunduh semua faktur saya sebagai PDF sekaligus?"
+    a: "Bisa, untuk faktur yang sudah ada. Buka Front Desk > Reports > Invoices, filter tanggalnya, tekan Download invoice PDFs lalu Download zip. Little Hotelier akan meminta Anda mengonfirmasi dengan autentikasi multifaktor terlebih dahulu."
+  - q: "Jika saya membuat faktur untuk satu bulan penuh, apakah tamu menerima email?"
+    a: "Tidak. Membuat faktur berdasarkan tanggal di Hotelier Tools hanya membuat dan mengarsipkan faktur, tanpa mengirim apa pun ke siapa pun. Tombol Terbitkan faktur di halaman Kesalahan berbeda: tombol itu memang mengirim faktur lewat email ke tamu."
+  - q: "Bisakah saya mengunduh ZIP hanya untuk satu bulan?"
+    a: "Di Hotelier Tools, file ZIP dibuat per kuartal berdasarkan tanggal check-out. Untuk satu bulan saja, Anda bisa mengunduh faktur satu per satu dari bulan tersebut, atau menggunakan laporan Invoices di Little Hotelier dengan tanggal yang tepat, yang mencakup faktur yang sudah ada."
+  - q: "Apakah Hotelier Tools akan mengubah nomor faktur atau template saya?"
+    a: "Tidak. Hotelier Tools meminta Little Hotelier membuat setiap faktur, jadi dokumennya tetap dokumen asli Little Hotelier, dengan penomoran, logo, dan tata letak Anda dari Customize invoices."
+  - q: "Apa yang terjadi dengan faktur yang dibatalkan dalam hasil ekspor saya?"
+    a: "Di Little Hotelier, faktur final yang dibatalkan pindah ke Older invoices dengan status Cancelled, dan datanya tetap muncul dalam hasil ekspor. Beri tahu akuntan Anda agar pendapatan tidak dihitung dua kali."
+  - q: "Bisakah saya mencoba Hotelier Tools tanpa membayar?"
+    a: "Bisa. Anda mulai gratis tanpa perlu kartu. Jika hanya ingin melihat-lihat dulu, demo terbuka bisa dipakai tanpa mendaftar dan menggunakan data contoh."
 ---
 
-Bisa. Little Hotelier dapat memasukkan setiap invoice yang **sudah ada** ke dalam satu ZIP: buka **Front Desk > Reports > Invoices**, filter kuartalnya dan tekan **Download invoice PDFs**. Yang tidak dilakukannya adalah membuat invoice yang belum pernah dibuat siapa pun, atau memperingatkan Anda tentang invoice yang seharusnya belum diterbitkan. Untuk itu, Hotelier Tools membuat invoice yang belum ada dalam satu proses, menolak yang berisiko, dan memberi Anda kuartal itu sebagai satu ZIP berisi PDF plus ringkasan CSV.
+Jika hotel kecil, guesthouse, atau B&B Anda menggunakan Little Hotelier, Anda bisa mengunduh setiap faktur yang **sudah ada** dalam satu file ZIP: buka **Front Desk > Reports > Invoices**, filter tanggalnya, lalu tekan **Download invoice PDFs**. Faktur yang belum pernah dibuat tidak ada di dalam ZIP tersebut, dan untuk itulah bagian kedua panduan ini ditulis: membuat faktur satu bulan penuh dalam sekali jalan, tanpa mengirim email ke satu pun tamu, lalu mengirimkan satu kuartal ke akuntan Anda.
 
-## Bisakah Little Hotelier mengekspor semua invoice secara native?
+Masalah ini biasanya muncul pada tanggal 4 bulan berikutnya. Resepsionis sudah menyelesaikan semua check-out, tetapi faktur hanya dibuat saat tamu memintanya. Akuntan Anda meminta semuanya. Dan membuka empat puluh reservasi untuk membuat empat puluh faktur jelas bukan cara yang menyenangkan untuk memulai hari Senin.
 
-Bisa. Per Oktober 2026, pusat bantuan Little Hotelier menjelaskan tiga cara mengeluarkan invoice. Mana yang Anda butuhkan tergantung pada permintaan akuntan Anda.
+## Cara mengunduh faktur yang sudah ada di Little Hotelier
 
-| Metode | Yang Anda dapat | Kendalanya |
+Per Desember 2026, pusat bantuan Little Hotelier menjelaskan tiga cara untuk mengeluarkan faktur. Cara mana yang Anda perlukan tergantung pada apa yang diminta akuntan Anda.
+
+| Metode | Yang Anda dapatkan | Catatannya |
 |---|---|---|
-| Invoice report | ZIP berisi PDF invoice dan daftar CSV | Hanya invoice yang sudah ada |
-| Accounting report | CSV yang dibuat untuk impor Xero dan QuickBooks | Hanya invoice yang ditandai final |
-| Satu per satu, per reservasi | Satu PDF (Print atau Save as PDF) | Lambat untuk satu kuartal penuh |
+| Laporan Invoice | File ZIP berisi PDF faktur, atau daftar CSV | Hanya faktur yang sudah ada |
+| Laporan Accounting | File CSV untuk diimpor ke software akuntansi | Hanya faktur yang ditandai final |
+| Per reservasi, satu per satu | Satu PDF (Print atau Save as PDF) | Lambat untuk satu bulan penuh |
 
-### Invoice report (PDF dalam ZIP)
+### Laporan Invoice (PDF dalam satu ZIP)
 
-1. Buka **My Apps > Front Desk > Reports** dan klik **Invoices**.
-2. Pilih rentang tanggal untuk kuartal Anda. Jika perlu, filter berdasarkan **Invoice status** dan **Payment status**, lalu klik **Apply**.
-3. Klik **Download invoice PDFs**, lalu **Download zip**.
-4. Konfirmasi permintaan autentikasi multi-faktor. ZIP akan terunduh.
+1. Buka **My Apps > Front Desk > Reports** lalu klik **Invoices**.
+2. Pilih rentang tanggal. Perhatikan tanggal mana yang dimaksud filter: halaman bantuan menyebut **Reservation date** untuk laporan dan **Stay date** untuk mengunduh PDF, dan keduanya tidak menghasilkan daftar yang sama.
+3. Jika mau, filter berdasarkan **Invoice status** dan **Payment status**, lalu klik **Apply**.
+4. Klik **Download invoice PDFs**, lalu **Download zip**.
+5. Konfirmasi permintaan autentikasi multifaktor. File ZIP akan terunduh.
 
-**Export** pada laporan yang sama memberi Anda CSV. Sumber: [How to run an Invoice report](https://helpcentre.littlehotelier.com/en/articles/14390555-how-to-run-an-invoice-report).
+Tombol **Export** pada laporan yang sama memberi Anda file CSV. Sumber: [Cara menjalankan laporan Invoice](https://helpcentre.littlehotelier.com/en/articles/14390555-how-to-run-an-invoice-report).
 
-### Accounting report (CSV untuk Xero atau QuickBooks)
+Jika semua faktur Anda sudah dibuat, Anda tidak perlu hal lain. Sungguh: inilah jalan tercepat.
 
-Buka **My Apps > Front Desk > Reports > Accounting**, pilih **Yesterday**, **Last 7 days** atau tanggal kustom, lalu klik **Export**. Anda mendapat CSV (atau ZIP untuk ekspor besar) berisi kontak, alamat, nomor invoice, tanggal, jumlah, akun, dan kode pajak.
+### Laporan Accounting dan reservasi tunggal
 
-Dua batasan: hanya invoice yang **ditandai final** yang diekspor, dan file itu untuk diimpor secara manual. Ini bukan sinkronisasi langsung. Kode akun diatur sekali di **Front Desk > Setup > Accounting Integration**. Sumber: [Accounting: export invoices marked as final](https://helpcentre.littlehotelier.com/en/articles/8672956-accounting-export-invoices-marked-as-final) dan [Accounting Integration: setup](https://helpcentre.littlehotelier.com/en/articles/8925025-accounting-integration-setup).
+Di **My Apps > Front Desk > Reports > Accounting**, Anda memilih tanggal—yang di sini berarti tanggal pembuatan faktur—lalu menekan **Export**. Anda mendapat file CSV berisi kontak, nomor faktur, tanggal, jumlah, dan kode pajak. Hanya faktur yang **ditandai final** yang disertakan, dan Anda mengimpor filenya sendiri secara manual ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/8672956-accounting-export-invoices-marked-as-final)).
 
-### Satu per satu
+Untuk satu faktur saja, buka reservasinya, klik **Print**, pilih **Invoice**, lalu pilih **Save as PDF** ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/8673812-generate-print-and-email-a-guest-invoice)). Jika Anda sering melakukannya, skrip gratis [Extra Invoice Print Button](/tools/ui/extra-invoice-print-button) menambahkan tautan cetak langsung pada reservasi.
 
-Buka reservasi, klik **Print**, pilih **Invoice** dan pilih **Save as PDF** di jendela cetak ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/8673812-generate-print-and-email-a-guest-invoice)). Jika Anda sering melakukannya, skrip gratis [Extra Invoice Print Button](/tools/ui/extra-invoice-print-button) menambahkan tautan cetak langsung di reservasi.
+### Yang tidak dilakukan fitur ekspor
 
-## Yang tidak dilakukan ekspor native
+- **Tidak membuat faktur yang belum ada.** Pusat bantuan menjelaskan pembuatannya satu per satu (tab **Invoices** > **Generate invoice**). Masa inap yang tidak pernah diklik siapa pun tidak masuk ke ZIP, dan ZIP tidak akan memberi tahu Anda.
+- **Tidak mencegah duplikat.** Setiap permintaan pembuatan faktur menciptakan dokumen baru di Little Hotelier. Jika dua orang membuat faktur untuk masa inap yang sama, akuntan Anda menerima dua faktur padahal seharusnya hanya satu.
+- **Tidak mencegah faktur terlalu awal.** Faktur yang diterbitkan sebelum check-out langsung tidak akurat begitu ada biaya tambahan yang dimasukkan. Memperbaikinya membutuhkan dokumen lain: di Spanyol, disebut *factura rectificativa* (faktur koreksi).
 
-Mengunduh adalah bagian yang mudah. Masalahnya biasanya muncul jauh sebelum itu:
+## Cara membuat faktur sebulan penuh dalam sekali jalan
 
-- **Invoice yang hilang.** ZIP hanya berisi invoice yang dibuat seseorang. Pusat bantuan menjelaskan pembuatannya satu per satu per reservasi (tab **Invoices** > **Generate invoice**), jadi masa inap yang tidak pernah diklik siapa pun tidak akan ada di sana.
-- **Duplikat.** Setiap permintaan generate membuat dokumen baru di Little Hotelier, jadi membuat ulang invoice untuk satu masa inap bisa menghasilkan dua invoice padahal akuntan Anda mengharapkan satu.
-- **Invoice yang terlalu dini.** Invoice yang diterbitkan sebelum tamu check-out menjadi usang begitu ada extras atau pembayaran yang ditambahkan, dan memperbaikinya berarti invoice koreksi, credit note, atau, di Spanyol, invoice rektifikasi.
-- **Finalisasi.** Ekspor akuntansi membutuhkan setiap invoice ditandai final, dan pusat bantuan menjelaskan cara melakukannya per reservasi.
+Hotelier Tools adalah dasbor yang terhubung ke Little Hotelier dengan login Anda sendiri. Halaman **Unduh faktur** (`/invoices`) membaca reservasi pada rentang tanggal tertentu dan meminta Little Hotelier membuatkan faktur untuk setiap masa inap yang memenuhi syarat. Masa inap yang sudah memiliki faktur tidak diterbitkan ulang: PDF-nya cukup diarsipkan.
 
-## Cara mengunduh satu kuartal penuh sebagai satu ZIP dan CSV (cara yang lebih cepat)
+Jika Anda belum punya akun, daftar dulu lalu hubungkan Little Hotelier di halaman **Kredensial**. Setelah itu ikuti langkah-langkah berikut.
 
-Hotelier Tools adalah dashboard yang terhubung ke Little Hotelier dengan login Anda sendiri. Halaman **Invoice Download** membuat invoice untuk satu rentang tanggal dalam satu proses dan menyerahkan hasilnya per kuartal.
+### 1. Pilih tanggal
 
-1. Daftar di [dashboard.hotelier.tools](https://dashboard.hotelier.tools/register) dan hubungkan Little Hotelier di **Credentials**. Login Anda disimpan terenkripsi.
-2. Di menu, buka **Invoice Download** (`/invoices`).
-3. Tekan **Generate invoices** dan pilih tanggalnya, misalnya 1 Juli sampai 30 September.
-4. Aplikasi membaca reservasi tersebut dari Little Hotelier dan membuat invoice untuk masa inap yang memenuhi syarat. Apa pun yang tidak bisa dibuatkan invoice masuk ke **Errors** beserta alasannya. Tidak ada yang dilewati diam-diam.
-5. Invoice Anda muncul dikelompokkan per kuartal dan bulan. Pada kuartal, tekan **ZIP** untuk mengunduh semua PDF, atau **Preview CSV** untuk memeriksa ringkasannya terlebih dahulu.
+1. Buka **Unduh faktur** di menu dan tekan **Buat faktur**.
+2. Di bawah **Tanggal**, tekan **Bulan lalu**. Jika tidak diubah, formulir akan menyarankan bulan berjalan sampai hari ini.
+3. Di bawah **Jenis tanggal**, biarkan pada **Tanggal check-out**. Dengan begitu, masa inap dari 30 Desember sampai 2 Januari masuk ke bulan Januari.
+4. Di bawah **Bahasa faktur**, periksa bahasa yang akan dipakai. Pilihannya dijelaskan di bawah.
 
-::screenshot{src="/images/blog/demo/en/invoices-quarter-zip-downloaded.webp" alt="Halaman Invoices dikelompokkan per kuartal, dengan tombol Preview CSV dan ZIP pada Q4 dan Q3 2026, tabel invoice September 2026 terbuka, dan pemberitahuan Pack downloaded yang mengonfirmasi paket invoice untuk Q3 2026 telah diunduh" caption="Setiap kuartal punya ZIP berisi PDF dan ringkasan CSV sendiri. Satu klik pada ZIP mengunduh seluruh kuartal." path="/invoices"}
+### 2. Periksa ketentuannya
+
+Luangkan waktu di bagian ini, karena beberapa kotak centang menulis perubahan ke Little Hotelier. Ini bukan laporan yang hanya membaca data.
+
+| Kotak centang | Status awal | Artinya bagi Anda |
+|---|---|---|
+| **Check-out otomatis reservasi tertunda** | Dicentang | Jika tamu masih berstatus “checked-in” dan tanggal check-out-nya sudah tiba, aplikasi akan melakukan check-out untuk mereka di Little Hotelier |
+| **Tandai pemesanan Expedia/OTA prabayar sebagai lunas** | Dicentang | Mencatat pembayaran pada reservasi yang sudah ditagih oleh situs pemesanan (OTA) |
+| **Perbaiki selisih pembulatan sen** | Mengikuti pengaturan Anda | Menutup saldo beberapa sen yang tersisa akibat pembulatan |
+| **Wajib ID dokumen (NIF/paspor)** | Dicentang | Masa inap tanpa nomor identitas tidak dibuatkan faktur dan masuk ke **Kesalahan**. NIF adalah nomor pajak Spanyol |
+| **Buat ulang faktur yang sudah ada** | Tidak dicentang | Biarkan saja: jika dicentang, sistem membuat faktur baru dengan nomor baru |
+| **HANYA EKSPOR: unduh CSV reservasi** | Tidak dicentang | Biarkan saja: jika aktif, tidak ada faktur yang dibuat sama sekali |
+
+Jika Anda lebih suka melakukan check-out atau mencatat pembayaran dari situs pemesanan sendiri, hapus centang pada dua kotak tersebut sebelum mulai. Kotak lain yang tidak ada di tabel ini bisa dibiarkan seperti semula.
+
+Kotak dokumen adalah yang paling sering mengejutkan pengguna. Faktur untuk tamu perorangan bisa diterbitkan atas nama mereka tanpa nomor identitas, tetapi formulir dimulai dalam mode ketat. Jika banyak tamu perorangan Anda tidak memiliki data DNI (kartu identitas Spanyol) atau nomor identitas lain, dan akuntan Anda setuju, hapus centangnya. Faktur perusahaan tanpa CIF (nomor pajak perusahaan di Spanyol) atau tanpa alamat pajak terdaftar tidak pernah diterbitkan.
+
+### 3. Tekan Mulai pembuatan
+
+Anda boleh menutup jendela: proses tetap berjalan dan halaman akan menampilkan kemajuannya. Hanya satu proses yang bisa berjalan pada satu waktu per akun, jadi mengklik kedua kali karena tidak sabar tidak membantu apa-apa.
+
+Saat selesai, Anda akan melihat kartu **Pembuatan terakhir**, lengkap dengan faktur yang berhasil dibuat dan tautan **Lihat semua kesalahan**.
+
+### Yang tidak dilakukan proses ini
+
+- **Tidak mengirim email ke tamu.** Tidak satu pun. Proses ini hanya membuat faktur dan mengarsipkannya. Jika Anda ingin setiap tamu menerima fakturnya, baca [cara mengirim faktur saat check-out](/blog/send-invoice-to-guest-at-checkout). Untuk satu tamu saja, buka reservasinya dan gunakan **Kirim ulang**: tombol ini mengirim faktur yang sama, tanpa nomor baru.
+- **Tidak membuat faktur untuk masa inap yang tidak pernah di-check-in.** Jika tamu menginap di tempat Anda tetapi reservasinya masih berstatus “confirmed”, maka akan muncul sebagai “Belum check-out”. Agar tidak terulang, baca [apa yang harus dilakukan jika check-in terlupa](/blog/forgotten-check-in-little-hotelier).
+- **Tidak membuat faktur untuk check-out di masa mendatang, pembatalan, atau no-show.**
+- **Tidak memverifikasi nomor pajak ke kantor pajak Spanyol.** Sistem hanya memeriksa apakah formatnya terlihat benar.
+- **Tidak mengubah template Anda.** Penomoran, logo, dan tata letak **Customize invoices** tetap milik Little Hotelier.
+
+::callout{type="info" title="Alat independen"}
+Hotelier Tools tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Aplikasi ini terhubung menggunakan login Little Hotelier milik hotel Anda sendiri.
 ::
 
-Invoice itu adalah dokumen Little Hotelier sendiri. Hotelier Tools meminta Little Hotelier membuat tiap invoice, jadi penomoran, logo, dan tata letak Anda dari **Customise invoices** tetap persis seperti semula.
+## Daftar kesalahan: apa yang gagal dan apa yang harus dilakukan
 
-::callout{type="info" title="Tool independen"}
-Hotelier Tools tidak berafiliasi dengan atau didukung oleh SiteMinder maupun Little Hotelier. Layanan ini terhubung memakai login Little Hotelier hotel Anda sendiri.
+Semua yang gagal dibuatkan faktur masuk ke **Kesalahan** (`/invoices/errors`), satu baris per reservasi lengkap dengan alasannya. Halaman terbuka pada kuartal berjalan. Pada minggu-minggu pertama kuartal baru, halaman menampilkan kuartal sebelumnya, yaitu kuartal yang sedang Anda tutup.
+
+::screenshot{src="/images/blog/demo/en/invoice-failures.webp" alt="Halaman Kesalahan & masalah untuk 1 Juli hingga 30 September 2026 dengan tombol Salin CSV, filter jenis masalah seperti DNI tidak ada, Pembayaran tertunda, Belum check-out, dan Unduhan gagal, serta tabel reservasi berisi ID faktur, tanggal menginap, total, label masalah, alasan (dalam bahasa Spanyol pada data demo ini), dan tindakan" caption="Setiap reservasi yang bermasalah, lengkap dengan alasan dan tindakannya. Alasan pada demo ini berbahasa Spanyol." path="/invoices/errors"}
 ::
 
-## Pengecekan sebelum membuat invoice: nomor pajak kosong, invoice terlalu dini, dan duplikat
+### Contoh: Desember di Hostal Los Tilos
 
-Sebelum meminta invoice dari Little Hotelier, Hotelier Tools menjalankan pengecekan awal. Layanan ini menolak membuat invoice untuk sebuah masa inap jika:
+Guesthouse ini fiktif, begitu pula para tamunya. Pada 4 Januari, Clara menjalankan **Bulan lalu**. Berikut lima dari masa inap tersebut:
 
-- tamu **belum check-out**, karena angkanya belum final
-- itu **invoice perusahaan tanpa nomor pajak (tax ID)** atau alamat fiskal
-- **format tax ID salah**
-- masa inap itu **sudah dibuatkan invoice**, sehingga duplikat tercegah
+| Masa inap | Yang dilihat Clara | Yang dilakukannya |
+|---|---|---|
+| Marta Ruiz, check-out tanggal 3, €142,00 | Faktur dibuat | Tidak perlu apa-apa |
+| Noah Nilsson, check-out tanggal 9, €96,00 | **DNI tidak ada** (tidak ada nomor identitas) | Meminta dokumen tamu dan menambahkannya ke reservasi |
+| Talleres Ficticios, S.L., check-out tanggal 15, €310,00 | **DNI tidak ada** | Meminta CIF dan alamat pajak terdaftar perusahaan |
+| Camila Berg, check-out tanggal 20, €188,00 | **Belum check-out** | Tidak ada yang menandai kedatangannya: memperbaiki reservasi di Little Hotelier |
+| Onur Marino, check-out tanggal 28, €254,00 | **Pembayaran tertunda** sebesar €68,00 | Mengecek apakah sudah dibayar tunai tetapi belum dicatat |
 
-Tamu pribadi tidak membutuhkan data fiskal, jadi dokumen identitas yang kosong hanya berupa peringatan untuk mereka.
+Yang terakhir punya catatan khusus. Masa inap yang sudah check-out tetapi masih ada sisa tagihan bisa muncul di **Kesalahan** sekaligus tetap memiliki faktur. Jadi jangan memaksa jumlah “faktur dibuat ditambah kesalahan” sama dengan jumlah masa inap. Tidak selalu cocok, dan Anda tidak salah hitung.
 
-Inilah perbedaan antara ZIP yang bisa dipercaya akuntan Anda dan ZIP yang dikembalikan dengan banyak pertanyaan.
+### Urutan kerja yang efektif
 
-## Bagaimana dengan reservasi yang tidak bisa dibuatkan invoice?
+1. **Perbaiki datanya di Little Hotelier**: dokumen, pembayaran, atau status check-out.
+2. **Tekan Buat faktur lagi dengan tanggal yang sama.** Masa inap yang sudah dibuatkan faktur tidak akan diduplikasi.
+3. **Periksa Kesalahan sekali lagi** dan sisakan hanya yang memang tidak mendapat faktur, seperti pembatalan.
 
-Reservasi itu masuk ke **Errors** (`/invoices/errors`), satu baris per reservasi beserta alasannya.
+Tombol-tombol di halaman ini membantu, tetapi masing-masing punya fungsi berbeda.
 
-1. Pilih rentang tanggal di bagian atas.
-2. Filter berdasarkan jenis masalah: **Missing DNI**, **Pending payment**, **Not checked out**, **Download failed**, dan lainnya.
-3. Perbaiki reservasi di Little Hotelier: tambahkan tax ID, catat pembayaran, atau proses check-out tamunya.
-4. Kembali di Errors, periksa lagi atau tandai selesai. **Copy CSV** memberi Anda daftar untuk rekan kerja.
+- **Periksa apakah sudah teratasi** membaca ulang reservasi dan menutup baris tersebut jika datanya kini sudah lengkap. Jangan jadikan klik ini langkah terakhir Anda: melengkapi data tidak otomatis membuat faktur. Pada baris “Belum check-out” yang tanggalnya sudah lewat, tombol ini juga bisa melakukan check-out tamu di Little Hotelier.
+- **Tandai terselesaikan** hanyalah penanda untuk Anda sendiri. Tombol ini juga tidak membuat faktur.
+- **Perbaiki sen** menutup selisih pembulatan.
+- **Salin CSV** memberi Anda daftar untuk dibagikan ke rekan kerja.
 
-::screenshot{src="/images/blog/demo/en/invoice-failures.webp" alt="Halaman Errors and issues untuk 1 Juli sampai 30 September 2026 dengan Copy CSV, chip filter jenis masalah seperti Missing DNI, Pending payment, Not checked out, dan Download failed, serta tabel reservasi dengan ID invoice, tanggal menginap, total, label masalah, alasan (dalam bahasa Spanyol), dan aksi" caption="Setiap reservasi yang gagal dibuatkan invoice dalam satu proses, beserta alasan dan cara mencobanya lagi." path="/invoices/errors"}
+::callout{type="warning" title="Terbitkan faktur mengirim email ke tamu"}
+Tombol ikon petir, **Terbitkan faktur**, membuat faktur untuk reservasi tersebut dan mengirimkannya lewat email ke tamu. Gunakan hanya jika itu memang yang Anda inginkan. Untuk merampungkan bulan tanpa mengirim email, kembali ke **Buat faktur**.
 ::
 
-Jika sebuah masa inap tertahan oleh selisih pembulatan satu atau dua sen, opsi cent-fix di **Settings > Invoices** bisa menutup saldo kecil itu.
+## Cara mengunduh satu kuartal dalam satu ZIP beserta ringkasan CSV
+
+Faktur Anda tampil dikelompokkan berdasarkan kuartal dan bulan. Tombol **ZIP** ada di tingkat kuartal, bukan bulan.
+
+1. Tekan **Pratinjau CSV** dan periksa ringkasannya: nomor faktur, tanggal check-out, total, NIF, reservasi, dan nama.
+2. Cari celah atau duplikasi pada nomor faktur.
+3. Tekan **ZIP**. Di dalamnya ada semua PDF dan ringkasan yang sama dalam format CSV. Jika Excel membukanya dalam satu kolom saja, impor file tersebut lalu pilih tab sebagai pemisah.
+4. Hitung jumlahnya: jumlah PDF harus sama dengan jumlah baris di CSV. Jika ada PDF yang tidak terbaca, file itu tidak ikut masuk ke ZIP, dan tidak ada peringatan apa pun. Unduh faktur tersebut dari bulannya menggunakan **Unduh faktur**.
+
+::screenshot{src="/images/blog/demo/en/invoices-quarter-zip-downloaded.webp" alt="Halaman Faktur yang dikelompokkan per kuartal, dengan tombol Pratinjau CSV dan ZIP pada Q4 dan Q3 2026, tabel faktur September 2026 yang terbuka, serta pemberitahuan bahwa paket faktur untuk Q3 2026 telah diunduh" caption="Setiap kuartal memiliki ZIP PDF dan ringkasan CSV sendiri. Satu klik pada ZIP mengunduh seluruh kuartal." path="/invoices"}
+::
+
+Dua detail yang menghemat banyak telepon:
+
+- **Tanggal check-out menentukan kuartalnya**, bukan tanggal penerbitan. Jika Anda menerbitkan faktur Desember pada bulan Januari, faktur itu tetap masuk ke Q4 2026. Tanyakan kepada akuntan Anda apakah bagi mereka tanggal faktur yang menjadi patokan.
+- **Hanya faktur yang terarsip di Hotelier Tools yang masuk.** Jika sebuah masa inap dibuatkan faktur secara manual di Little Hotelier dan tidak pernah melewati proses pembuatan, faktur itu tidak ada di sini. Menjalankan pembuatan untuk satu bulan penuh akan mengarsipkan faktur tersebut juga, kecuali yang tertahan di **Kesalahan** karena nomor identitasnya kosong.
+
+Bagaimana jika hanya butuh satu bulan? Buka bulan tersebut di dalam kuartalnya lalu unduh tiap PDF dengan **Unduh faktur**. Jika jumlahnya banyak, gunakan laporan **Invoices** di Little Hotelier: begitu faktur-fakturnya sudah dibuat, ZIP dari sana akan menyertakannya.
 
 ::demo-cta{path="/invoices"}
 ::
 
-## Invoice akan dibuat dalam bahasa apa?
+## Yang perlu dikirim ke akuntan Anda setiap kuartal
 
-Anda memilihnya di **Settings > Invoices** (`/settings/invoices`):
+Tidak ada tombol yang mengirim faktur langsung ke akuntan Anda. Anda mengunduh ZIP-nya dan mengirimkannya sendiri, sehingga Anda sempat memeriksanya lebih dulu. Rutinitas ini mencegah banyak pertanyaan susulan:
 
-- **From the guest's country**: setiap invoice memakai bahasa negara pada alamat tamu. Negara yang kosong atau tidak cocok memakai bahasa cadangan Anda.
-- **Always the same language**: semua invoice dalam satu bahasa, siapa pun tamunya.
+1. **Buat faktur tiap bulan di awal bulan berikutnya**, saat semua check-out sudah selesai. Tiga pemeriksaan singkat jauh lebih mudah daripada satu pemeriksaan panjang.
+2. **Kosongkan Kesalahan** hingga yang tersisa hanya masa inap yang memang tidak mendapat faktur.
+3. **Unduh ZIP** lalu bandingkan jumlah PDF dengan CSV.
+4. **Sebutkan faktur yang dibatalkan.** Di Little Hotelier, faktur final yang dibatalkan pindah ke **Older invoices** dengan status Cancelled, dan datanya tetap muncul di hasil ekspor ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/8672961-mark-reservation-invoices-as-final)).
+5. **Tulis tiga baris catatan** tentang hal-hal yang tidak terlihat di dalam file.
 
-Pilih **Fallback language** lalu tekan **Save changes**.
+Clara, di guesthouse fiktif kita, menulis seperti ini:
 
-## Apa yang perlu dikirim ke akuntan setiap kuartal
+> Halo Andrés, saya lampirkan faktur yang diterbitkan untuk Q4, dikelompokkan berdasarkan tanggal check-out, beserta ringkasan CSV-nya. Ada satu faktur yang dibatalkan dan diganti, untuk check-out tanggal 12 November. Talleres Ficticios masih tertunda karena mereka belum mengirimkan CIF.
 
-Rutinitas singkat yang menghindari sebagian besar email tindak lanjut:
+Bagi hotel di Spanyol, paket ini menjadi bahan pelaporan IVA (PPN Spanyol) kuartalan, [modelo 303](https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G414.shtml). File CSV hanya memuat total tanpa rincian PPN, jadi fungsinya sebagai indeks, bukan buku besar PPN. Jika Anda menggunakan VeriFactu (sistem faktur terverifikasi di Spanyol), Little Hotelier menandai faktur sebagai final dengan mengirimkannya ke AEAT, otoritas pajak Spanyol ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/15220249-mark-an-invoice-as-final-spain-with-verifactu)). Hotelier Tools tidak memiliki fitur VeriFactu sendiri, sehingga langkah tersebut tetap dilakukan di Little Hotelier. Di negara lain yang mewajibkan e-faktur, perlakukan ZIP ini sebagai salinan arsip Anda dan pastikan aturannya bersama akuntan Anda.
 
-1. **Jalankan kuartalnya** beberapa hari setelah berakhir, agar check-out yang terlambat sudah selesai diproses.
-2. **Bersihkan Errors** sampai hanya tersisa masa inap yang memang tidak perlu invoice.
-3. **Unduh ZIP dan CSV** lalu kirim keduanya.
-4. **Periksa nomor invoice** untuk celah atau pengulangan sebelum Anda kirim.
-5. **Sebutkan invoice yang dibatalkan.** Di Little Hotelier, membatalkan invoice final memindahkannya ke **Older invoices** dengan status Cancelled, dan datanya tetap muncul di ekspor ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/8672961-mark-reservation-invoices-as-final)). Akuntan Anda perlu tahu agar pendapatan tidak terhitung dua kali.
+Akuntan Anda juga akan membutuhkan sisi satunya: laundry, listrik, komisi situs pemesanan. Untuk itulah ada [halaman faktur masuk](/blog/supplier-invoices-by-email). Dan jika mereka meminta data reservasi, lihat [cara mengekspor reservasi ke Excel](/blog/export-little-hotelier-reservations-excel).
 
-Di Spanyol, ini menjadi bahan laporan PPN Anda ([modelo 303](https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G414.shtml)). Jika Anda memakai VeriFactu, Little Hotelier memfinalisasi invoice dengan mengirimkannya sendiri ke AEAT ([pusat bantuan](https://helpcentre.littlehotelier.com/en/articles/15220249-mark-an-invoice-as-final-spain-with-verifactu)). Hotelier Tools tidak punya fitur VeriFactu sendiri, jadi biarkan langkah itu di Little Hotelier. Di negara mana pun yang mewajibkan e-invoicing, anggap ZIP ini sebagai salinan untuk arsip Anda dan periksa aturannya dengan akuntan Anda.
+## Bahasa apa yang akan dipakai pada faktur?
 
-Akuntan Anda juga akan meminta separuh lainnya: invoice yang dikirim pemasok kepada Anda, seperti laundry, listrik, dan komisi OTA. Halaman **Received invoices** di Hotelier Tools mengumpulkannya dari kotak masuk Anda atau dari alamat invoice privat, menunggu Anda memeriksa satu per satu, lalu mengekspor kuartalnya sebagai ZIP beserta CSV. Lihat [cara mengumpulkan invoice pemasok lewat email](/blog/supplier-invoices-by-email).
+Preferensi Anda disimpan di **Pengaturan > Faktur** (`/settings/invoices`):
 
-Developer juga bisa mengambil PDF invoice satu per satu lewat [REST API Hotelier Tools](/blog/little-hotelier-api). Dan jika akuntan Anda juga menginginkan data reservasi, lihat [cara mengekspor reservasi ke Excel](/blog/export-little-hotelier-reservations-excel).
+- **Sesuai negara tamu**: setiap faktur menggunakan bahasa negara yang tertera pada alamat tamu. Jika negaranya kosong atau tidak dikenali, bahasa cadangan Anda yang akan dipakai.
+- **Selalu bahasa yang sama**: semua faktur menggunakan bahasa yang sama, siapa pun tamunya.
 
-Panduan terkait: [panduan Little Hotelier](/blog/little-hotelier-tips), [integrasi Little Hotelier](/blog/little-hotelier-integrations).
+Pilih **Bahasa cadangan** lalu tekan **Simpan perubahan**. Batas untuk perbaikan sen juga ada di halaman yang sama.
+
+Anda bisa mulai memakai Hotelier Tools **gratis, tanpa kartu**: [buat akun Anda](https://dashboard.hotelier.tools/register), atau lihat [demo terbuka](https://demo.hotelier.tools) terlebih dahulu tanpa perlu mendaftar.
 
 ## Ringkasan
 
-- **Invoice report** Little Hotelier meng-ZIP PDF invoice yang sudah ada; **Accounting report** mengekspor invoice final sebagai CSV untuk Xero atau QuickBooks.
-- Keduanya tidak membuat invoice yang belum ada dan tidak mencegah duplikat maupun invoice yang terlalu dini.
-- Hotelier Tools membuat invoice untuk satu rentang tanggal dalam satu proses, menolak invoice berisiko, mendaftar setiap kegagalan beserta alasannya, dan memberi Anda ZIP dan CSV per kuartal.
-- Untuk menghentikan penumpukan dari sumbernya, [kirim setiap invoice otomatis saat check-out](/blog/send-invoice-to-guest-at-checkout). Lihat semua yang dilakukan fitur invoicing di [halaman Invoicing](/tools/bot/invoicing).
+- **Invoice report** di Little Hotelier menggabungkan faktur yang sudah ada ke dalam satu ZIP. Jika semuanya sudah dibuat, itulah jalan tercepat.
+- Untuk membuat faktur yang belum ada selama satu bulan, buka **Unduh faktur**, tekan **Buat faktur**, pilih **Bulan lalu**, lalu periksa ketentuannya.
+- Proses ini tidak mengirim email ke tamu. Tombol **Terbitkan faktur** di halaman Kesalahan yang mengirim email.
+- Perbaiki datanya, jalankan pembuatan untuk tanggal yang sama lagi, lalu periksa kembali **Kesalahan**. Masa inap yang sudah dibuatkan faktur tidak akan diduplikasi.
+- File ZIP dibuat per kuartal berdasarkan tanggal check-out. Bandingkan PDF dengan CSV sebelum Anda mengirimkannya.
+- Agar faktur tidak menumpuk, [kirim setiap faktur saat check-out](/blog/send-invoice-to-guest-at-checkout) atau baca [cara mengurangi pekerjaan administrasi di hotel kecil](/blog/less-paperwork-small-hotel-guide). Semua kemampuan fitur ini ada di [halaman Faktur](/tools/bot/invoicing).
